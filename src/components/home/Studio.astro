@@ -1,0 +1,125 @@
+---
+import { useTranslations } from '../../i18n/utils';
+import { studio } from '../../data/studio';
+import { getBand, hasPage, bandHref, local } from '../../data/bands';
+
+const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
+const t = useTranslations(lang);
+---
+<section id="studio" class="studio">
+  <div class="head">
+    <h2 class="display title">{t('home.studioTitle')}</h2>
+    <p class="intro">{t('home.studioIntro')}</p>
+  </div>
+  <ul class="list">
+    {
+      studio.map((c) => {
+        const linkable = c.slug && hasPage(getBand(c.slug));
+        const title = local(c.title, lang);
+        return (
+          <li class="row">
+            <span class="years">{c.years}</span>
+            <span class="artist">
+              {linkable ? <a href={bandHref(c.slug!, lang)}>{c.artist}</a> : c.artist}
+            </span>
+            <span class:list={['what', c.release && 'release']}>{title}</span>
+            <span class="work">{local(c.work, lang)}</span>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .studio {
+    padding: 80px var(--gutter);
+    border-top: var(--rule);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .title {
+    font-size: clamp(56px, 7vw, 110px);
+  }
+
+  .intro {
+    max-width: 340px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .list {
+    list-style: none;
+    border-top: var(--rule);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 0.8fr) minmax(0, 1.2fr) 200px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--ink);
+    font-size: 15px;
+  }
+
+  .years {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .artist {
+    text-transform: uppercase;
+  }
+
+  .artist a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .artist a:hover {
+    color: var(--signal-text);
+  }
+
+  .release {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .work {
+    text-align: right;
+    text-transform: uppercase;
+    font-size: 13px;
+  }
+
+  @media (max-width: 760px) {
+    .studio {
+      padding: 56px var(--gutter);
+    }
+
+    .row {
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 4px 16px;
+    }
+
+    .what,
+    .work {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>

@@ -42,6 +42,18 @@ Still open:
 - [ ] **Line-ups.** The Early Sound, ABBARAMA and Keith Scott line-ups in the archive are
       `[UNVERIFIED]`, so their pages show none. Confirm them if you want them listed.
 
+## Studio (new section "Im Studio", 2026-11-29)
+
+- [ ] **What are you forgetting?** Candidates from the archive: **Hessler's first album** (the
+      archive has you as mixer, but Hessler is deliberately off the site; list it?); the
+      **Furbaby album** (did you record or produce it?); The Early Sound's unreleased recordings;
+      The Drags' debut in progress.
+- [ ] **Last Vegas:** the row says "Most recordings from 2010 on, incl. Bad Decisions". Name
+      the others (Other Side 2011, Sweet Salvation 2014, Eat Me 2016) if you engineered them.
+- [ ] **Midnight Calls:** "Guitars, 2022–". Name the releases (debut 2025, *DOS*) if you prefer.
+- [ ] **Photograph.:** the row shows the band's years (2014–2018) until the EP year is known.
+      Source of truth for all credits: band archive `reference/studio-credits.md`.
+
 ## Copy
 
 - [ ] **Hero label** "Block A / Eingang 1 / Stock 03 — 30 Jahre": keep? (`home.heroLabel` in

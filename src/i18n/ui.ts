@@ -91,7 +91,7 @@ export const ui = {
       },
     },
     home: {
-      nav: { bands: 'Bands', story: 'Story', shows: 'Shows', code: 'Code', press: 'Presse', contact: 'Kontakt' },
+      nav: { bands: 'Bands', story: 'Story', shows: 'Shows', studio: 'Studio', code: 'Code', press: 'Presse', contact: 'Kontakt' },
       tagline: 'Gitarre / Bass / Code',
       location: 'Wien 1180 ← Chicago IL',
       heroLabel: 'Block A|Eingang 1|Stock 03 — 30 Jahre',
@@ -105,6 +105,8 @@ export const ui = {
       shortLabel: 'Kurzfassung',
       showsTitle: 'Aushang',
       codeTitle: 'Tagsüber',
+      studioTitle: 'Im Studio',
+      studioIntro: 'Records I produced, recorded or engineered, for my own bands and others.',
       backToFacade: 'Die Fassade',
       window: 'Fenster',
       bp: {
@@ -141,7 +143,7 @@ export const ui = {
       tickets: 'Tickets →',
       noShows: 'New dates coming soon.',
       codeBody:
-        "Offstage, I write code. I have a master's degree in computer science and have worked for digital agencies, consulting firms, the financial sector, film and entertainment, academic research, and big-data library archives. Most recently, I've been working as an agentic AI developer at a German-Austrian startup in biking and sustainability. I've also run Urge Overkill's website since 2015, so I know what a band needs online.",
+        "Offstage, I write code. I have a master's degree in computer science and have worked for digital agencies, consulting firms, the financial sector, film and entertainment, academic research, and big-data library archives. Most recently, I've been working as an agentic AI developer at a German-Austrian startup in biking and sustainability. I also run many bands' websites and build new AI-driven web applications to help bands.",
       work: 'Work →',
       booking: 'Booking / Press',
     },
@@ -237,7 +239,7 @@ export const ui = {
       },
     },
     home: {
-      nav: { bands: 'Bands', story: 'Story', shows: 'Shows', code: 'Code', press: 'Presse', contact: 'Kontakt' },
+      nav: { bands: 'Bands', story: 'Story', shows: 'Shows', studio: 'Studio', code: 'Code', press: 'Presse', contact: 'Kontakt' },
       tagline: 'Gitarre / Bass / Code',
       location: 'Wien 1180 ← Chicago IL',
       heroLabel: 'Block A|Eingang 1|Stock 03 — 30 Jahre',
@@ -251,6 +253,8 @@ export const ui = {
       shortLabel: 'Kurzfassung',
       showsTitle: 'Aushang',
       codeTitle: 'Tagsüber',
+      studioTitle: 'Im Studio',
+      studioIntro: 'Platten, die ich produziert, aufgenommen oder als Toningenieur betreut habe, für meine Bands und andere.',
       backToFacade: 'Die Fassade',
       window: 'Fenster',
       bp: {
@@ -287,7 +291,7 @@ export const ui = {
       tickets: 'Tickets →',
       noShows: 'Neue Termine folgen.',
       codeBody:
-        'Abseits der Bühne schreibe ich Code. Ich habe einen Master in Informatik und habe für Digitalagenturen, Beratungsfirmen, den Finanzsektor, die Film- und Unterhaltungsbranche, die akademische Forschung und Big-Data-Bibliotheksarchive gearbeitet. Zuletzt arbeite ich als Agentic-AI-Entwickler bei einem deutsch-österreichischen Start-up aus den Bereichen Fahrrad und Nachhaltigkeit. Außerdem betreue ich seit 2015 die Website von Urge Overkill – ich weiß also, was eine Band online braucht.',
+        'Abseits der Bühne schreibe ich Code. Ich habe einen Master in Informatik und habe für Digitalagenturen, Beratungsfirmen, den Finanzsektor, die Film- und Unterhaltungsbranche, die akademische Forschung und Big-Data-Bibliotheksarchive gearbeitet. Zuletzt arbeite ich als Agentic-AI-Entwickler bei einem deutsch-österreichischen Start-up aus den Bereichen Fahrrad und Nachhaltigkeit. Außerdem betreue ich die Websites vieler Bands und baue neue KI-gestützte Webanwendungen, die Bands unterstützen.',
       work: 'Arbeit →',
       booking: 'Booking / Presse',
     },
