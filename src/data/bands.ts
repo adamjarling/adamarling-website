@@ -142,6 +142,10 @@ const allBands: Band[] = [
     slug: 'the-midnight-calls',
     name: 'THE MIDNIGHT CALLS',
     window: 11, years: '2022–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'Chicago', active: true,
+    releases: [
+      // Debut album (one pressing of 300, physical only) goes here once its title/year are confirmed.
+      { year: '2026', title: 'DOS', type: 'LP', label: 'Midnight Calls Records' },
+    ],
     metaKey: 'midnight.genre',
     blurbKey: 'midnight.description',
     note: {
@@ -168,6 +172,11 @@ const allBands: Band[] = [
     slug: 'warrior-soul',
     name: 'WARRIOR SOUL',
     window: 6, years: '2017–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'New York', active: true,
+    releases: [
+      { year: '2017', title: 'Back on the Lash', type: 'LP', label: 'Cargo Records' },
+      { year: '2019', title: "Rock 'n' Roll Disease", type: 'LP', label: 'Cargo / Livewire' },
+      { year: '2022', title: 'Out on Bail', type: 'LP', label: "Opening track “We're Alive”, my song" },
+    ],
     metaKey: 'warriorSoul.genre',
     blurbKey: 'warriorSoul.description',
     note: {
@@ -271,7 +280,7 @@ const allBands: Band[] = [
   {
     slug: 'the-cynics',
     name: 'THE CYNICS',
-    window: 2, years: '2004–2008', role: { en: 'Bass, fill-in', de: 'Bass, Aushilfe' }, city: 'Pittsburgh', active: false,
+    window: 2, years: '2006–2008', role: { en: 'Bass, fill-in', de: 'Bass, Aushilfe' }, city: 'Pittsburgh', active: false,
     heroPhoto: '/images/cynics-live-crowd.jpg',
     metaKey: 'legacy.cynics.era',
     blurbKey: 'legacy.cynics.description',
@@ -308,9 +317,12 @@ const allBands: Band[] = [
   {
     slug: 'the-early-sound',
     name: 'THE EARLY SOUND',
-    window: 3, years: '2011–2014', role: { en: 'Bass' }, city: 'Chicago', active: false,
-    page: false,
-    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+    window: 3, years: '~2013–2016', role: { en: 'Bass' }, city: 'Chicago', active: false,
+    metaKey: 'legacy.earlySound.era',
+    blurbKey: 'legacy.earlySound.description',
+    note: { en: '' },
+    links: [],
+    photos: [],
   },
   {
     slug: 'photograph',
@@ -323,14 +335,17 @@ const allBands: Band[] = [
     slug: 'abbarama',
     name: 'ABBARAMA',
     window: 7, years: '2017–2020', role: { en: 'Guitar', de: 'Gitarre' }, city: 'US', active: false,
-    page: false,
-    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+    metaKey: 'legacy.abbarama.era',
+    blurbKey: 'legacy.abbarama.description',
+    note: { en: '' },
+    // abbarama.com answered 403 to a link check on 2026-11-29; add the href once confirmed live.
+    links: [{ label: 'Website' }],
+    photos: [],
   },
   {
     slug: 'black-angus',
     name: 'BLACK ANGUS',
     window: 8, years: 'until 2024', role: { en: 'Bass' }, city: 'Chicago', active: false,
-    page: false,
     lineup: [
       { name: 'Taran de Pablos', role: 'vocals' },
       { name: 'R.B. Green', role: 'guitar' },
@@ -338,20 +353,34 @@ const allBands: Band[] = [
       { name: 'Adam Arling', role: 'bass' },
       { name: 'Dave Horniak', role: 'drums' },
     ],
-    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+    metaKey: 'legacy.blackAngus.era',
+    blurbKey: 'legacy.blackAngus.description',
+    note: { en: '' },
+    links: [{ label: 'Website', href: 'https://www.blackangusrock.com/' }],
+    photos: [],
   },
   {
     slug: 'keith-scott',
     name: 'KEITH SCOTT',
-    window: 9, years: '2018–2025', role: { en: 'Bass, session', de: 'Bass, Session' }, city: 'Chicago', active: false,
-    page: false,
-    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+    window: 9, years: '~2011–2025', role: { en: 'Bass, session', de: 'Bass, Session' }, city: 'Chicago', active: false,
+    releases: [
+      { year: '2018', title: 'Better World Out There', type: 'LP' },
+      { year: '2023', title: 'One Nation Under the Blues', type: 'LP' },
+      { year: '2025', title: 'Back to State Street', type: 'LP' },
+    ],
+    metaKey: 'legacy.keithScott.era',
+    blurbKey: 'legacy.keithScott.description',
+    note: { en: '' },
+    links: [{ label: 'Website', href: 'https://www.keithscottblues.com/' }],
+    photos: [],
   },
   {
     slug: 'furbaby-and-the-tight-spaces',
     name: 'FURBABY & THE TIGHT SPACES',
-    window: 10, years: '2020–', role: { en: 'Vocals, guitar', de: 'Gesang, Gitarre' }, city: 'Chicago', active: false,
-    page: false,
+    window: 10, years: '2020–', role: { en: 'Founder, vocals and guitar', de: 'Gründer, Gesang und Gitarre' }, city: 'Chicago', active: false,
+    releases: [
+      { year: '2021', title: 'Furbaby & the Tight Spaces', type: 'LP', label: 'Cargo Records UK' },
+    ],
     lineup: [
       { name: 'Adam Arling', role: 'vocals, guitar' },
       { name: 'Anthony McQuaid', role: 'guitar' },
@@ -359,7 +388,11 @@ const allBands: Band[] = [
       { name: 'Tony Maietta', role: 'bass' },
       { name: 'Joe Winters', role: 'drums' },
     ],
-    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+    metaKey: 'legacy.furbaby.era',
+    blurbKey: 'legacy.furbaby.description',
+    note: { en: '' },
+    links: [],
+    photos: [],
   },
   {
     slug: 'abbey-road',

@@ -40,12 +40,37 @@ export const ui = {
       cynics: {
         era: 'Pittsburgh · Garage Rock · Since 1983',
         description:
-          'Legendary garage rock institution from Pittsburgh, active since 1983 and founders of the influential independent label Get Hip Records. USA Today hailed their album Here We Are as "one of the best neo-garage-rock albums in years." Adam toured and recorded with the band during the late 2000s.',
+          'Legendary garage rock institution from Pittsburgh, active since 1983 and founders of the influential independent label Get Hip Records. USA Today hailed their album Here We Are as "one of the best neo-garage-rock albums in years." Adam played bass with the band from 2006 to 2008.',
       },
       rtz: {
         era: 'Illinois · Rock · Summer 2024',
         description:
           'Played bass in the backing band for Robin Taylor Zander in summer 2024, alongside Frank Ferrer (Guns N\' Roses) on drums and Adam Krier (Lucky Boys Confusion) on keys. Two shows in Illinois, including opening for Pat Benatar in Orland Park and a night on the On the Dock Stage in Rockford with members of Cheap Trick in attendance.',
+      },
+      earlySound: {
+        era: 'Chicago · Rock · ~2013–2016',
+        description:
+          'A Chicago supergroup featuring Scott Lucas of Local H and Adam Krier of Lucky Boys Confusion, with Nico on vocals and Adam on bass. The band played Chicago clubs including the Double Door and made seven recordings that have never been released.',
+      },
+      abbarama: {
+        era: 'US · ABBA Show Band · 2017–2020',
+        description:
+          'An ABBA show band playing across the US. Adam played guitar from 2017 until the band’s last show, in Los Angeles a week before the COVID lockdown in 2020.',
+      },
+      blackAngus: {
+        era: 'Chicago · Bon Scott-era AC/DC Tribute',
+        description:
+          'A Bon Scott-era AC/DC tribute of veteran Chicago musicians: Taran de Pablos on vocals, R.B. Green and Tony McQuaid on guitars, Dave Horniak on drums and Adam on bass. Adam played with the band until a month before he moved to Vienna in 2024.',
+      },
+      keithScott: {
+        era: 'Chicago · Blues',
+        description:
+          'Keith Scott is a Chicago blues guitarist and singer. Adam played bass as a session player on three of his albums: Better World Out There (2018), One Nation Under the Blues (2023) and Back to State Street (2025).',
+      },
+      furbaby: {
+        era: 'Chicago · Rock · Since 2020',
+        description:
+          'The project Adam founded during COVID and fronts on vocals and guitar, with Anthony McQuaid on guitar, Colin Cosgrove on keys, Tony Maietta on bass and Joe Winters on drums. Its self-titled album came out on Cargo Records UK in 2021.',
       },
     },
     press: {
@@ -155,12 +180,37 @@ export const ui = {
       cynics: {
         era: 'Pittsburgh · Garage Rock · Seit 1983',
         description:
-          'Legendäre Garage-Rock-Institution aus Pittsburgh, seit 1983 aktiv und Gründer des einflussreichen Independent-Labels Get Hip Records. USA Today lobte ihr Album Here We Are als „eines der besten Neo-Garage-Rock-Alben seit Jahren". Adam tourte und nahm Ende der 2000er Jahre mit der Band auf.',
+          'Legendäre Garage-Rock-Institution aus Pittsburgh, seit 1983 aktiv und Gründer des einflussreichen Independent-Labels Get Hip Records. USA Today lobte ihr Album Here We Are als „eines der besten Neo-Garage-Rock-Alben seit Jahren". Adam spielte von 2006 bis 2008 Bass in der Band.',
       },
       rtz: {
         era: 'Illinois · Rock · Sommer 2024',
         description:
           'Spielte im Sommer 2024 Bass in der Begleitband von Robin Taylor Zander, zusammen mit Frank Ferrer (Guns N\' Roses) am Schlagzeug und Adam Krier (Lucky Boys Confusion) an den Keyboards. Zwei Shows in Illinois, darunter als Opener für Pat Benatar in Orland Park und ein Abend auf der On the Dock Stage in Rockford mit Mitgliedern von Cheap Trick im Publikum.',
+      },
+      earlySound: {
+        era: 'Chicago · Rock · ~2013–2016',
+        description:
+          'Eine Chicagoer Supergroup mit Scott Lucas von Local H und Adam Krier von Lucky Boys Confusion, Nico am Gesang und Adam am Bass. Die Band spielte in Chicagoer Clubs wie dem Double Door und nahm sieben Songs auf, die bis heute unveröffentlicht sind.',
+      },
+      abbarama: {
+        era: 'USA · ABBA-Showband · 2017–2020',
+        description:
+          'Eine ABBA-Showband, die quer durch die USA spielte. Adam spielte ab 2017 Gitarre, bis zur letzten Show der Band in Los Angeles, eine Woche vor dem COVID-Lockdown 2020.',
+      },
+      blackAngus: {
+        era: 'Chicago · AC/DC-Tribute der Bon-Scott-Ära',
+        description:
+          'Ein AC/DC-Tribute der Bon-Scott-Ära aus altgedienten Chicagoer Musikern: Taran de Pablos am Gesang, R.B. Green und Tony McQuaid an den Gitarren, Dave Horniak am Schlagzeug und Adam am Bass. Adam spielte mit der Band bis einen Monat vor seinem Umzug nach Wien 2024.',
+      },
+      keithScott: {
+        era: 'Chicago · Blues',
+        description:
+          'Keith Scott ist ein Chicagoer Bluesgitarrist und Sänger. Adam spielte als Sessionmusiker Bass auf drei seiner Alben: Better World Out There (2018), One Nation Under the Blues (2023) und Back to State Street (2025).',
+      },
+      furbaby: {
+        era: 'Chicago · Rock · Seit 2020',
+        description:
+          'Das Projekt, das Adam während COVID gegründet hat und als Sänger und Gitarrist anführt, mit Anthony McQuaid an der Gitarre, Colin Cosgrove an den Keys, Tony Maietta am Bass und Joe Winters am Schlagzeug. Das gleichnamige Album erschien 2021 bei Cargo Records UK.',
       },
     },
     press: {

@@ -5,29 +5,39 @@ the site shows **now** and where to change it. Tick items off as you answer them
 
 ## Bands
 
-- [ ] **The Cynics** (window 02, added at your request 2026-11-29). The archive has no Cynics entry,
-      so the window uses what your old band page said: **2004–2008 · Bass, fill-in · Pittsburgh**.
-      Confirm or correct the years, role and city. → `src/data/bands.ts`
-- [ ] **The Early Sound years.** Site shows **2011–2014** (design table). The archive says the
-      evidence points to about **2013–2014**, and it also flags a 2015 EP plan and a 2016 Double Door
-      thread against the 2014 end. Which do you want?
-- [ ] **Keith Scott years.** Site shows **2018–2025** (design table). The archive says
-      **~2011 (approximate)** for when you started.
-- [ ] **Black Angus years.** Site shows **until 2024**. The archive says the start was before 2018
-      but isn't known. Want a start year?
-- [ ] **Furbaby & the Tight Spaces role.** Site shows **Vocals, guitar**. The archive calls you the
-      **founder**. Add "founder"?
-- [ ] **Which page-less bands get a page?** The Early Sound, Photograph., ABBARAMA, Black Angus,
-      Keith Scott, Furbaby and Abbey Road are on the grid but not clickable (`page: false`). To give
-      one a page: set `page: true`, add `metaKey`/`blurbKey` copy in `src/i18n/ui.ts`, a `note`,
-      `links` and `photos`.
-- [ ] **Line-ups.** Only the Black Angus and Furbaby line-ups are filled in, because only those are
-      `[PINNED]` in the archive. The Early Sound, ABBARAMA and Keith Scott line-ups in the archive
-      are `[UNVERIFIED]`. Confirm them if you want them on future pages.
-- [ ] **Discographies.** Only The Last Vegas has one. Candidates from the archive (not yet on the
-      site): Furbaby's self-titled LP (Cargo Records UK, 2021); Keith Scott's *Better World Out
-      There* (2018), *One Nation Under the Blues* (2023), *Back to State Street* (2025). Warrior
-      Soul, Urge Overkill, The Cynics, The Midnight Calls: tell me which records you played on.
+Answered 2026-11-29 (also recorded in the band archive, commit `d4f4121`):
+
+- [x] **The Cynics:** 2006–2008, fill-in bass, Pittsburgh. Now has its own archive file
+      (`band-the-cynics.md`). The old site blurb said you "toured and recorded" with them;
+      "recorded" has no source, so the blurb now says "played bass with the band from 2006 to 2008".
+- [x] **The Early Sound:** ~2013–2016 (archive start, your 2016 end). Shown as `~2013–2016`.
+- [x] **Keith Scott:** ~2011–2025 (archive start; end = last album). Shown as `~2011–2025`.
+- [x] **Black Angus:** no start year; stays "until 2024".
+- [x] **Furbaby:** role is "Founder, vocals and guitar". The fact strip shows "Founder" big with
+      "Vocals and guitar" small.
+- [x] **New pages:** The Early Sound, ABBARAMA, Black Angus, Furbaby and Keith Scott now have
+      pages. Photograph. and Abbey Road stay grid-only.
+- [x] **Discographies added:** Furbaby (2021, Cargo Records UK); Keith Scott (three albums);
+      Warrior Soul (*Back on the Lash*, *Rock 'n' Roll Disease*, *Out on Bail*: opening track
+      "We're Alive"); The Midnight Calls (*DOS*).
+
+Still open:
+
+- [ ] **Midnight Calls debut album:** the archive has no title or year (physical only, 300
+      copies). Send them and it goes into the discography above *DOS*. Also: should the singles
+      that aren't on an album be listed?
+- [ ] **Blurbs for the five new pages** were drafted from `[PINNED]` archive facts only. Please
+      read them, EN and DE (`legacy.earlySound|abbarama|blackAngus|keithScott|furbaby` in
+      `src/i18n/ui.ts`). Each page shows its blurb under "Über die Band" until you write a
+      personal `note`.
+- [ ] **Photos for the five new pages.** None exist in `public/images/` yet, so these pages have no
+      hero and no photo grid. Any photo you add becomes the hero (or set `heroPhoto`).
+- [ ] **ABBARAMA website:** abbarama.com answered 403 to an automated check, so the link shows as
+      "to add". If the site is live, add its `href` in `bands.ts`.
+- [ ] **The Cynics:** member or fill-in? Did you record with them? Which shows did you play (the
+      2006 Spain tour poster, the Madrid poster)? Michael's and Gregg's surnames.
+- [ ] **Line-ups.** The Early Sound, ABBARAMA and Keith Scott line-ups in the archive are
+      `[UNVERIFIED]`, so their pages show none. Confirm them if you want them listed.
 
 ## Copy
 
