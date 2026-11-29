@@ -23,9 +23,10 @@ Answered 2026-11-29 (also recorded in the band archive, commit `d4f4121`):
 
 Still open:
 
-- [ ] **Midnight Calls debut album:** the archive has no title or year (physical only, 300
-      copies). Send them and it goes into the discography above *DOS*. Also: should the singles
-      that aren't on an album be listed?
+- [ ] **Midnight Calls debut album:** came out in 2025 as a one-print release; *DOS* is the
+      official full release (you, 2026-11-29). The site lists only *DOS* for now. To list the debut
+      too, send its title; the archive still has none. Also: should the singles that aren't on an
+      album be listed?
 - [ ] **Blurbs for the five new pages** were drafted from `[PINNED]` archive facts only. Please
       read them, EN and DE (`legacy.earlySound|abbarama|blackAngus|keithScott|furbaby` in
       `src/i18n/ui.ts`). Each page shows its blurb under "Über die Band" until you write a
