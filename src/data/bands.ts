@@ -92,7 +92,7 @@ const allBands: Band[] = [
   {
     slug: 'the-drags',
     name: 'THE DRAGS',
-    window: 13, years: '2025–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'Wien', active: true,
+    window: 13, years: '2025–', role: { en: 'Bass' }, city: 'Wien', active: true,
     metaKey: 'drags.genre',
     blurbKey: 'drags.description',
     note: {
