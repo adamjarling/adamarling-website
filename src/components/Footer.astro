@@ -3,114 +3,70 @@ import { useTranslations } from '../i18n/utils';
 
 const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
 const t = useTranslations(lang);
+const isDE = lang === 'de';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const bare = (isDE ? path.replace(/^\/de/, '') : path) || '/';
+const enHref = bare;
+const deHref = bare === '/' ? '/de/' : `/de${bare}`;
+const pressHref = isDE ? '/de/press' : '/press';
 
 const social = [
   { label: 'Instagram', href: 'https://www.instagram.com/adamarling' },
-  { label: 'Spotify',   href: 'https://open.spotify.com/artist/3YH7l3x1bpAzYRIk9RFV9K' },
-  { label: 'Facebook',  href: 'https://www.facebook.com/adamarling' },
-  { label: 'LinkedIn',  href: 'https://www.linkedin.com/in/adamjarling/' },
+  { label: 'Spotify', href: 'https://open.spotify.com/artist/3YH7l3x1bpAzYRIk9RFV9K' },
+  { label: 'GitHub', href: 'https://github.com/adamjarling' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/adamjarling/' },
 ];
 ---
-<footer>
-  <div class="inner">
-    <div class="col col-brand">
-      <div class="logo">ADAM ARLING</div>
-      <div class="copy">{t('footer.copy')}</div>
-      <div class="neon-bar"></div>
-    </div>
-
-    <div class="col">
-      <div class="col-label">{t('footer.follow')}</div>
-      {
-        social.map((s) => (
-          <a href={s.href} target="_blank" rel="noopener noreferrer" class="item">
-            {s.label}
-          </a>
-        ))
-      }
-    </div>
-
-    <div class="col">
-      <div class="col-label">{t('footer.more')}</div>
-      <a href="mailto:aarling@gmail.com" class="item">{t('footer.press')}</a>
-      <a href="https://www.linkedin.com/in/adamjarling/" target="_blank" rel="noopener noreferrer" class="item">{t('footer.work')}</a>
-      <a href="https://medium.com/@adamjarling" target="_blank" rel="noopener noreferrer" class="item">{t('footer.writing')}</a>
-    </div>
-  </div>
+<footer id="kontakt" class="site-footer">
+  <span class="group">
+    <span>{t('home.booking')}:</span>
+    <a href="mailto:aarling@gmail.com">{t('home.nav.contact')}</a>
+    <a href={pressHref}>{t('home.nav.press')}</a>
+  </span>
+  <span class="group">
+    {
+      social.map((s) => (
+        <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+      ))
+    }
+    <span>
+      <a href={enHref} lang="en" aria-current={!isDE ? 'true' : undefined}>EN</a>
+      /
+      <a href={deHref} lang="de" aria-current={isDE ? 'true' : undefined}>DE</a>
+    </span>
+  </span>
 </footer>
 
 <style>
-  footer {
-    background: var(--text);
-    color: var(--bg);
-    padding: 48px 64px 48px 80px;
-  }
-
-  .inner {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
-    gap: 32px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-  }
-
-  .logo {
-    font-family: var(--font-display);
-    font-size: 26px;
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-    color: var(--bg);
-  }
-
-  .copy {
-    font-size: 11px;
-    color: #666;
-  }
-
-  .neon-bar {
-    margin-top: 16px;
-    width: 40px;
-    height: 4px;
-    background: var(--neon);
-  }
-
-  .col {
+  .site-footer {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .col-label {
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    color: var(--neon);
-    font-weight: 700;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px var(--gutter);
+    border-top: var(--rule);
+    font-size: 13px;
     text-transform: uppercase;
-    margin-bottom: 4px;
+    letter-spacing: 0.04em;
   }
 
-  .item {
-    color: #888;
-    transition: color 0.15s;
-    cursor: pointer;
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
   }
 
-  .item:hover {
-    color: var(--bg);
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  @media (max-width: 768px) {
-    footer {
-      padding: 40px 32px;
-    }
+  a:hover {
+    color: var(--signal-text);
+  }
 
-    .inner {
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-
-    .col-brand {
-      grid-column: span 2;
-    }
+  a[aria-current='true'] {
+    font-weight: 700;
   }
 </style>

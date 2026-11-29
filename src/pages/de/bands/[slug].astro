@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import Nav from '../../../components/Nav.astro';
+import Header from '../../../components/Header.astro';
 import BandPage from '../../../components/BandPage.astro';
 import Footer from '../../../components/Footer.astro';
 import { pagedBands, bandHref } from '../../../data/bands';
@@ -36,7 +36,7 @@ const musicGroupSchema = {
   lang="de"
   structuredData={[musicGroupSchema]}
 >
-  <Nav />
+  <Header />
   <BandPage band={band} lang="de" />
   <Footer />
 </Layout>
