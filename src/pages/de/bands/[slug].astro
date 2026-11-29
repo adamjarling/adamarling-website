@@ -3,11 +3,11 @@ import Layout from '../../../layouts/Layout.astro';
 import Nav from '../../../components/Nav.astro';
 import BandPage from '../../../components/BandPage.astro';
 import Footer from '../../../components/Footer.astro';
-import { bands, bandHref } from '../../../data/bands';
+import { pagedBands, bandHref } from '../../../data/bands';
 import { useTranslations } from '../../../i18n/utils';
 
 export function getStaticPaths() {
-  return bands.map((band) => ({ params: { slug: band.slug }, props: { band } }));
+  return pagedBands.map((band) => ({ params: { slug: band.slug }, props: { band } }));
 }
 
 const { band } = Astro.props;

@@ -1,19 +1,38 @@
 /**
- * Band pages — one entry per band, rendered at /bands/<slug> and /de/bands/<slug>.
+ * Bands — one entry per window of the Plattenbau facade. Bands with a page render at
+ * /bands/<slug> and /de/bands/<slug>; `page: false` bands appear on the homepage grid only.
  *
  * HOW TO EDIT
- *  - note ....... your personal thoughts on playing with the band. Leave `en` as an
- *                empty string and the page shows a dashed placeholder instead.
- *                Add `de` only if you want a German version; otherwise the English
- *                text is shown on the German page too.
- *  - photos ..... drop files in `public/images/` and reference them as `/images/<file>`.
- *                Any entry with no `src` renders as a dashed photo placeholder.
- *  - links ...... any entry with no `href` renders as a greyed-out "to add" chip,
- *                so unfinished links are visible but never broken.
+ *  - window ..... position on the facade / "Fenster" number. Defines grid order and prev/next.
+ *  - active ..... true = lit (red) window: a band Adam still plays in.
+ *  - page ....... false = window shows on the grid but has no page yet. Page-less bands may
+ *                leave metaKey/blurbKey/links/photos empty.
+ *  - note ....... your own words on playing with the band. Wrap ONE phrase in [[double
+ *                brackets]] to give it the red highlight. Empty `en` = the band blurb is shown
+ *                instead. `de` is optional; English is used on the German page otherwise.
+ *  - role /
+ *    status ..... `{ en, de? }`, same fallback rule as `note`. On the band page the role is
+ *                split at the first comma: "Guitar, founding member" → big "Guitar" + small rest.
+ *  - photos ..... drop files in `public/images/`, reference as `/images/<file>`. No `src` =
+ *                dashed placeholder. First photo is the big 2×2 tile; `span: 'wide'` = 2 columns.
+ *  - links ...... no `href` = greyed-out "to add" chip, so unfinished links are never broken.
  *  - metaKey /
- *    blurbKey ... dotted paths into src/i18n/ui.ts, reused so band copy lives in
- *                one place and picks up the existing German translations.
+ *    blurbKey ... dotted paths into src/i18n/ui.ts (shared with the German translations).
+ *  - releases / milestones / lineup ... optional; their band-page sections hide when empty.
  */
+
+export type Lang = 'en' | 'de';
+
+/** Text with an optional German version; English is the fallback. */
+export interface LocalText {
+  en: string;
+  de?: string;
+}
+
+export function local(text: LocalText | undefined, lang: Lang): string {
+  if (!text) return '';
+  return (lang === 'de' && text.de) || text.en;
+}
 
 export interface BandLink {
   label: string;
@@ -30,23 +49,50 @@ export interface BandPhoto {
   span?: 'wide';
 }
 
+export interface BandRelease {
+  year: string;
+  title: string;
+  type: 'LP' | 'EP';
+  label?: string;
+}
+
 export interface Band {
   slug: string;
   name: string;
-  /** Dotted key into ui.ts for the short meta line (era / genre). */
+  /** Facade position / Fenster number. Defines grid order and prev/next. */
+  window: number;
+  /** Shown as-is, e.g. '2003–2017 · 2024'. */
+  years: string;
+  role: LocalText;
+  city: string;
+  /** Lit window: Adam still plays in this band. */
+  active: boolean;
+  /** Fact-strip status for inactive bands, e.g. 'Pause'. Active bands show "Aktiv". */
+  status?: LocalText;
+  /** Small line under the status, e.g. 'Since 2018. Never dissolved.' */
+  statusNote?: LocalText;
+  /** Defaults to the first photo with a src. */
+  heroPhoto?: string;
+  releases?: BandRelease[];
+  milestones?: { year: string; text: LocalText }[];
+  lineup?: { name: string; role: string }[];
+  /** false = on the grid, but no page yet. */
+  page?: boolean;
+  /** Dotted key into ui.ts for the short meta line (era / genre). Empty for page-less bands. */
   metaKey: string;
-  /** Dotted key into ui.ts for the factual description. */
+  /** Dotted key into ui.ts for the factual description. Empty for page-less bands. */
   blurbKey: string;
-  /** Your own words. Empty string renders a placeholder. */
-  note: { en: string; de?: string };
+  /** Your own words. Empty string falls back to the blurb. */
+  note: LocalText;
   links: BandLink[];
   photos: BandPhoto[];
 }
 
-export const bands: Band[] = [
+const allBands: Band[] = [
   {
     slug: 'the-drags',
     name: 'THE DRAGS',
+    window: 13, years: '2025–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'Wien', active: true,
     metaKey: 'drags.genre',
     blurbKey: 'drags.description',
     note: {
@@ -72,6 +118,7 @@ export const bands: Band[] = [
   {
     slug: 'deloreans',
     name: 'DELOREANS',
+    window: 14, years: '2026–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'Wien', active: true,
     metaKey: 'deloreans.genre',
     blurbKey: 'deloreans.description',
     note: {
@@ -94,6 +141,7 @@ export const bands: Band[] = [
   {
     slug: 'the-midnight-calls',
     name: 'THE MIDNIGHT CALLS',
+    window: 11, years: '2022–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'Chicago', active: true,
     metaKey: 'midnight.genre',
     blurbKey: 'midnight.description',
     note: {
@@ -119,6 +167,7 @@ export const bands: Band[] = [
   {
     slug: 'warrior-soul',
     name: 'WARRIOR SOUL',
+    window: 6, years: '2017–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'New York', active: true,
     metaKey: 'warriorSoul.genre',
     blurbKey: 'warriorSoul.description',
     note: {
@@ -145,10 +194,40 @@ export const bands: Band[] = [
   {
     slug: 'the-last-vegas',
     name: 'THE LAST VEGAS',
+    window: 1, years: '2003–2017 · 2024', role: { en: 'Guitar, founding member', de: 'Gitarre, Gründungsmitglied' }, city: 'Chicago', active: false,
+    status: { en: 'Pause', de: 'Pause' },
+    statusNote: { en: 'Since 2018. Never dissolved.', de: 'Seit 2018. Nie aufgelöst.' },
+    heroPhoto: '/images/last-vegas-live-banner.jpg',
+    releases: [
+      { year: '2004', title: "Lick 'Em and Leave 'Em", type: 'LP', label: 'Get Hip Recordings' },
+      { year: '2006', title: 'Seal the Deal', type: 'LP', label: 'Get Hip Recordings' },
+      { year: '2007', title: 'High Class Trash', type: 'EP', label: 'Self-released' },
+      { year: '2008', title: 'The Last Vegas', type: 'LP', label: 'Self-released' },
+      { year: '2009', title: 'Whatever Gets You Off', type: 'LP', label: 'Eleven Seven Music · prod. Nikki Sixx' },
+      { year: '2011', title: 'Other Side', type: 'EP', label: 'Prod. Johnny K' },
+      { year: '2012', title: 'Bad Decisions', type: 'LP', label: 'FrostByte / AFM · prod. Johnny K' },
+      { year: '2014', title: 'Sweet Salvation', type: 'LP', label: 'The ILS Group · prod. Roy Z' },
+      { year: '2016', title: 'Eat Me', type: 'LP', label: 'AFM Records' },
+    ],
+    milestones: [
+      { year: '2003', text: { en: 'Signed to Get Hip Recordings. The band becomes a Chicago band.' } },
+      { year: '2009', text: { en: 'Opening for Mötley Crüe on their US tour.' } },
+      { year: '2012', text: { en: "Supporting Guns N' Roses." } },
+      { year: '2016', text: { en: 'Last full tour: five weeks in Europe, November–December.' } },
+      { year: '2024', text: { en: 'Last official show: Summerfest, Milwaukee, just before I moved to Vienna.' } },
+    ],
+    lineup: [
+      { name: 'Chad Cherry', role: 'vocals' },
+      { name: 'Adam Arling', role: 'guitar' },
+      { name: 'Johnny Wator', role: 'guitar' },
+      { name: 'Bryan Wilkinson', role: 'guitar' },
+      { name: 'Danny Smash', role: 'bass' },
+      { name: 'Nate Arling', role: 'drums' },
+    ],
     metaKey: 'legacy.lastVegas.era',
     blurbKey: 'legacy.lastVegas.description',
     note: {
-      en: 'My main band which defined most of my rock career. Started in college with my brother and some friends, it evolved into an underground punk/glam/garage touring machine which went and played everywhere. Eventually doing a record with Nikki Sixx and touring with Mötley Crüe, we lived in a van across North America and Europe for about 12 hard fought years. Unforgettable memories, brothers, and shaped everything about how I look at life as an old dude now :)',
+      en: 'My main band which defined most of my rock career. Started in college with my brother and some friends, it evolved into an underground punk/glam/garage touring machine which went and played everywhere. Eventually doing a record with Nikki Sixx and touring with Mötley Crüe, we lived in a van across North America and Europe for about 12 hard fought years. Unforgettable memories, [[brothers]], and shaped everything about how I look at life as an old dude now :)',
     },
     links: [
       { label: 'Wikipedia', href: 'https://en.wikipedia.org/wiki/The_Last_Vegas' },
@@ -157,20 +236,21 @@ export const bands: Band[] = [
       { label: 'Spotify', href: 'https://open.spotify.com/artist/7fXDfYeQzpPak5bAizQApC' },
     ],
     photos: [
-      { src: '/images/last-vegas.jpg', alt: 'The Last Vegas', span: 'wide' },
+      { src: '/images/last-vegas-promo-hills-2016.jpg', alt: 'The Last Vegas promotional photo in the Hollywood Hills, 2016', caption: 'Hollywood Hills, 2016' },
       { src: '/images/last-vegas-arena.jpg', alt: 'The Last Vegas backstage at the arena' },
-      { src: '/images/backstage-uk.jpg', alt: 'The Last Vegas backstage in the UK' },
-      { src: '/images/last-vegas-live-banner.jpg', alt: 'The Last Vegas performing live', span: 'wide' },
-      { src: '/images/last-vegas-live-bw.jpg', alt: 'The Last Vegas on stage' },
       { src: '/images/last-vegas-acdc-sign.jpg', alt: 'Dressing room sign: AC/DC and The Last Vegas' },
-      { src: '/images/last-vegas-promo-hills-2016.jpg', alt: 'The Last Vegas promotional photo in the Hollywood Hills, 2016', span: 'wide' },
+      { src: '/images/backstage-uk.jpg', alt: 'The Last Vegas backstage in the UK', caption: 'Backstage, UK' },
       { src: '/images/last-vegas-backstage-toast.jpg', alt: 'The Last Vegas backstage with drinks raised' },
-      { src: '/images/last-vegas-live-early.jpg', alt: 'The Last Vegas performing live' },
+      { src: '/images/last-vegas-live-bw.jpg', alt: 'The Last Vegas on stage', span: 'wide' },
+      { src: '/images/last-vegas-live-early.jpg', alt: 'The Last Vegas performing live', span: 'wide' },
+      { src: '/images/last-vegas.jpg', alt: 'The Last Vegas', span: 'wide' },
+      { src: '/images/last-vegas-live-banner.jpg', alt: 'The Last Vegas performing live', span: 'wide' },
     ],
   },
   {
     slug: 'urge-overkill',
     name: 'URGE OVERKILL',
+    window: 4, years: '2012–2018', role: { en: 'Bass' }, city: 'Chicago', active: false,
     metaKey: 'legacy.urgeOverkill.era',
     blurbKey: 'legacy.urgeOverkill.description',
     note: {
@@ -191,6 +271,8 @@ export const bands: Band[] = [
   {
     slug: 'the-cynics',
     name: 'THE CYNICS',
+    window: 2, years: '2004–2008', role: { en: 'Bass, fill-in', de: 'Bass, Aushilfe' }, city: 'Pittsburgh', active: false,
+    heroPhoto: '/images/cynics-live-crowd.jpg',
     metaKey: 'legacy.cynics.era',
     blurbKey: 'legacy.cynics.description',
     note: {
@@ -211,6 +293,7 @@ export const bands: Band[] = [
   {
     slug: 'robin-taylor-zander',
     name: 'ROBIN TAYLOR ZANDER',
+    window: 12, years: '2024', role: { en: 'Bass' }, city: 'Illinois', active: false,
     metaKey: 'legacy.rtz.era',
     blurbKey: 'legacy.rtz.description',
     note: { en: '' },
@@ -222,13 +305,100 @@ export const bands: Band[] = [
       { src: '/images/rtz-live-smoky-lawn.jpg', alt: 'Robin Taylor Zander’s band on stage at dusk, looking out over a huge crowd', span: 'wide' },
     ],
   },
+  {
+    slug: 'the-early-sound',
+    name: 'THE EARLY SOUND',
+    window: 3, years: '2011–2014', role: { en: 'Bass' }, city: 'Chicago', active: false,
+    page: false,
+    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+  },
+  {
+    slug: 'photograph',
+    name: 'PHOTOGRAPH.',
+    window: 5, years: '2014–2018', role: { en: 'Bass' }, city: 'Chicago', active: false,
+    page: false,
+    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+  },
+  {
+    slug: 'abbarama',
+    name: 'ABBARAMA',
+    window: 7, years: '2017–2020', role: { en: 'Guitar', de: 'Gitarre' }, city: 'US', active: false,
+    page: false,
+    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+  },
+  {
+    slug: 'black-angus',
+    name: 'BLACK ANGUS',
+    window: 8, years: 'until 2024', role: { en: 'Bass' }, city: 'Chicago', active: false,
+    page: false,
+    lineup: [
+      { name: 'Taran de Pablos', role: 'vocals' },
+      { name: 'R.B. Green', role: 'guitar' },
+      { name: 'Tony McQuaid', role: 'guitar' },
+      { name: 'Adam Arling', role: 'bass' },
+      { name: 'Dave Horniak', role: 'drums' },
+    ],
+    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+  },
+  {
+    slug: 'keith-scott',
+    name: 'KEITH SCOTT',
+    window: 9, years: '2018–2025', role: { en: 'Bass, session', de: 'Bass, Session' }, city: 'Chicago', active: false,
+    page: false,
+    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+  },
+  {
+    slug: 'furbaby-and-the-tight-spaces',
+    name: 'FURBABY & THE TIGHT SPACES',
+    window: 10, years: '2020–', role: { en: 'Vocals, guitar', de: 'Gesang, Gitarre' }, city: 'Chicago', active: false,
+    page: false,
+    lineup: [
+      { name: 'Adam Arling', role: 'vocals, guitar' },
+      { name: 'Anthony McQuaid', role: 'guitar' },
+      { name: 'Colin Cosgrove', role: 'keyboards' },
+      { name: 'Tony Maietta', role: 'bass' },
+      { name: 'Joe Winters', role: 'drums' },
+    ],
+    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+  },
+  {
+    slug: 'abbey-road',
+    name: 'ABBEY ROAD',
+    window: 15, years: '2026–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'Wien', active: true,
+    page: false,
+    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+  },
 ];
+
+/** Every band, in facade (window) order. */
+export const bands: Band[] = [...allBands].sort((a, b) => a.window - b.window);
+
+/** Bands that have their own page, in window order. Drives getStaticPaths and prev/next. */
+export const pagedBands: Band[] = bands.filter((b) => b.page !== false);
+
+export const totalWindows = bands.length;
 
 export function getBand(slug: string): Band | undefined {
   return bands.find((b) => b.slug === slug);
 }
 
+export function hasPage(band: Band | undefined): boolean {
+  return !!band && band.page !== false;
+}
+
+/** Zero-padded window number: 1 → '01'. */
+export function windowLabel(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+/** Previous/next band with a page, in window order. Undefined at either end. */
+export function getNeighbours(slug: string): { prev?: Band; next?: Band } {
+  const i = pagedBands.findIndex((b) => b.slug === slug);
+  if (i === -1) return {};
+  return { prev: pagedBands[i - 1], next: pagedBands[i + 1] };
+}
+
 /** Path to a band page in the given locale. */
-export function bandHref(slug: string, lang: 'en' | 'de'): string {
+export function bandHref(slug: string, lang: Lang): string {
   return lang === 'de' ? `/de/bands/${slug}` : `/bands/${slug}`;
 }

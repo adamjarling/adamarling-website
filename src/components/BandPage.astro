@@ -1,6 +1,6 @@
 ---
 import { useTranslations } from '../i18n/utils';
-import { bands, bandHref, type Band } from '../data/bands';
+import { pagedBands, bandHref, type Band } from '../data/bands';
 
 interface Props {
   band: Band;
@@ -11,8 +11,8 @@ const { band, lang } = Astro.props;
 const t = useTranslations(lang);
 
 const homeHref = lang === 'de' ? '/de/' : '/';
-const note = (lang === 'de' && band.note.de) || band.note.en;
-const others = bands.filter((b) => b.slug !== band.slug);
+const note = ((lang === 'de' && band.note.de) || band.note.en).replace(/\[\[|\]\]/g, '');
+const others = pagedBands.filter((b) => b.slug !== band.slug);
 const galleryPhotos = band.photos
   .filter((p) => p.src)
   .map((p) => ({ src: p.src, alt: p.alt, caption: p.caption ?? null }));
