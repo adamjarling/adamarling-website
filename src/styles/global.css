@@ -21,16 +21,6 @@
 
   --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-
-  /* Legacy tokens: still used by the old homepage components. Remove in cleanup (Phase 8). */
-  --bg: #F0EBE3;
-  --text: #111;
-  --muted: #555;
-  --line: rgba(17, 17, 17, 0.12);
-  --accent: #6b945A;
-  --neon: #E76F51;
-  --font-body: 'DM Sans', sans-serif;
-  --font-serif: 'Cormorant Garamond', serif;
 }
 
 @media (max-width: 640px) {
@@ -44,6 +34,9 @@ html {
 }
 
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font-mono);
@@ -51,6 +44,11 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Short pages (e.g. an empty press list) keep the footer at the bottom of the window. */
+body > footer {
+  margin-top: auto;
 }
 
 img {
@@ -117,9 +115,4 @@ button:focus-visible {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
 }
