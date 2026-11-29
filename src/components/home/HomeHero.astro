@@ -1,4 +1,5 @@
 ---
+import { imgUrl, imgSrcset } from '../../lib/seo';
 import { useTranslations } from '../../i18n/utils';
 
 const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
@@ -9,7 +10,9 @@ const [moveFrom, moveTo] = t('home.move').split('|');
 <section class="hero">
   <div class="photo">
     <img
-      src="/images/portrait-staircase.jpg"
+      src={imgUrl('/images/portrait-staircase.jpg', 1200)}
+      srcset={imgSrcset('/images/portrait-staircase.jpg')}
+      sizes="(min-width: 900px) 60vw, 100vw"
       alt={t('home.heroAlt')}
       class="bw-hero"
       loading="eager"
@@ -24,7 +27,7 @@ const [moveFrom, moveTo] = t('home.move').split('|');
     <p>{t('home.intro')}</p>
   </div>
 
-  <h1 class="arling"><span class="sr-only">Adam </span>Arling</h1>
+  <h1 class="arling"><span class="first">Adam<span class="sr-only"> </span></span>Arling</h1>
 
   <div class="move" aria-label={`${moveFrom} ${moveTo}, ${t('home.moveDate')}`}>
     <span aria-hidden="true">{moveFrom}<br />{moveTo}</span>
@@ -101,6 +104,17 @@ const [moveFrom, moveTo] = t('home.move').split('|');
     pointer-events: none;
   }
 
+  /* First name: a quiet ink line sitting on top of the red surname. */
+  .first {
+    display: block;
+    margin: 0 0 0.06em 0.03em;
+    font-size: 0.3em;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+
   .move {
     position: absolute;
     top: 0;
@@ -144,6 +158,11 @@ const [moveFrom, moveTo] = t('home.move').split('|');
       bottom: auto;
       margin: -0.4em 0 0 calc(var(--gutter) - 0.04em);
       font-size: min(25vw, 220px);
+    }
+
+    /* Here the first name sits on the photo's dark lower edge, so it goes cream. */
+    .first {
+      color: var(--on-signal);
     }
 
     .intro {

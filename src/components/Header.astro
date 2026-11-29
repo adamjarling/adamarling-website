@@ -1,5 +1,6 @@
 ---
 import { useTranslations } from '../i18n/utils';
+import { withSlash } from '../lib/seo';
 import { windowLabel, totalWindows } from '../data/bands';
 
 interface Props {
@@ -22,10 +23,10 @@ const isHome = bare === '/';
 const homeHref = isDE ? '/de/' : '/';
 // Section links are fragments on the homepage, absolute links from anywhere else.
 const section = (id: string) => (isHome ? `#${id}` : `${homeHref}#${id}`);
-const pressHref = isDE ? '/de/press' : '/press';
+const pressHref = isDE ? '/de/press/' : '/press/';
 // Keep the reader on the same page when switching language.
-const enHref = bare;
-const deHref = isHome ? '/de/' : `/de${bare}`;
+const enHref = withSlash(bare);
+const deHref = isHome ? '/de/' : withSlash(`/de${bare}`);
 ---
 <header class="site-header">
   {

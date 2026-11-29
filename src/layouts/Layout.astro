@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { useTranslations } from '../i18n/utils';
+import { withSlash } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -22,8 +23,8 @@ const {
   lang,
   ogTitle = title,
   ogDescription = description,
-  ogImage = '/images/og-default.jpg',
-  ogImageAlt = 'Adam Arling performing live',
+  ogImage = '/images/og-plattenbau.jpg',
+  ogImageAlt = 'Adam Arling, guitarist and bassist, Chicago to Vienna',
   ogImageWidth = 1200,
   ogImageHeight = 630,
   structuredData = [],
@@ -35,8 +36,8 @@ const t = useTranslations(isDE ? 'de' : 'en');
 // Locale-independent path, mirroring the language-switcher logic in Nav.astro.
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const barePath = (isDE ? path.replace(/^\/de/, '') : path) || '/';
-const enPath = barePath;
-const dePath = barePath === '/' ? '/de/' : `/de${barePath}`;
+const enPath = withSlash(barePath);
+const dePath = barePath === '/' ? '/de/' : withSlash(`/de${barePath}`);
 const currentPath = isDE ? dePath : enPath;
 
 const canonicalURL = new URL(currentPath, Astro.site);
@@ -52,7 +53,7 @@ const personSchema = {
   '@type': 'Person',
   name: 'Adam Arling',
   url: new URL('/', Astro.site).href,
-  image: new URL('/images/og-default.jpg', Astro.site).href,
+  image: new URL('/images/og-plattenbau.jpg', Astro.site).href,
   jobTitle: 'Musician',
   description: t('head.description'),
   sameAs: [
@@ -101,6 +102,7 @@ const personSchema = {
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImageURL.href} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Structured data -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />

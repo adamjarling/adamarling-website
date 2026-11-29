@@ -1,4 +1,5 @@
 ---
+import { imgUrl, imgSrcset } from '../../lib/seo';
 import { useTranslations } from '../../i18n/utils';
 import { facade } from '../../data/facade';
 import { getBand, hasPage, bandHref, windowLabel, local, type Band } from '../../data/bands';
@@ -32,7 +33,9 @@ const cells: Cell[] = facade.flatMap((c): Cell[] => {
         cell.kind === 'photo' ? (
           <li class:list={['cell', 'photo', cell.span === 2 && 'span-2']}>
             <img
-              src={cell.src}
+              src={imgUrl(cell.src, 800)}
+              srcset={imgSrcset(cell.src, [400, 800, 1200])}
+              sizes={cell.span === 2 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'}
               alt={cell.alt}
               class="bw"
               loading="lazy"

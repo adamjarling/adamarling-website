@@ -1,4 +1,5 @@
 ---
+import { imgUrl, imgSrcset } from '../lib/seo';
 import { useTranslations } from '../i18n/utils';
 import { bandHref, getNeighbours, local, windowLabel, type Band } from '../data/bands';
 
@@ -55,13 +56,13 @@ const fillerSpan = (4 - (photoUnits % 4)) % 4;
 
 const galleryPhotos = band.photos
   .filter((p) => p.src)
-  .map((p) => ({ src: p.src, alt: p.alt, caption: p.caption ?? null }));
+  .map((p) => ({ src: imgUrl(p.src!, 2000), alt: p.alt, caption: p.caption ?? null }));
 ---
 <article class="band">
   {
     heroSrc && (
       <section class="hero">
-        <img src={heroSrc} alt={heroAlt} class="bw-hero" loading="eager" fetchpriority="high" />
+        <img src={imgUrl(heroSrc, 1800)} srcset={imgSrcset(heroSrc, [800, 1200, 1800, 2400])} sizes="100vw" alt={heroAlt} class="bw-hero" loading="eager" fetchpriority="high" />
         <div class="hero-chip">
           {windowLabel(band.window)}
           <br />
@@ -143,10 +144,10 @@ const galleryPhotos = band.photos
               <button
                 type="button"
                 class="photo-trigger"
-                data-index={galleryPhotos.findIndex((p) => p.src === photo.src)}
+                data-index={band.photos.filter((p) => p.src).findIndex((p) => p.src === photo.src)}
                 aria-label={photo.alt}
               >
-                <img src={photo.src} alt={photo.alt} class="bw" loading="lazy" />
+                <img src={imgUrl(photo.src, 800)} srcset={imgSrcset(photo.src, [400, 800, 1200])} sizes={i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} alt={photo.alt} class="bw" loading="lazy" />
               </button>
             ) : (
               <div class="photo-placeholder">[ {photo.alt} ]</div>

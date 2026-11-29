@@ -4,7 +4,8 @@ export const ui = {
   en: {
     head: {
       title: 'Adam Arling — Musician',
-      description: 'Chicago-born musician living in Vienna. Guitar, vocals, rock & roll.',
+      description:
+        'Chicago-forged guitarist and bassist in Vienna: The Last Vegas, Warrior Soul, The Midnight Calls, The Drags. Producer and studio engineer.',
     },
     drags: {
       genre: 'Blues Garage Rock ✦ Vienna',
@@ -153,7 +154,7 @@ export const ui = {
     head: {
       title: 'Adam Arling — Musiker',
       description:
-        'In Chicago geborener Musiker, der in Wien lebt. Gitarre, Gesang, Rock & Roll.',
+        'In Chicago geschmiedeter Gitarrist und Bassist in Wien: The Last Vegas, Warrior Soul, The Midnight Calls, The Drags. Produzent und Toningenieur.',
     },
     drags: {
       genre: 'Blues Garage Rock ✦ Wien',
