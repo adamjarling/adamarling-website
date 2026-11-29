@@ -442,5 +442,5 @@ export function getNeighbours(slug: string): { prev?: Band; next?: Band } {
 
 /** Path to a band page in the given locale. */
 export function bandHref(slug: string, lang: Lang): string {
-  return lang === 'de' ? `/de/bands/${slug}` : `/bands/${slug}`;
+  return lang === 'de' ? `/de/bands/${slug}/` : `/bands/${slug}/`;
 }

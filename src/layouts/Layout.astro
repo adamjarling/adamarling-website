@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { useTranslations } from '../i18n/utils';
+import { withSlash } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -35,8 +36,8 @@ const t = useTranslations(isDE ? 'de' : 'en');
 // Locale-independent path, mirroring the language-switcher logic in Nav.astro.
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const barePath = (isDE ? path.replace(/^\/de/, '') : path) || '/';
-const enPath = barePath;
-const dePath = barePath === '/' ? '/de/' : `/de${barePath}`;
+const enPath = withSlash(barePath);
+const dePath = barePath === '/' ? '/de/' : withSlash(`/de${barePath}`);
 const currentPath = isDE ? dePath : enPath;
 
 const canonicalURL = new URL(currentPath, Astro.site);
