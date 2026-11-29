@@ -44,10 +44,12 @@ Still open:
 
 ## Studio (new section "Im Studio", 2026-11-29)
 
-- [ ] **What are you forgetting?** Candidates from the archive: **Hessler's first album** (the
-      archive has you as mixer, but Hessler is deliberately off the site; list it?); the
-      **Furbaby album** (did you record or produce it?); The Early Sound's unreleased recordings;
-      The Drags' debut in progress.
+- [x] **Hessler *Bad Blood* (2011)** and the **Furbaby album (2021)**: mixing and production,
+      now listed (2026-11-29).
+- [ ] **Anything else?** Still open: The Early Sound's unreleased recordings, The Drags' debut
+      in progress, Keith Scott sessions.
+- [ ] **Studio photos:** seven dashed slots, each with a suggested shot. Fill them in
+      `studioPhotos` in `src/data/studio.ts` (set `src`; edit `alt`/`caption` to match the photo).
 - [ ] **Last Vegas:** the row says "Most recordings from 2010 on, incl. Bad Decisions". Name
       the others (Other Side 2011, Sweet Salvation 2014, Eat Me 2016) if you engineered them.
 - [ ] **Midnight Calls:** "Guitars, 2022–". Name the releases (debut 2025, *DOS*) if you prefer.
