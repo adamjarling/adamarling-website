@@ -10,16 +10,16 @@
 
 # --- Legacy routes from the previous Next.js site -------------------------
 # The old adamarling.com served /bands and /photos as standalone pages.
-# The Astro site folds both into sections of the homepage.
+# The Astro site folds both into the homepage band grid ("Die Fassade").
 
 [[redirects]]
   from = "/bands"
-  to = "/#music"
+  to = "/#fassade"
   status = 301
 
 [[redirects]]
   from = "/photos"
-  to = "/#gallery"
+  to = "/#fassade"
   status = 301
 
 [[redirects]]
@@ -29,7 +29,7 @@
 
 [[redirects]]
   from = "/work"
-  to = "/"
+  to = "/#code"
   status = 301
 
 [[redirects]]

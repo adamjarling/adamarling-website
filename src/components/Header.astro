@@ -1,0 +1,124 @@
+---
+import { useTranslations } from '../i18n/utils';
+import { windowLabel, totalWindows } from '../data/bands';
+
+interface Props {
+  /** `band` = band-page header: back to the facade + "Fenster NN / 15". */
+  variant?: 'site' | 'band';
+  /** Window number of the current band (band variant only). */
+  window?: number;
+}
+
+const { variant = 'site', window } = Astro.props;
+const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
+const t = useTranslations(lang);
+const isDE = lang === 'de';
+
+// Locale-independent path, e.g. '/de/bands/the-drags' -> '/bands/the-drags'.
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const bare = (isDE ? path.replace(/^\/de/, '') : path) || '/';
+const isHome = bare === '/';
+
+const homeHref = isDE ? '/de/' : '/';
+// Section links are fragments on the homepage, absolute links from anywhere else.
+const section = (id: string) => (isHome ? `#${id}` : `${homeHref}#${id}`);
+const pressHref = isDE ? '/de/press' : '/press';
+// Keep the reader on the same page when switching language.
+const enHref = bare;
+const deHref = isHome ? '/de/' : `/de${bare}`;
+---
+<header class="site-header">
+  {
+    variant === 'band' ? (
+      <div class="id">
+        <a href={section('fassade')} class="strong">← {t('home.backToFacade')}</a>
+        <a href={homeHref}>Adam Arling</a>
+      </div>
+    ) : (
+      <div class="id">
+        <a href={homeHref} class="strong">Adam Arling</a>
+        <span>{t('home.tagline')}</span>
+        <span>{t('home.location')}</span>
+      </div>
+    )
+  }
+
+  <div class="right">
+    {
+      variant === 'band' ? (
+        window !== undefined && (
+          <span>{t('home.window')} {windowLabel(window)} / {totalWindows}</span>
+        )
+      ) : (
+        <nav aria-label="Main">
+          <a href={section('fassade')}>{t('home.nav.bands')}</a>
+          <a href={section('story')}>{t('home.nav.story')}</a>
+          <a href={section('aushang')}>{t('home.nav.shows')}</a>
+          <a href={section('studio')}>{t('home.nav.studio')}</a>
+          <a href={section('code')}>{t('home.nav.code')}</a>
+          <a href={pressHref} aria-current={bare === '/press' ? 'page' : undefined}>{t('home.nav.press')}</a>
+          <a href={section('kontakt')}>{t('home.nav.contact')}</a>
+        </nav>
+      )
+    }
+    <span class="lang">
+      <a href={enHref} lang="en" aria-current={!isDE ? 'true' : undefined}>EN</a>
+      /
+      <a href={deHref} lang="de" aria-current={isDE ? 'true' : undefined}>DE</a>
+    </span>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 18px var(--gutter);
+    border-bottom: var(--rule);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .id,
+  .right,
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 24px;
+  }
+
+  nav {
+    gap: 6px 22px;
+  }
+
+  .strong {
+    font-weight: 700;
+  }
+
+  a:hover,
+  a[aria-current='page'] {
+    color: var(--signal-text);
+  }
+
+  .lang a[aria-current='true'] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .site-header {
+      font-size: 12px;
+    }
+
+    .id,
+    nav {
+      gap: 4px 14px;
+    }
+  }
+</style>

@@ -5,36 +5,50 @@
 }
 
 :root {
-  --bg: #F0EBE3;
-  --text: #111;
-  --muted: #555;
-  --line: rgba(17, 17, 17, 0.12);
-  --accent: #6b945A;
-  --neon: #E76F51;
+  /* Plattenbau tokens — see design-handoff/plattenbau-2026/README.md */
+  --ground: #c8c5bd;        /* page background, "concrete" */
+  --ink: #111111;           /* text, rules, grid gutters, dark sections */
+  --signal: #c4211a;        /* lit windows, ARLING, large red only (3.4:1 on ground) */
+  --on-signal: #f2efe8;     /* text on red */
+  --signal-text: #a01a14;   /* small red text on ground */
+  --signal-on-ink: #e8574f; /* small red text on ink */
+  --rule: 3px solid var(--ink);
+  --gutter: 32px;
+  --photo-filter: grayscale(1) contrast(1.3);
+  --photo-filter-hero: grayscale(1) contrast(1.35);
+  /* ARLING in the hero; the facade's top padding is derived from it. */
+  --arling-size: clamp(120px, 22vw, 330px);
 
-  --font-display: 'Bebas Neue', sans-serif;
-  --font-mono: 'Space Mono', monospace;
-  --font-body: 'DM Sans', sans-serif;
-  --font-serif: 'Cormorant Garamond', serif;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 20px;
+  }
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Keep anchor targets clear of the sticky nav (~68px tall). */
-[id] {
-  scroll-margin-top: 84px;
-}
-
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-mono);
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Short pages (e.g. an empty press list) keep the footer at the bottom of the window. */
+body > footer {
+  margin-top: auto;
 }
 
 img {
@@ -48,7 +62,57 @@ a {
   text-decoration: none;
 }
 
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* ---- Shared utilities ---- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* B/W lives in CSS so the colour originals can be switched back on via one variable. */
+.bw {
+  filter: var(--photo-filter);
+}
+
+.bw-hero {
+  filter: var(--photo-filter-hero);
+}
+
+.chip {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--ink);
+  color: var(--ground);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adam Arling — Plattenbau</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#c8c5bd}
+a{color:#111}a:hover{color:#c4211a}
+.ph{background-color:#2b2b2a;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px)}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Mono', monospace; color: #111; background: #c8c5bd; min-height: 100vh">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 32px; border-bottom: 3px solid #111; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase">
+<div style="display: flex; gap: 24px; flex-wrap: wrap"><strong>Adam Arling</strong><span>Gitarre / Bass / Code</span><span>Wien 1180 ← Chicago IL</span></div>
+<nav style="display: flex; gap: 22px; flex-wrap: wrap"><a href="#fassade">Bands</a><a href="#story">Story</a><a href="#termine">Shows</a><a href="#code">Code</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+
+<section style="position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-bottom: 3px solid #111">
+<div style="grid-column: 5 / 13; min-height: 760px; position: relative; overflow: hidden; background: #111">
+<img src="/_blob/f64b77ed02119513007d870abb1fbc9d" alt="Adam sitting on a stone stairway in Vienna" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: grayscale(1) contrast(1.35) brightness(0.95)">
+</div>
+<div style="grid-column: 1 / 5; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-start; padding: 32px; gap: 40px; border-right: 3px solid #111">
+<div style="font-size: 13px; line-height: 1.6; text-transform: uppercase">Block A<br>Eingang 1<br>Stock 03 — 30 Jahre</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 360px">I play guitar and bass. I grew up in Chicago rock clubs, toured with my bands across the US, Europe, Australia and New Zealand, and in 2024 moved to Vienna.</p>
+</div>
+<h1 style="position: absolute; left: 24px; bottom: -0.42em; margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(120px, 22vw, 330px); line-height: 0.8; letter-spacing: -0.01em; text-transform: uppercase; {{ nameStyle }}">Arling</h1>
+<div style="position: absolute; right: 0; top: 0; background: #c4211a; color: #f2efe8; padding: 22px 26px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 34px; line-height: 0.95; text-transform: uppercase">Chicago<br>→ Wien<br><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500">05.08.2024</span></div>
+</section>
+
+<section id="fassade" style="padding: 220px 32px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px">
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(64px, 9vw, 140px); line-height: 0.85; text-transform: uppercase">Die Fassade</h2>
+<p style="margin: 0; max-width: 340px; font-size: 13px; line-height: 1.6">Every window is a band. Read it bottom-left to top-right, like a building going up. <span style="background: #c4211a; color: #f2efe8; padding: 1px 6px">Lit windows</span> are still playing.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 3px; background: #111; border: 3px solid #111">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="16">
+<sc-if value="{{ c.isPhoto }}" hint-placeholder-val="{{ false }}">
+<div style="{{ c.cellStyle }}">
+<img src="{{ c.src }}" alt="{{ c.label }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ c.pos }}; filter: grayscale(1) contrast(1.3)">
+<span style="position: absolute; left: 0; bottom: 0; background: #111; color: #c8c5bd; padding: 4px 8px; font-size: 11px; text-transform: uppercase">{{ c.label }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ c.isBand }}" hint-placeholder-val="{{ true }}">
+<a href="{{ c.href }}" style="{{ c.cellStyle }}">
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span>{{ c.n }}</span><span>{{ c.city }}</span></div>
+<div>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 38px; line-height: 0.9; text-transform: uppercase">{{ c.name }}</div>
+<div style="margin-top: 10px; font-size: 12px; line-height: 1.5">{{ c.yrs }}<br>{{ c.role }}</div>
+</div>
+</a>
+</sc-if>
+</sc-for>
+</div>
+</section>
+
+<section id="story" style="display: flex; flex-wrap: wrap; border-top: 3px solid #111; border-bottom: 3px solid #111; margin-top: 64px">
+<div style="flex: 1 1 420px; padding: 48px 32px; border-right: 3px solid #111; background: #111; color: #c8c5bd">
+<div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em">Teil I — 41.88° N</div>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 120px; line-height: 0.85; margin: 16px 0 28px; text-transform: uppercase">Chicago</div>
+<p style="margin: 0 0 16px; font-size: 15px; line-height: 1.65; max-width: 460px">I came up as a founding guitarist of The Last Vegas, a hard rock band we built from a DIY touring van into a signed act. Nikki Sixx signed us to Eleven Seven Music and produced <em>Whatever Gets You Off</em>. We opened for Mötley Crüe in 2009 and Guns N' Roses in 2012.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; max-width: 460px">Alongside that: bass in Urge Overkill, guitar in Kory Clarke's Warrior Soul, and a lot of nights as a sideman in Chicago rock.</p>
+</div>
+<div style="flex: 1 1 420px; padding: 0 0 48px">
+<img src="/_blob/2ac4d5c083477f487a29f7e6cf7b5952" alt="Adam with arms spread in front of a monument in Vienna" style="display: block; width: 100%; height: 420px; object-fit: cover; object-position: 50% 70%; filter: grayscale(1) contrast(1.3); border-bottom: 3px solid #111">
+<div style="padding: 40px 32px 0">
+<div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em">Teil II — 48.21° N</div>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 120px; line-height: 0.85; margin: 16px 0 28px; text-transform: uppercase; color: #c4211a">Wien</div>
+<p style="margin: 0 0 16px; font-size: 15px; line-height: 1.65; max-width: 460px">In August 2024 my wife and I moved to Vienna. Now I play guitar in The Drags, a blues garage rock band writing our debut album, in DeLoreans, an acoustic 80s duo with Zoltán Bátky, and in a local project playing The Beatles' <em>Revolver</em>.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; max-width: 460px">I still fly back for Warrior Soul and The Midnight Calls.</p>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; border-bottom: 3px solid #111">
+<div style="flex: 1 1 520px; min-height: 620px; position: relative; overflow: hidden; background: #111; border-right: 3px solid #111">
+<img src="/_blob/746a293ae5912ac04b6b7f708891d6e4" alt="Adam in a tiled stairwell doorway" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: grayscale(1) contrast(1.4)">
+</div>
+<div style="flex: 1 1 420px; background: #c4211a; color: #f2efe8; padding: 40px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em">Kurzfassung</div>
+<p style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: clamp(48px, 5.4vw, 84px); line-height: 0.92; text-transform: uppercase">Chicago-forged guitarist and bassist in Vienna.</p>
+<a href="#fassade" style="color: #f2efe8; font-size: 13px; text-transform: uppercase">All bands ↑</a>
+</div>
+</section>
+
+<section id="termine" style="padding: 80px 32px">
+<h2 style="margin: 0 0 24px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7vw, 110px); line-height: 0.85; text-transform: uppercase">Aushang</h2>
+<div style="border-top: 3px solid #111">
+<sc-for list="{{ shows }}" as="s" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 120px; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #111; font-size: 15px">
+<strong style="font-family: 'Big Shoulders Display', sans-serif; font-size: 30px; font-weight: 800">{{ s.date }}</strong>
+<span style="text-transform: uppercase">{{ s.band }}</span>
+<span>{{ s.venue }}</span>
+<a href="#" style="text-align: right; text-transform: uppercase; font-size: 13px">Tickets →</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="code" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; padding: 56px 32px; background: #111; color: #c8c5bd">
+<div style="flex: 0 0 auto; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 90px; line-height: 0.85; text-transform: uppercase">Tagsüber</div>
+<p style="flex: 1 1 380px; margin: 0; font-size: 15px; line-height: 1.65; max-width: 640px">Offstage, I build websites. I started in library technology at Northwestern University, moved into agency work, and now build sites for clients on Squarespace and Webflow. I've run Urge Overkill's site since 2015, so I know what a band needs from a website. <a href="#" style="color: #c8c5bd">Work →</a></p>
+</section>
+
+<footer id="kontakt" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 24px 32px; font-size: 13px; text-transform: uppercase; border-top: 3px solid #111">
+<span>Booking / Presse: <a href="#">Kontakt</a></span>
+<span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">Instagram</a><a href="#">Spotify</a><a href="#">GitHub</a><a href="#">EN / DE</a></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;nameColor&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Black&quot;,&quot;Black, white outline&quot;,&quot;Grey, thin black outline&quot;,&quot;Red&quot;],&quot;default&quot;:&quot;Red&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:4500}}">
+class Component extends DCLogic {
+  renderVals() {
+    const bands = [
+      ['01','The Last Vegas','2003–2017 · 2024','Guitar, founding member','Chicago',false],
+      ['02','The Early Sound','2011–2014','Bass','Chicago',false],
+      ['03','Urge Overkill','2012–2018','Bass','Chicago',false],
+      ['04','Photograph.','2014–2018','Bass','Chicago',false],
+      ['05','Warrior Soul','2017–','Guitar','New York',true],
+      ['06','ABBARAMA','2017–2020','Guitar','US',false],
+      ['07','Black Angus','until 2024','Bass','Chicago',false],
+      ['08','Keith Scott','2018–2025','Bass, session','Chicago',false],
+      ['09','Furbaby & the Tight Spaces','2020–','Vocals, guitar','Chicago',false],
+      ['10','The Midnight Calls','2022–','Guitar','Chicago',true],
+      ['11','Robin Taylor Zander','2024','Bass','Illinois',false],
+      ['12','The Drags','2025–','Guitar','Wien',true],
+      ['13','DeLoreans','2026–','Guitar','Wien',true],
+      ['14','Abbey Road','2026–','Guitar','Wien',true]
+    ];
+    const base = 'display: flex; flex-direction: column; justify-content: space-between; min-height: 230px; padding: 14px; box-sizing: border-box; text-decoration: none; ';
+    const band = bands.map(b => ({ isBand: true, isPhoto: false, href: b[0] === '01' ? 'Band-LastVegas.dc.html' : '#', n: b[0], name: b[1], yrs: b[2], role: b[3], city: b[4],
+      cellStyle: base + (b[5] ? 'background: #c4211a; color: #f2efe8;' : 'background: #c8c5bd; color: #111;') }));
+    const photo = (id, label, span, pos) => ({ isPhoto: true, isBand: false, label, src: '/_blob/' + id, pos: pos || '50% 50%',
+      cellStyle: 'position: relative; overflow: hidden; min-height: 230px; background: #111;' + (span ? ' grid-column: span 2;' : '') });
+    const cells = [
+      band[0], photo('42f6268eac807b98b852704caa8e9914', 'The Last Vegas, live', true), photo('41f09731d48f6a8975298d6b9ee20292', 'Dressing room sign'), band[1], band[2],
+      photo('5de610bce42e55179024d9a114219723', 'Urge Overkill, festival screen', true, '50% 30%'), band[3], band[4], photo('aea010fb44a871418b8a85532ee3b0fb', 'Warrior Soul', false, '50% 35%'), band[5],
+      band[6], band[7], band[8], band[9], photo('512706e6081d61f91a544f06e330cd30', 'On stage, Telecaster', true, '50% 40%'),
+      band[10], photo('e923205a47d763fd73eaa699b3251825', 'The Drags, Café Carina', false, '30% 50%'), band[11], band[12], photo('25df0ab5f4d8c94bef6bd0ccb19e0681', 'DeLoreans live'), band[13]
+    ];
+    const nc = this.props.nameColor ?? 'Black, white outline';
+    const nameStyle = nc === 'Red' ? 'color: #c4211a;'
+      : nc === 'Black' ? 'color: #111;'
+      : (nc === 'Grey, thin black outline' || nc === 'White, black outline') ? 'color: #c8c5bd; -webkit-text-stroke: 2px #111;'
+      : 'color: #111; -webkit-text-stroke: 6px #f2efe8; paint-order: stroke fill;';
+    return {
+      nameStyle,
+      cells,
+      shows: [
+        { date: '12.12.', band: 'DeLoreans', venue: 'Rock & Leiwand X-Mas Markt, Wien' },
+        { date: '31.12.', band: "Joe Leupold's New Year's Eve Bash", venue: 'Quattro, Wien' },
+        { date: '30.01.27', band: 'DeLoreans', venue: 'Rock X, Wien' },
+        { date: '09.03.27', band: 'The Drags + Daisy Chain', venue: 'Club Lucia, Wien' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

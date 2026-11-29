@@ -1,0 +1,222 @@
+---
+import { useTranslations } from '../../i18n/utils';
+import { facade } from '../../data/facade';
+import { getBand, hasPage, bandHref, windowLabel, local, type Band } from '../../data/bands';
+
+const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
+const t = useTranslations(lang);
+
+type Cell =
+  | { kind: 'band'; band: Band }
+  | { kind: 'photo'; src: string; alt: string; caption: string; span?: 2; position?: string };
+
+const cells: Cell[] = facade.flatMap((c): Cell[] => {
+  if (c.kind === 'photo') return [c];
+  const band = getBand(c.slug);
+  return band ? [{ kind: 'band', band }] : [];
+});
+---
+<section id="fassade" class="facade">
+  <div class="head">
+    <h2 class="display title">{t('home.facadeTitle')}</h2>
+    <p class="note">
+      {t('home.facadeNoteBefore')}
+      <span class="lit-chip">{t('home.facadeNoteLit')}</span>
+      {t('home.facadeNoteAfter')}
+    </p>
+  </div>
+
+  <ol class="grid">
+    {
+      cells.map((cell) =>
+        cell.kind === 'photo' ? (
+          <li class:list={['cell', 'photo', cell.span === 2 && 'span-2']}>
+            <img
+              src={cell.src}
+              alt={cell.alt}
+              class="bw"
+              loading="lazy"
+              style={cell.position ? `object-position: ${cell.position}` : undefined}
+            />
+            <span class="chip">{cell.caption}</span>
+          </li>
+        ) : (
+          <li class:list={['cell-wrap', cell.band.active && 'lit']}>
+            {(() => {
+              const b = cell.band;
+              const inner = (
+                <Fragment>
+                  <div class="top">
+                    <span>{windowLabel(b.window)}</span>
+                    <span>{b.city}</span>
+                  </div>
+                  <div>
+                    <div class="name">{b.name}</div>
+                    <div class="meta">
+                      {b.years}
+                      <br />
+                      {local(b.role, lang)}
+                    </div>
+                  </div>
+                </Fragment>
+              );
+              return hasPage(b) ? (
+                <a href={bandHref(b.slug, lang)} class="cell window">{inner}</a>
+              ) : (
+                <div class="cell window">{inner}</div>
+              );
+            })()}
+          </li>
+        )
+      )
+    }
+  </ol>
+</section>
+
+<style>
+  .facade {
+    /* Room for ARLING's overhang from the hero (0.42em of its size) plus breathing space. */
+    padding: calc(var(--arling-size) * 0.42 + 88px) var(--gutter) 40px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: clamp(64px, 9vw, 140px);
+  }
+
+  .note {
+    max-width: 340px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .lit-chip {
+    background: var(--signal);
+    color: var(--on-signal);
+    padding: 1px 6px;
+  }
+
+  .grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 3px;
+    background: var(--ink);
+    border: var(--rule);
+  }
+
+  .cell-wrap {
+    display: flex;
+  }
+
+  .cell {
+    min-height: 230px;
+  }
+
+  .window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px;
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .lit .window {
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+
+  a.window:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .lit a.window:hover {
+    background: var(--ink);
+    color: var(--signal-on-ink);
+  }
+
+  a.window:focus-visible {
+    outline-offset: -6px;
+    outline-color: var(--ink);
+  }
+
+  .lit a.window:focus-visible {
+    outline-color: var(--on-signal);
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .meta {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .photo {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .span-2 {
+    grid-column: span 2;
+  }
+
+  @media (max-width: 900px) {
+    .facade {
+      padding-top: 56px;
+    }
+  }
+
+  /* Phones: fixed 2 columns so double-width photos still fit. */
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cell {
+      min-height: 180px;
+    }
+
+    .window {
+      padding: 10px;
+    }
+
+    .name {
+      font-size: 28px;
+    }
+  }
+</style>

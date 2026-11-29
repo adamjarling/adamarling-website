@@ -6,46 +6,27 @@ export const ui = {
       title: 'Adam Arling — Musician',
       description: 'Chicago-born musician living in Vienna. Guitar, vocals, rock & roll.',
     },
-    nav: {
-      music: 'Music',
-      shows: 'Shows',
-      about: 'About',
-      gallery: 'Gallery',
-      press: 'Press',
-      contact: 'Contact',
-    },
-    hero: {
-      tagline: 'Musician ✦ Vienna ✦ Chicago ✦ Rock & Roll',
-      location: 'Vienna, AT ── Chicago, IL',
-    },
     drags: {
-      label: '★ New Project',
       genre: 'Blues Garage Rock ✦ Vienna',
       description:
         "A primal sound in the vein of Howlin' Wolf, Small Faces, Chess Records, Etta James, Mike Bloomfield — and anything cool or weird from the '60s and '70s.",
-      website: 'thedragsband.com',
-      listen: 'Listen',
     },
     deloreans: {
       genre: 'Acoustic 80s Rock Duo',
       description:
         'Classic hits from Bon Jovi, Whitesnake, Prince — reimagined with two acoustic guitars and a whole lot of soul.',
-      website: 'deloreans.at',
     },
     midnight: {
       genre: 'Classic Rock & Roll ✦ Chicago',
       description:
         '"They are one of those bands that, after seeing and hearing them, makes you think in that moment they are the best in the world." — Popular 1 (Spain), 8/10',
-      listen: 'Listen',
     },
     warriorSoul: {
       genre: 'Alternative Rock / Metal ✦ New York',
       description:
         'Legendary New York hard rock band signed to Geffen Records within nine months of forming. Toured with Queensrÿche, headlined the Kerrang! UK tour, and played Dynamo Open Air and Donington Monsters of Rock — 13+ albums and counting since 1987.',
-      listen: 'Listen',
     },
     legacy: {
-      featured: 'Featured',
       lastVegas: {
         era: 'Chicago · 2003–2025 · Hard Rock',
         description:
@@ -59,31 +40,43 @@ export const ui = {
       cynics: {
         era: 'Pittsburgh · Garage Rock · Since 1983',
         description:
-          'Legendary garage rock institution from Pittsburgh, active since 1983 and founders of the influential independent label Get Hip Records. USA Today hailed their album Here We Are as "one of the best neo-garage-rock albums in years." Adam toured and recorded with the band during the late 2000s.',
+          'Legendary garage rock institution from Pittsburgh, active since 1983 and founders of the influential independent label Get Hip Records. USA Today hailed their album Here We Are as "one of the best neo-garage-rock albums in years." Adam played bass with the band from 2006 to 2008.',
       },
       rtz: {
         era: 'Illinois · Rock · Summer 2024',
         description:
           'Played bass in the backing band for Robin Taylor Zander in summer 2024, alongside Frank Ferrer (Guns N\' Roses) on drums and Adam Krier (Lucky Boys Confusion) on keys. Two shows in Illinois, including opening for Pat Benatar in Orland Park and a night on the On the Dock Stage in Rockford with members of Cheap Trick in attendance.',
       },
-    },
-    shows: {
-      title: 'Upcoming Shows',
-      tickets: 'Tickets',
-    },
-    band: {
-      back: 'Back to home',
-      about: 'About the band',
-      note: 'In My Words',
-      notePlaceholder: 'Personal note — coming soon',
-      links: 'Links',
-      linkTodo: 'To add',
-      photos: 'Photos',
-      more: 'More bands',
-      view: 'Photos & Notes',
-    },
-    gallery: {
-      title: 'Gallery',
+      earlySound: {
+        era: 'Chicago · Rock · ~2013–2016',
+        description:
+          'A Chicago supergroup featuring Scott Lucas of Local H and Adam Krier of Lucky Boys Confusion, with Nico on vocals and Adam on bass. The band played Chicago clubs including the Double Door and made seven recordings that have never been released.',
+      },
+      abbarama: {
+        era: 'US · ABBA Show Band · 2017–2020',
+        description:
+          'An ABBA show band playing across the US. Adam played guitar from 2017 until the band’s last show, in Los Angeles a week before the COVID lockdown in 2020.',
+      },
+      blackAngus: {
+        era: 'Chicago · Bon Scott-era AC/DC Tribute',
+        description:
+          'A Bon Scott-era AC/DC tribute of veteran Chicago musicians: Taran de Pablos on vocals, R.B. Green and Tony McQuaid on guitars, Dave Horniak on drums and Adam on bass. Adam played with the band until a month before he moved to Vienna in 2024.',
+      },
+      keithScott: {
+        era: 'Chicago · Blues',
+        description:
+          'Keith Scott is a Chicago blues guitarist and singer. Adam played bass as a session player on three of his albums: Better World Out There (2018), One Nation Under the Blues (2023) and Back to State Street (2025).',
+      },
+      photograph: {
+        era: 'Chicago · Rock · 2014–2018',
+        description:
+          'A Chicago rock trio with Bryan Wilkinson on vocals, Adam on bass and his brother Nate Arling. The band played Chicago clubs including the Double Door, Cobra Lounge and Live Wire, and released the EP Beg and Prove, which Adam produced.',
+      },
+      furbaby: {
+        era: 'Chicago · Rock · Since 2020',
+        description:
+          'The project Adam founded during COVID and fronts on vocals and guitar, with Anthony McQuaid on guitar, Colin Cosgrove on keys, Tony Maietta on bass and Joe Winters on drums. Its self-titled album came out on Cargo Records UK in 2021.',
+      },
     },
     press: {
       title: 'Press',
@@ -97,18 +90,63 @@ export const ui = {
         video: 'Video',
       },
     },
-    about: {
-      bio: "Chicago-born, Vienna-based. Credits include The Last Vegas, Urge Overkill, The Cynics, and Warrior Soul. Shared stages with AC/DC, Guns N' Roses, Mötley Crüe, and ZZ Top across America and Europe.",
-      press: 'Press Kit',
-      contact: 'Contact',
-    },
-    footer: {
-      follow: 'Follow',
-      more: 'More',
-      press: 'Press / EPK',
-      work: 'Work Experience',
-      writing: 'Writing',
-      copy: '© 2026 ✦ Vienna, Austria',
+    home: {
+      nav: { bands: 'Bands', story: 'Story', shows: 'Shows', studio: 'Studio', code: 'Code', press: 'Presse', contact: 'Kontakt' },
+      tagline: 'Gitarre / Bass / Code',
+      location: 'Wien 1180 ← Chicago IL',
+      heroLabel: 'Block A|Eingang 1|Stock 03 — 30 Jahre',
+      move: 'Chicago|→ Wien',
+      moveDate: '05.08.2024',
+      facadeTitle: 'Die Fassade',
+      part1Label: 'Teil I — 41.88° N',
+      part1City: 'Chicago',
+      part2Label: 'Teil II — 48.21° N',
+      part2City: 'Wien',
+      shortLabel: 'Kurzfassung',
+      showsTitle: 'Aushang',
+      codeTitle: 'Tagsüber',
+      studioTitle: 'Im Studio',
+      studioPhotoTodo: 'Photo to add',
+      studioIntro: 'Records I produced, recorded or engineered, for my own bands and others.',
+      backToFacade: 'Die Fassade',
+      window: 'Fenster',
+      bp: {
+        years: 'Jahre',
+        me: 'Ich',
+        city: 'Stadt',
+        releases: 'Releases',
+        status: 'Status',
+        active: 'Aktiv',
+        inWords: 'In meinen|Worten',
+        aboutBand: 'Über die|Band',
+        discography: 'Diskografie',
+        stations: 'Stationen',
+        lineup: 'Besetzung',
+        back: 'Zurück',
+        linkTodo: 'To add',
+        photoClose: 'Close',
+        photoPrev: 'Previous photo',
+        photoNext: 'Next photo',
+      },
+      intro: 'I play guitar and bass. I grew up in Chicago rock clubs, toured with my bands across the US, Europe, Canada, Australia and New Zealand, and in 2024 moved to Vienna.',
+      heroAlt: 'Adam sitting on a stone stairway in Vienna',
+      facadeNoteBefore: 'Every window is a band, filed in the order it happened.',
+      facadeNoteLit: 'Lit windows',
+      facadeNoteAfter: 'are still playing.',
+      part1a: "I came up as a founding guitarist of The Last Vegas, a hard rock band we built from a DIY touring van into a signed act. We started out in the international garage punk scene with Get Hip Records, then Nikki Sixx signed us to Eleven Seven Music and produced <em>Whatever Gets You Off</em>. We opened for Mötley Crüe, AC/DC, Guns N' Roses, you name it.",
+      part1b: "Alongside that: had the honor of playing bass in 2 of my fave bands The Cynics and Urge Overkill. Also the honor of jamming guitar behind the iconic, legendary Kory Clarke in Warrior Soul, and a lot of nights as a sideman in Chicago rock.",
+      statueAlt: 'Adam with arms spread in front of a monument in Vienna',
+      part2a: "In August 2024 my wife and I moved to Vienna. I fell into the local blues scene, and now I play bass in The Drags, a blues garage rock band writing our debut album, guitar in DeLoreans, an acoustic 80s duo with Zoltán Bátky, and in a few local blues based projects ranging from a Beatles album cover project, to three-hour session sideman gigs. I have a hard time saying no 😎, but then again life's pretty short.",
+      part2b: 'I still fly around Europe and the USA for Warrior Soul and The Midnight Calls gigs. Seeing where this crazy road leads…',
+      darkAlt: 'Adam in a tiled stairwell doorway',
+      shortLine: 'Chicago-forged guitarist and bassist in Vienna.',
+      allBands: 'All bands ↑',
+      tickets: 'Tickets →',
+      noShows: 'New dates coming soon.',
+      codeBody:
+        "Offstage, I write code, have a M.S. in applied computer science and have worked in digital agencies, consulting, the film and music industry, and academic cultural heritage archives. Currently I'm a senior agentic AI engineer at a cool German-Austrian eco-friendly startup in the biking industry. I also run a ton of websites and build new AI-driven web apps to help bands help themselves.",
+      work: 'Work →',
+      booking: 'Booking / Press',
     },
   },
   de: {
@@ -117,46 +155,27 @@ export const ui = {
       description:
         'In Chicago geborener Musiker, der in Wien lebt. Gitarre, Gesang, Rock & Roll.',
     },
-    nav: {
-      music: 'Musik',
-      shows: 'Shows',
-      about: 'Über mich',
-      gallery: 'Galerie',
-      press: 'Presse',
-      contact: 'Kontakt',
-    },
-    hero: {
-      tagline: 'Musiker ✦ Wien ✦ Chicago ✦ Rock & Roll',
-      location: 'Wien, AT ── Chicago, IL',
-    },
     drags: {
-      label: '★ Neues Projekt',
       genre: 'Blues Garage Rock ✦ Wien',
       description:
         "Ein ursprünglicher Sound im Stil von Howlin' Wolf, Small Faces, Chess Records, Etta James, Mike Bloomfield — und allem Coolen und Verrückten aus den 60ern und 70ern.",
-      website: 'thedragsband.com',
-      listen: 'Anhören',
     },
     deloreans: {
       genre: 'Akustisches 80er Rock-Duo',
       description:
         'Klassische Hits von Bon Jovi, Whitesnake, Prince — neu interpretiert mit zwei Akustikgitarren und viel Seele.',
-      website: 'deloreans.at',
     },
     midnight: {
       genre: 'Classic Rock & Roll ✦ Chicago',
       description:
         '"Sie sind eine dieser Bands, bei denen man nach dem Sehen und Hören in diesem Moment denkt, sie seien die beste der Welt." — Popular 1 (Spanien), 8/10',
-      listen: 'Anhören',
     },
     warriorSoul: {
       genre: 'Alternative Rock / Metal ✦ New York',
       description:
         'Legendäre Hardrock-Band aus New York, die innerhalb von neun Monaten nach ihrer Gründung bei Geffen Records unterschrieb. Tourte mit Queensrÿche, headlinete die Kerrang!-UK-Tour und spielte beim Dynamo Open Air und Donington Monsters of Rock — über 13 Alben seit 1987.',
-      listen: 'Anhören',
     },
     legacy: {
-      featured: 'Hervorgehoben',
       lastVegas: {
         era: 'Chicago · 2003–2025 · Hard Rock',
         description:
@@ -170,31 +189,43 @@ export const ui = {
       cynics: {
         era: 'Pittsburgh · Garage Rock · Seit 1983',
         description:
-          'Legendäre Garage-Rock-Institution aus Pittsburgh, seit 1983 aktiv und Gründer des einflussreichen Independent-Labels Get Hip Records. USA Today lobte ihr Album Here We Are als „eines der besten Neo-Garage-Rock-Alben seit Jahren". Adam tourte und nahm Ende der 2000er Jahre mit der Band auf.',
+          'Legendäre Garage-Rock-Institution aus Pittsburgh, seit 1983 aktiv und Gründer des einflussreichen Independent-Labels Get Hip Records. USA Today lobte ihr Album Here We Are als „eines der besten Neo-Garage-Rock-Alben seit Jahren". Adam spielte von 2006 bis 2008 Bass in der Band.',
       },
       rtz: {
         era: 'Illinois · Rock · Sommer 2024',
         description:
           'Spielte im Sommer 2024 Bass in der Begleitband von Robin Taylor Zander, zusammen mit Frank Ferrer (Guns N\' Roses) am Schlagzeug und Adam Krier (Lucky Boys Confusion) an den Keyboards. Zwei Shows in Illinois, darunter als Opener für Pat Benatar in Orland Park und ein Abend auf der On the Dock Stage in Rockford mit Mitgliedern von Cheap Trick im Publikum.',
       },
-    },
-    shows: {
-      title: 'Bevorstehende Shows',
-      tickets: 'Tickets',
-    },
-    band: {
-      back: 'Zurück zur Startseite',
-      about: 'Über die Band',
-      note: 'In meinen Worten',
-      notePlaceholder: 'Persönliche Notiz — folgt',
-      links: 'Links',
-      linkTodo: 'Folgt',
-      photos: 'Fotos',
-      more: 'Weitere Bands',
-      view: 'Fotos & Notizen',
-    },
-    gallery: {
-      title: 'Galerie',
+      earlySound: {
+        era: 'Chicago · Rock · ~2013–2016',
+        description:
+          'Eine Chicagoer Supergroup mit Scott Lucas von Local H und Adam Krier von Lucky Boys Confusion, Nico am Gesang und Adam am Bass. Die Band spielte in Chicagoer Clubs wie dem Double Door und nahm sieben Songs auf, die bis heute unveröffentlicht sind.',
+      },
+      abbarama: {
+        era: 'USA · ABBA-Showband · 2017–2020',
+        description:
+          'Eine ABBA-Showband, die quer durch die USA spielte. Adam spielte ab 2017 Gitarre, bis zur letzten Show der Band in Los Angeles, eine Woche vor dem COVID-Lockdown 2020.',
+      },
+      blackAngus: {
+        era: 'Chicago · AC/DC-Tribute der Bon-Scott-Ära',
+        description:
+          'Ein AC/DC-Tribute der Bon-Scott-Ära aus altgedienten Chicagoer Musikern: Taran de Pablos am Gesang, R.B. Green und Tony McQuaid an den Gitarren, Dave Horniak am Schlagzeug und Adam am Bass. Adam spielte mit der Band bis einen Monat vor seinem Umzug nach Wien 2024.',
+      },
+      keithScott: {
+        era: 'Chicago · Blues',
+        description:
+          'Keith Scott ist ein Chicagoer Bluesgitarrist und Sänger. Adam spielte als Sessionmusiker Bass auf drei seiner Alben: Better World Out There (2018), One Nation Under the Blues (2023) und Back to State Street (2025).',
+      },
+      photograph: {
+        era: 'Chicago · Rock · 2014–2018',
+        description:
+          'Ein Chicagoer Rock-Trio mit Bryan Wilkinson am Gesang, Adam am Bass und seinem Bruder Nate Arling. Die Band spielte in Chicagoer Clubs wie dem Double Door, der Cobra Lounge und dem Live Wire und veröffentlichte die EP Beg and Prove, die Adam produziert hat.',
+      },
+      furbaby: {
+        era: 'Chicago · Rock · Seit 2020',
+        description:
+          'Das Projekt, das Adam während COVID gegründet hat und als Sänger und Gitarrist anführt, mit Anthony McQuaid an der Gitarre, Colin Cosgrove an den Keys, Tony Maietta am Bass und Joe Winters am Schlagzeug. Das gleichnamige Album erschien 2021 bei Cargo Records UK.',
+      },
     },
     press: {
       title: 'Presse',
@@ -208,18 +239,63 @@ export const ui = {
         video: 'Video',
       },
     },
-    about: {
-      bio: "In Chicago geboren, in Wien zu Hause. Mitgewirkt bei The Last Vegas, Urge Overkill, The Cynics und Warrior Soul. Gemeinsame Auftritte mit AC/DC, Guns N' Roses, Mötley Crüe und ZZ Top in Amerika und Europa.",
-      press: 'Pressemappe',
-      contact: 'Kontakt',
-    },
-    footer: {
-      follow: 'Folgen',
-      more: 'Mehr',
-      press: 'Presse / EPK',
-      work: 'Berufserfahrung',
-      writing: 'Texte',
-      copy: '© 2026 ✦ Wien, Österreich',
+    home: {
+      nav: { bands: 'Bands', story: 'Story', shows: 'Shows', studio: 'Studio', code: 'Code', press: 'Presse', contact: 'Kontakt' },
+      tagline: 'Gitarre / Bass / Code',
+      location: 'Wien 1180 ← Chicago IL',
+      heroLabel: 'Block A|Eingang 1|Stock 03 — 30 Jahre',
+      move: 'Chicago|→ Wien',
+      moveDate: '05.08.2024',
+      facadeTitle: 'Die Fassade',
+      part1Label: 'Teil I — 41.88° N',
+      part1City: 'Chicago',
+      part2Label: 'Teil II — 48.21° N',
+      part2City: 'Wien',
+      shortLabel: 'Kurzfassung',
+      showsTitle: 'Aushang',
+      codeTitle: 'Tagsüber',
+      studioTitle: 'Im Studio',
+      studioPhotoTodo: 'Foto folgt',
+      studioIntro: 'Platten, die ich produziert, aufgenommen oder als Toningenieur betreut habe, für meine Bands und andere.',
+      backToFacade: 'Die Fassade',
+      window: 'Fenster',
+      bp: {
+        years: 'Jahre',
+        me: 'Ich',
+        city: 'Stadt',
+        releases: 'Releases',
+        status: 'Status',
+        active: 'Aktiv',
+        inWords: 'In meinen|Worten',
+        aboutBand: 'Über die|Band',
+        discography: 'Diskografie',
+        stations: 'Stationen',
+        lineup: 'Besetzung',
+        back: 'Zurück',
+        linkTodo: 'Folgt',
+        photoClose: 'Schließen',
+        photoPrev: 'Vorheriges Foto',
+        photoNext: 'Nächstes Foto',
+      },
+      intro: 'Ich spiele Gitarre und Bass. Aufgewachsen bin ich in den Rockclubs von Chicago, mit meinen Bands habe ich die USA, Europa, Kanada, Australien und Neuseeland betourt, und 2024 bin ich nach Wien gezogen.',
+      heroAlt: 'Adam auf einer Steintreppe in Wien',
+      facadeNoteBefore: 'Jedes Fenster ist eine Band, abgelegt in der Reihenfolge, in der es passiert ist.',
+      facadeNoteLit: 'Erleuchtete Fenster',
+      facadeNoteAfter: 'spielen noch.',
+      part1a: "Angefangen habe ich als Gründungsgitarrist von The Last Vegas, einer Hardrock-Band, die wir vom DIY-Tourbus bis zum Plattenvertrag gebracht haben. Zuerst waren wir mit Get Hip Records in der internationalen Garage-Punk-Szene unterwegs, dann nahm uns Nikki Sixx bei Eleven Seven Music unter Vertrag und produzierte <em>Whatever Gets You Off</em>. Wir waren Vorband von Mötley Crüe, AC/DC, Guns N' Roses und so weiter.",
+      part1b: 'Daneben hatte ich die Ehre, bei zwei meiner Lieblingsbands Bass zu spielen, The Cynics und Urge Overkill. Und die Ehre, hinter dem legendären Kory Clarke bei Warrior Soul Gitarre zu spielen, dazu viele Nächte als Sideman in der Rockszene von Chicago.',
+      statueAlt: 'Adam mit ausgebreiteten Armen vor einem Denkmal in Wien',
+      part2a: 'Im August 2024 sind meine Frau und ich nach Wien gezogen. Ich bin in die lokale Bluesszene hineingerutscht und spiele jetzt Bass bei The Drags, einer Blues-Garage-Rock-Band, die gerade ihr Debütalbum schreibt, Gitarre bei DeLoreans, einem akustischen 80er-Duo mit Zoltán Bátky, und in ein paar lokalen Blues-Projekten, von einem Beatles-Album-Coverprojekt bis zu dreistündigen Session-Gigs als Sideman. Es fällt mir schwer, Nein zu sagen 😎, aber das Leben ist eben ziemlich kurz.',
+      part2b: 'Für Gigs mit Warrior Soul und The Midnight Calls fliege ich nach wie vor quer durch Europa und die USA. Mal sehen, wohin diese verrückte Straße noch führt …',
+      darkAlt: 'Adam in einem gefliesten Treppenhauseingang',
+      shortLine: 'In Chicago geschmiedeter Gitarrist und Bassist in Wien.',
+      allBands: 'Alle Bands ↑',
+      tickets: 'Tickets →',
+      noShows: 'Neue Termine folgen.',
+      codeBody:
+        'Abseits der Bühne schreibe ich Code. Ich habe einen M.S. in angewandter Informatik und habe in Digitalagenturen, in der Beratung, in der Film- und Musikbranche und in akademischen Kulturerbe-Archiven gearbeitet. Derzeit bin ich Senior Agentic AI Engineer bei einem coolen, umweltfreundlichen deutsch-österreichischen Start-up in der Fahrradbranche. Außerdem betreue ich jede Menge Websites und baue neue KI-gestützte Web-Apps, mit denen Bands sich selbst helfen können.',
+      work: 'Arbeit →',
+      booking: 'Booking / Presse',
     },
   },
 } as const;

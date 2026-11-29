@@ -1,0 +1,126 @@
+---
+import { useTranslations } from '../../i18n/utils';
+import { upcomingShows, formatShowDate } from '../../data/shows';
+import { getBand, hasPage, bandHref } from '../../data/bands';
+
+const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
+const t = useTranslations(lang);
+const shows = upcomingShows();
+---
+<section id="aushang" class="shows">
+  <h2 class="display title">{t('home.showsTitle')}</h2>
+  {
+    shows.length === 0 ? (
+      <p class="empty">{t('home.noShows')}</p>
+    ) : (
+      <ul class="list">
+        {shows.map((s) => {
+          const linkable = s.slug && hasPage(getBand(s.slug));
+          return (
+            <li class="row">
+              <time class="date" datetime={s.date}>{formatShowDate(s.date)}</time>
+              <span class="act">
+                {linkable ? <a href={bandHref(s.slug!, lang)}>{s.act}</a> : s.act}
+              </span>
+              <span class="venue">
+                {s.venue}, {s.city}
+                {s.note && <span class="extra">{s.note}</span>}
+              </span>
+              <span class="tix">
+                {s.ticketUrl && (
+                  <a href={s.ticketUrl} target="_blank" rel="noopener noreferrer">{t('home.tickets')}</a>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</section>
+
+<style>
+  .shows {
+    padding: 80px var(--gutter);
+  }
+
+  .title {
+    font-size: clamp(56px, 7vw, 110px);
+    margin-bottom: 24px;
+  }
+
+  .list {
+    list-style: none;
+    border-top: var(--rule);
+  }
+
+  .empty {
+    border-top: var(--rule);
+    padding-top: 18px;
+    text-transform: uppercase;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 120px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--ink);
+    font-size: 15px;
+  }
+
+  .date {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .act {
+    text-transform: uppercase;
+  }
+
+  .act a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .act a:hover,
+  .tix a:hover {
+    color: var(--signal-text);
+  }
+
+  .extra {
+    display: block;
+    font-size: 13px;
+  }
+
+  .tix {
+    text-align: right;
+    text-transform: uppercase;
+    font-size: 13px;
+  }
+
+  @media (max-width: 760px) {
+    .shows {
+      padding: 56px var(--gutter);
+    }
+
+    .row {
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 4px 16px;
+    }
+
+    .venue,
+    .tix {
+      grid-column: 2;
+      text-align: left;
+    }
+
+    .tix:empty {
+      display: none;
+    }
+  }
+</style>

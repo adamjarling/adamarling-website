@@ -1,6 +1,6 @@
 ---
 import { useTranslations } from '../i18n/utils';
-import { bands, bandHref, type Band } from '../data/bands';
+import { bandHref, getNeighbours, local, windowLabel, type Band } from '../data/bands';
 
 interface Props {
   band: Band;
@@ -10,386 +10,476 @@ interface Props {
 const { band, lang } = Astro.props;
 const t = useTranslations(lang);
 
-const homeHref = lang === 'de' ? '/de/' : '/';
-const note = (lang === 'de' && band.note.de) || band.note.en;
-const others = bands.filter((b) => b.slug !== band.slug);
+const facadeHref = lang === 'de' ? '/de/#fassade' : '/#fassade';
+const { prev, next } = getNeighbours(band.slug);
+
+const heroSrc = band.heroPhoto ?? band.photos.find((p) => p.src)?.src;
+const heroAlt = band.photos.find((p) => p.src === heroSrc)?.alt ?? band.name;
+
+// Role: "Guitar, founding member" → big "Guitar" + small "Founding member".
+const role = local(band.role, lang);
+const commaAt = role.indexOf(',');
+const roleMain = commaAt === -1 ? role : role.slice(0, commaAt);
+const roleRest = commaAt === -1 ? '' : role.slice(commaAt + 1).trim();
+const roleSub = roleRest && roleRest[0].toUpperCase() + roleRest.slice(1);
+
+// Years: '2003–2017 · 2024' → big '2003–2017' + small '· 2024', so the cell never wraps mid-range.
+const [yearsMain, ...yearsMore] = band.years.split(' · ');
+const yearsSub = yearsMore.length ? `· ${yearsMore.join(' · ')}` : '';
+
+// Releases: "7 LP + 2 EP".
+const releases = band.releases ?? [];
+const countOf = (type: 'LP' | 'EP') => releases.filter((r) => r.type === type).length;
+const releaseSummary = (['LP', 'EP'] as const)
+  .filter((type) => countOf(type) > 0)
+  .map((type) => `${countOf(type)} ${type}`)
+  .join(' + ');
+
+const status = band.active ? t('home.bp.active') : local(band.status, lang);
+const statusNote = local(band.statusNote, lang);
+
+// Note: one [[phrase]] gets the red highlight. Empty note falls back to the band blurb.
+const note = local(band.note, lang);
+const noteParts = note.split(/\[\[(.+?)\]\]/); // odd indices are highlighted
+const blurb = band.blurbKey ? t(band.blurbKey) : '';
+const wordsLabel = (note ? t('home.bp.inWords') : t('home.bp.aboutBand')).split('|');
+
+const milestones = band.milestones ?? [];
+const lineup = band.lineup ?? [];
+const hasRecords = releases.length > 0;
+const hasStations = milestones.length > 0 || lineup.length > 0;
+
+// Close the last row of the 4-column photo grid with a plain "wall" cell instead of a black gap.
+const photoUnits = band.photos.reduce((n, p, i) => n + (i === 0 ? 4 : p.span === 'wide' ? 2 : 1), 0);
+const fillerSpan = (4 - (photoUnits % 4)) % 4;
+
 const galleryPhotos = band.photos
   .filter((p) => p.src)
   .map((p) => ({ src: p.src, alt: p.alt, caption: p.caption ?? null }));
 ---
 <article class="band">
-  <header class="band-header">
-    <a href={homeHref} class="back">← {t('band.back')}</a>
-    <h1 class="band-name">{band.name}</h1>
-    <div class="meta">{t(band.metaKey)}</div>
-  </header>
-
-  <div class="body">
-    <div class="prose">
-      <section class="block">
-        <h2 class="block-title">{t('band.about')}</h2>
-        <p class="blurb">{t(band.blurbKey)}</p>
+  {
+    heroSrc && (
+      <section class="hero">
+        <img src={heroSrc} alt={heroAlt} class="bw-hero" loading="eager" fetchpriority="high" />
+        <div class="hero-chip">
+          {windowLabel(band.window)}
+          <br />
+          {band.city}
+        </div>
       </section>
+    )
+  }
 
-      <section class="block">
-        <h2 class="block-title">{t('band.note')}</h2>
-        {
-          note ? (
-            <p class="note">{note}</p>
-          ) : (
-            <div class="note-placeholder">[ {t('band.notePlaceholder')} ]</div>
-          )
-        }
+  <section class="name-band">
+    <h1 class="display name">{band.name}</h1>
+  </section>
+
+  <dl class="facts">
+    <div class="fact">
+      <dt class="label">{t('home.bp.years')}</dt>
+      <dd>
+        <span class="fact-big">{yearsMain}</span>
+        {yearsSub && <span class="fact-small">{yearsSub}</span>}
+      </dd>
+    </div>
+    <div class="fact">
+      <dt class="label">{t('home.bp.me')}</dt>
+      <dd>
+        <span class="fact-big">{roleMain}</span>
+        {roleSub && <span class="fact-small">{roleSub}</span>}
+      </dd>
+    </div>
+    <div class="fact">
+      <dt class="label">{t('home.bp.city')}</dt>
+      <dd class="fact-big">{band.city}</dd>
+    </div>
+    {
+      releaseSummary && (
+        <div class="fact">
+          <dt class="label">{t('home.bp.releases')}</dt>
+          <dd class="fact-big">{releaseSummary}</dd>
+        </div>
+      )
+    }
+    {
+      status && (
+        <div class="fact fact-status">
+          <dt class="label">{t('home.bp.status')}</dt>
+          <dd>
+            <span class="fact-big">{status}</span>
+            {statusNote && <span class="fact-small">{statusNote}</span>}
+          </dd>
+        </div>
+      )
+    }
+  </dl>
+
+  {
+    (note || blurb) && (
+      <section class="words">
+        <div class="label words-label">
+          {wordsLabel[0]}
+          <br />
+          {wordsLabel[1]}
+        </div>
+        {note ? (
+          <blockquote class="quote">
+            {noteParts.map((part, i) => (i % 2 === 1 ? <mark>{part}</mark> : part))}
+          </blockquote>
+        ) : (
+          <p class="blurb">{blurb}</p>
+        )}
       </section>
-    </div>
+    )
+  }
 
-    <aside class="links-col">
-      <h2 class="block-title">{t('band.links')}</h2>
-      <ul class="links">
-        {
-          band.links.map((link) => (
-            <li>
-              {link.href ? (
-                <a href={link.href} target="_blank" rel="noopener noreferrer" class="link">
-                  <span class="link-label">{link.label}</span>
-                  <span class="link-arrow" aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                <span class="link link-todo">
-                  <span class="link-label">{link.label}</span>
-                  <span class="link-todo-tag">{t('band.linkTodo')}</span>
-                </span>
-              )}
-            </li>
-          ))
-        }
-      </ul>
-    </aside>
-  </div>
-
-  <section class="photos-section">
-    <div class="photos-header">
-      <h2 class="section-title">{t('band.photos')}</h2>
-      <div class="accent-line"></div>
-    </div>
-
-    <div class="photo-grid">
-      {
-        band.photos.map((photo) => (
-          <figure class:list={['photo', photo.span === 'wide' && 'span-2']}>
+  {
+    band.photos.length > 0 && (
+      <section class="photos">
+        {band.photos.map((photo, i) => (
+          <figure class:list={['photo', i === 0 && 'photo-lead', i > 0 && photo.span === 'wide' && 'span-2']}>
             {photo.src ? (
               <button
                 type="button"
                 class="photo-trigger"
                 data-index={galleryPhotos.findIndex((p) => p.src === photo.src)}
+                aria-label={photo.alt}
               >
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <img src={photo.src} alt={photo.alt} class="bw" loading="lazy" />
               </button>
             ) : (
               <div class="photo-placeholder">[ {photo.alt} ]</div>
             )}
-            {photo.caption && <figcaption>{photo.caption}</figcaption>}
+            {photo.caption && <figcaption class="chip">{photo.caption}</figcaption>}
           </figure>
-        ))
-      }
-    </div>
+        ))}
+        {fillerSpan > 0 && <div class="photo-filler" style={`grid-column: span ${fillerSpan}`} aria-hidden="true" />}
+      </section>
+    )
+  }
 
-    <div class="lightbox" id="lightbox">
-      <button type="button" class="lightbox-close" aria-label="Close">✕</button>
-      <button type="button" class="lightbox-prev" aria-label="Previous photo">‹</button>
-      <button type="button" class="lightbox-next" aria-label="Next photo">›</button>
-      <figure class="lightbox-figure">
-        <img class="lightbox-img" src="" alt="" />
-        <figcaption class="lightbox-caption"></figcaption>
-      </figure>
-    </div>
-  </section>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label={band.name}>
+    <button type="button" class="lightbox-close" aria-label={t('home.bp.photoClose')}>✕</button>
+    <button type="button" class="lightbox-prev" aria-label={t('home.bp.photoPrev')}>‹</button>
+    <button type="button" class="lightbox-next" aria-label={t('home.bp.photoNext')}>›</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
 
-  <script define:vars={{ galleryPhotos }}>
-    const lightbox = document.getElementById('lightbox');
-    const imgEl = lightbox.querySelector('.lightbox-img');
-    const captionEl = lightbox.querySelector('.lightbox-caption');
-    const closeBtn = lightbox.querySelector('.lightbox-close');
-    const prevBtn = lightbox.querySelector('.lightbox-prev');
-    const nextBtn = lightbox.querySelector('.lightbox-next');
-    const triggers = document.querySelectorAll('.photo-trigger');
+  {
+    (hasRecords || hasStations) && (
+      <section class="records">
+        {hasRecords && (
+          <div class="col col-disc">
+            <h2 class="display col-title">{t('home.bp.discography')}</h2>
+            <ol class="disc">
+              {releases.map((r) => (
+                <li class="disc-row">
+                  <span class="disc-year">{r.year}</span>
+                  <span class="disc-title">{r.title}</span>
+                  <span class="disc-type">{r.type}</span>
+                  <span class="disc-label">{r.label}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        {hasStations && (
+          <div class="col col-stations">
+            {milestones.length > 0 && (
+              <Fragment>
+                <h2 class="display col-title">{t('home.bp.stations')}</h2>
+                <ol class="marks">
+                  {milestones.map((m) => (
+                    <li class="mark">
+                      <span class="mark-year">{m.year}</span>
+                      <span>{local(m.text, lang)}</span>
+                    </li>
+                  ))}
+                </ol>
+              </Fragment>
+            )}
+            {lineup.length > 0 && (
+              <Fragment>
+                <h3 class="label lineup-title">{t('home.bp.lineup')}</h3>
+                <ul class="lineup">
+                  {lineup.map((m) => (
+                    <li>{m.name} — {m.role}</li>
+                  ))}
+                </ul>
+              </Fragment>
+            )}
+          </div>
+        )}
+      </section>
+    )
+  }
 
-    let currentIndex = 0;
+  {
+    band.links.length > 0 && (
+      <section class="links">
+        {band.links.map((link) =>
+          link.href ? (
+            <a href={link.href} target="_blank" rel="noopener noreferrer" class="link">
+              {link.label} <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <span class="link link-todo">
+              {link.label} <span class="todo-tag">{t('home.bp.linkTodo')}</span>
+            </span>
+          )
+        )}
+      </section>
+    )
+  }
 
-    function show(index) {
-      const total = galleryPhotos.length;
-      currentIndex = (index + total) % total;
-      const photo = galleryPhotos[currentIndex];
-      imgEl.src = photo.src;
-      imgEl.alt = photo.alt;
-      captionEl.textContent = photo.caption || '';
-      captionEl.hidden = !photo.caption;
+  <nav class="pager" aria-label={t('home.window')}>
+    {
+      prev ? (
+        <a href={bandHref(prev.slug, lang)} class="pager-cell">
+          <span class="label">← {t('home.window')} {windowLabel(prev.window)}</span>
+          <span class="display pager-name">{prev.name}</span>
+        </a>
+      ) : (
+        <a href={facadeHref} class="pager-cell">
+          <span class="label">← {t('home.bp.back')}</span>
+          <span class="display pager-name">{t('home.backToFacade')}</span>
+        </a>
+      )
     }
-
-    function open(index) {
-      show(index);
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
+    {
+      next ? (
+        <a href={bandHref(next.slug, lang)} class="pager-cell pager-next">
+          <span class="label">{t('home.window')} {windowLabel(next.window)} →</span>
+          <span class="display pager-name">{next.name}</span>
+        </a>
+      ) : (
+        <a href={facadeHref} class="pager-cell pager-next">
+          <span class="label">{t('home.bp.back')} →</span>
+          <span class="display pager-name">{t('home.backToFacade')}</span>
+        </a>
+      )
     }
-
-    function close() {
-      lightbox.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    triggers.forEach((btn) => {
-      btn.addEventListener('click', () => open(parseInt(btn.dataset.index, 10)));
-    });
-
-    closeBtn.addEventListener('click', close);
-    prevBtn.addEventListener('click', () => show(currentIndex - 1));
-    nextBtn.addEventListener('click', () => show(currentIndex + 1));
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) close();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(currentIndex - 1);
-      if (e.key === 'ArrowRight') show(currentIndex + 1);
-    });
-  </script>
-
-  <nav class="more">
-    <h2 class="block-title">{t('band.more')}</h2>
-    <div class="more-list">
-      {
-        others.map((b) => (
-          <a href={bandHref(b.slug, lang)} class="more-link">
-            {b.name}
-            <span class="more-arrow" aria-hidden="true">→</span>
-          </a>
-        ))
-      }
-    </div>
   </nav>
 </article>
 
+<script define:vars={{ galleryPhotos }}>
+  const lightbox = document.getElementById('lightbox');
+  const imgEl = lightbox.querySelector('.lightbox-img');
+  const captionEl = lightbox.querySelector('.lightbox-caption');
+  const closeBtn = lightbox.querySelector('.lightbox-close');
+  const prevBtn = lightbox.querySelector('.lightbox-prev');
+  const nextBtn = lightbox.querySelector('.lightbox-next');
+  const triggers = document.querySelectorAll('.photo-trigger');
+
+  let currentIndex = 0;
+  let lastTrigger = null;
+
+  function show(index) {
+    const total = galleryPhotos.length;
+    currentIndex = (index + total) % total;
+    const photo = galleryPhotos[currentIndex];
+    imgEl.src = photo.src;
+    imgEl.alt = photo.alt;
+    captionEl.textContent = photo.caption || '';
+    captionEl.hidden = !photo.caption;
+  }
+
+  function open(index, trigger) {
+    lastTrigger = trigger;
+    show(index);
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function close() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastTrigger) lastTrigger.focus();
+  }
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => open(parseInt(btn.dataset.index, 10), btn));
+  });
+
+  closeBtn.addEventListener('click', close);
+  prevBtn.addEventListener('click', () => show(currentIndex - 1));
+  nextBtn.addEventListener('click', () => show(currentIndex + 1));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(currentIndex - 1);
+    if (e.key === 'ArrowRight') show(currentIndex + 1);
+  });
+</script>
+
 <style>
-  /* Header */
-  .band-header {
+  /* 2 — Hero */
+  .hero {
     position: relative;
-    padding: 56px 64px 48px 80px;
-    border-bottom: 4px solid var(--text);
+    height: 640px;
+    overflow: hidden;
+    background: var(--ink);
+    border-bottom: var(--rule);
   }
 
-  .back {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 28px;
-    transition: color 0.15s;
+  .hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
   }
 
-  .back:hover {
-    color: var(--text);
-  }
-
-  .band-name {
-    font-family: var(--font-display);
-    font-size: clamp(56px, 9vw, 132px);
-    line-height: 0.88;
-    letter-spacing: 0.02em;
-    margin: 0 0 18px 0;
-  }
-
-  .meta {
-    font-family: var(--font-mono);
+  .hero-chip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: var(--ground);
+    padding: 14px 18px;
     font-size: 12px;
-    color: var(--accent);
+    line-height: 1.5;
     text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    border-right: var(--rule);
+    border-bottom: var(--rule);
   }
 
-  /* Body: prose + links */
-  .body {
+  /* 3 — Name */
+  .name-band {
+    background: var(--ink);
+    color: var(--ground);
+    padding: 28px var(--gutter) 20px;
+    border-bottom: var(--rule);
+  }
+
+  .name {
+    font-size: clamp(64px, 13.5vw, 210px);
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  /* 4 — Fact strip */
+  .facts {
     display: grid;
-    grid-template-columns: 1fr 320px;
-    border-bottom: 4px solid var(--text);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3px;
+    background: var(--ink);
+    border-bottom: var(--rule);
   }
 
-  .prose {
-    padding: 56px 56px 56px 80px;
-    border-right: 2px solid var(--text);
+  .fact {
+    background: var(--ground);
+    padding: 18px 20px;
   }
 
-  .block + .block {
-    margin-top: 40px;
-  }
-
-  .block-title {
-    font-family: var(--font-mono);
+  .fact dt {
     font-size: 11px;
-    letter-spacing: 0.15em;
+  }
+
+  .fact dd {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fact-big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 1;
+    margin-top: 8px;
+  }
+
+  .fact-small {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .fact-status {
+    box-shadow: inset 0 0 0 4px var(--signal);
+  }
+
+  .fact-status dt {
+    color: var(--signal-text);
+  }
+
+  /* 5 — In meinen Worten */
+  .words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding: 72px var(--gutter);
+    border-bottom: var(--rule);
+  }
+
+  .words-label {
+    flex: 0 0 200px;
+    line-height: 1.6;
+  }
+
+  .quote,
+  .blurb {
+    flex: 1 1 560px;
+    max-width: 1000px;
+    font-family: var(--font-display);
+    font-weight: 800;
     text-transform: uppercase;
-    font-weight: 700;
-    color: var(--neon);
-    margin-bottom: 16px;
+  }
+
+  .quote {
+    font-size: clamp(32px, 3.4vw, 50px);
+    line-height: 1.05;
   }
 
   .blurb {
-    color: var(--muted);
-    line-height: 1.75;
-    font-size: 15px;
-    max-width: 620px;
+    font-size: clamp(26px, 2.6vw, 38px);
+    line-height: 1.1;
   }
 
-  .note {
-    font-family: var(--font-serif);
-    font-size: 21px;
-    line-height: 1.6;
-    max-width: 620px;
+  mark {
+    background: var(--signal);
+    color: var(--on-signal);
+    padding: 0 8px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
-  .note-placeholder {
-    padding: 28px 24px;
-    border: 1px dashed #999;
-    background: linear-gradient(145deg, #D4CFC5 0%, #C5BFB3 100%);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #888;
-    text-align: center;
-  }
-
-  /* Links */
-  .links-col {
-    padding: 56px 64px 56px 40px;
-  }
-
-  .links {
-    list-style: none;
-    margin-top: 4px;
-  }
-
-  .link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 0;
-    border-bottom: 1px solid rgba(17, 17, 17, 0.2);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-  }
-
-  a.link:hover {
-    color: var(--accent);
-  }
-
-  .link-arrow {
-    color: var(--accent);
-    transition: transform 0.2s ease;
-  }
-
-  a.link:hover .link-arrow {
-    transform: translate(3px, -3px);
-  }
-
-  .link-todo {
-    color: #999;
-  }
-
-  .link-todo-tag {
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    border: 1px dashed #999;
-    padding: 3px 7px;
-    flex-shrink: 0;
-  }
-
-  /* Photos */
-  .photos-section {
-    border-bottom: 4px solid var(--text);
-  }
-
-  .photos-header {
-    padding: 48px 64px 32px 80px;
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    border-bottom: 2px solid var(--text);
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(32px, 4vw, 48px);
-    letter-spacing: 0.03em;
-    flex-shrink: 0;
-  }
-
-  .accent-line {
-    flex: 1;
-    height: 4px;
-    background: var(--neon);
-  }
-
-  .photo-grid {
+  /* 6 — Photo grid */
+  .photos {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 300px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 278px;
+    /* Photo order isn't meaningful (unlike the facade), so let later photos back-fill gaps
+       left by wide ones. */
+    grid-auto-flow: dense;
     gap: 3px;
+    background: var(--ink);
+    border-bottom: var(--rule);
   }
 
   .photo {
     position: relative;
     overflow: hidden;
-    background: #d4cfc5;
+    background: var(--ink);
   }
 
-  .photo.span-2 {
+  .photo-lead {
     grid-column: span 2;
+    grid-row: span 2;
   }
 
-  .photo img,
-  .photo-placeholder {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.5s ease;
-  }
-
-  .photo:hover img {
-    transform: scale(1.05);
-  }
-
-  .photo-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 16px;
-    background: linear-gradient(145deg, #D4CFC5 0%, #C5BFB3 100%);
-    border: 1px dashed #999;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #888;
-  }
-
-  .photo figcaption {
-    padding: 10px 14px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted);
+  .span-2 {
+    grid-column: span 2;
   }
 
   .photo-trigger {
@@ -399,9 +489,45 @@ const galleryPhotos = band.photos
     padding: 0;
     border: none;
     background: none;
-    cursor: pointer;
+    cursor: zoom-in;
   }
 
+  .photo-trigger:focus-visible {
+    outline-offset: -6px;
+    outline-color: var(--ground);
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .photo:hover img {
+    transform: scale(1.04);
+  }
+
+  .photo-filler {
+    background: var(--ground);
+  }
+
+  .photo-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--ground);
+    border: 2px dashed #6f6d68;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #4a4844;
+  }
+
+  /* Lightbox */
   .lightbox {
     display: none;
     position: fixed;
@@ -410,10 +536,10 @@ const galleryPhotos = band.photos
     align-items: center;
     justify-content: center;
     padding: 48px;
-    background: rgba(17, 17, 17, 0.92);
+    background: rgba(17, 17, 17, 0.94);
   }
 
-  .lightbox.open {
+  .lightbox:global(.open) {
     display: flex;
   }
 
@@ -430,15 +556,14 @@ const galleryPhotos = band.photos
     max-width: 100%;
     max-height: 80vh;
     object-fit: contain;
-    display: block;
-    border: 3px solid var(--bg);
+    border: var(--rule);
+    border-color: var(--ground);
   }
 
   .lightbox-caption {
-    font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--bg);
-    text-align: center;
+    text-transform: uppercase;
+    color: var(--ground);
   }
 
   .lightbox-close,
@@ -447,22 +572,23 @@ const galleryPhotos = band.photos
     position: absolute;
     background: none;
     border: none;
-    color: var(--bg);
+    color: var(--ground);
     font-family: var(--font-display);
-    cursor: pointer;
+    font-weight: 800;
     line-height: 1;
-    transition: color 0.15s ease;
+    cursor: pointer;
+    padding: 12px;
   }
 
   .lightbox-close:hover,
   .lightbox-prev:hover,
   .lightbox-next:hover {
-    color: var(--neon);
+    color: var(--signal-on-ink);
   }
 
   .lightbox-close {
-    top: 24px;
-    right: 32px;
+    top: 16px;
+    right: 24px;
     font-size: 28px;
   }
 
@@ -470,99 +596,269 @@ const galleryPhotos = band.photos
   .lightbox-next {
     top: 50%;
     transform: translateY(-50%);
-    font-size: 56px;
-    padding: 12px;
+    font-size: 64px;
   }
 
   .lightbox-prev {
-    left: 16px;
+    left: 8px;
   }
 
   .lightbox-next {
-    right: 16px;
+    right: 8px;
   }
 
-  @media (max-width: 768px) {
+  /* 7 — Diskografie / Stationen / Besetzung */
+  .records {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: var(--rule);
+  }
+
+  .col {
+    padding: 56px var(--gutter);
+    min-width: 0;
+  }
+
+  .col-disc {
+    flex: 3 1 560px;
+  }
+
+  .col-stations {
+    flex: 2 1 380px;
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  /* Divider only when both columns sit side by side. */
+  .col-disc + .col-stations {
+    border-left: var(--rule);
+  }
+
+  .col-title {
+    font-size: clamp(56px, 6vw, 80px);
+    margin-bottom: 20px;
+  }
+
+  .disc {
+    list-style: none;
+    border-top: var(--rule);
+  }
+
+  .disc-row {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr) 60px minmax(0, 0.9fr);
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ink);
+    font-size: 14px;
+  }
+
+  .disc-year {
+    font-weight: 700;
+  }
+
+  .disc-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .disc-type {
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .disc-label {
+    font-size: 13px;
+  }
+
+  .marks {
+    list-style: none;
+  }
+
+  .mark {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid #4a4844;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .mark-year {
+    color: var(--signal-on-ink);
+    font-weight: 700;
+  }
+
+  .lineup-title {
+    margin-top: 36px;
+    font-weight: 400;
+  }
+
+  .col-stations > .lineup-title:first-child {
+    margin-top: 0;
+  }
+
+  .lineup {
+    list-style: none;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* 8 — Links */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 28px var(--gutter);
+    border-bottom: var(--rule);
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: var(--rule);
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  a.link:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .link-todo {
+    border-style: dashed;
+    border-color: #6f6d68;
+    color: #4a4844;
+  }
+
+  .todo-tag {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    border: 1px dashed #6f6d68;
+    padding: 2px 6px;
+  }
+
+  /* 9 — Prev / next */
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .pager-cell {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 36px var(--gutter);
+  }
+
+  .pager-cell:first-child {
+    border-right: var(--rule);
+  }
+
+  .pager-next {
+    text-align: right;
+    align-items: flex-end;
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .pager-name {
+    font-size: clamp(40px, 4vw, 56px);
+    line-height: 0.9;
+  }
+
+  .pager-cell:hover .pager-name {
+    color: var(--signal-text);
+  }
+
+  .pager-next:hover .pager-name {
+    color: var(--signal-on-ink);
+  }
+
+  .pager-next:focus-visible {
+    outline-color: var(--signal-on-ink);
+    outline-offset: -6px;
+  }
+
+  /* Tablet */
+  @media (max-width: 900px) {
+    .hero {
+      height: 50vh;
+      min-height: 320px;
+    }
+
+    .photos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 220px;
+    }
+
+    .photo-filler {
+      display: none;
+    }
+
+    .col-disc + .col-stations {
+      border-left: none;
+      border-top: var(--rule);
+    }
+
+    .disc-row {
+      grid-template-columns: 52px minmax(0, 1fr) 36px;
+    }
+
+    .disc-label {
+      grid-column: 2 / -1;
+    }
+
+    .pager-cell:first-child {
+      border-right: none;
+    }
+  }
+
+  /* Phone */
+  @media (max-width: 560px) {
+    .photos {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: 260px;
+    }
+
+    .photo-lead,
+    .span-2 {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    .words {
+      padding: 48px var(--gutter);
+      gap: 16px;
+    }
+
+    .words-label {
+      flex-basis: auto;
+    }
+
+    .fact-big {
+      font-size: 34px;
+    }
+
     .lightbox {
       padding: 24px;
     }
 
     .lightbox-prev,
     .lightbox-next {
-      font-size: 40px;
-    }
-  }
-
-  /* More bands */
-  .more {
-    padding: 48px 64px 56px 80px;
-    border-bottom: 4px solid var(--text);
-  }
-
-  .more-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .more-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border: 2px solid var(--text);
-    font-family: var(--font-display);
-    font-size: 22px;
-    letter-spacing: 0.04em;
-    line-height: 1;
-    transition: background 0.15s, color 0.15s;
-  }
-
-  .more-link:hover {
-    background: var(--text);
-    color: var(--bg);
-  }
-
-  .more-arrow {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--accent);
-  }
-
-  @media (max-width: 900px) {
-    .band-header {
-      padding: 40px 32px 36px 40px;
-    }
-
-    .body {
-      grid-template-columns: 1fr;
-    }
-
-    .prose {
-      padding: 40px 32px 40px 40px;
-      border-right: none;
-      border-bottom: 2px solid var(--text);
-    }
-
-    .links-col {
-      padding: 40px 32px 40px 40px;
-    }
-
-    .photos-header {
-      padding: 36px 32px 28px 40px;
-    }
-
-    .photo-grid {
-      grid-template-columns: repeat(2, 1fr);
-      grid-auto-rows: 220px;
-    }
-
-    .photo.span-2 {
-      grid-column: span 2;
-    }
-
-    .more {
-      padding: 36px 32px 44px 40px;
+      font-size: 44px;
     }
   }
 </style>

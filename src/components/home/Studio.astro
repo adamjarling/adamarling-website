@@ -1,0 +1,226 @@
+---
+import { useTranslations } from '../../i18n/utils';
+import { studio, studioPhotos } from '../../data/studio';
+import { getBand, hasPage, bandHref, local } from '../../data/bands';
+
+const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
+const t = useTranslations(lang);
+---
+<section id="studio" class="studio">
+  <div class="head">
+    <h2 class="display title">{t('home.studioTitle')}</h2>
+    <p class="intro">{t('home.studioIntro')}</p>
+  </div>
+
+  <div class="wall">
+    {
+      studioPhotos.map((p, i) => {
+        const alt = local(p.alt, lang);
+        const caption = local(p.caption, lang);
+        return (
+          <figure class:list={['shot', i === 0 && 'lead', i > 0 && p.span === 'wide' && 'wide']}>
+            {p.src ? (
+              <img src={p.src} alt={alt} class="bw" loading="lazy" />
+            ) : (
+              <div class="slot">
+                <span class="slot-tag">{t('home.studioPhotoTodo')}</span>
+                <span class="slot-text">{alt}</span>
+              </div>
+            )}
+            {caption && <figcaption class="chip">{caption}</figcaption>}
+          </figure>
+        );
+      })
+    }
+  </div>
+
+  <ul class="list">
+    {
+      studio.map((c) => {
+        const linkable = c.slug && hasPage(getBand(c.slug));
+        const title = local(c.title, lang);
+        return (
+          <li class="row">
+            <span class="years">{c.years}</span>
+            <span class="artist">
+              {linkable ? <a href={bandHref(c.slug!, lang)}>{c.artist}</a> : c.artist}
+            </span>
+            <span class:list={['what', c.release && 'release']}>{title}</span>
+            <span class="work">{local(c.work, lang)}</span>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .studio {
+    padding: 80px var(--gutter);
+    border-top: var(--rule);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .title {
+    font-size: clamp(56px, 7vw, 110px);
+  }
+
+  .intro {
+    max-width: 340px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* Photo wall: 4 columns, first tile 2×2, wide = 2 columns (same grammar as band pages). */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 240px;
+    grid-auto-flow: dense;
+    gap: 3px;
+    background: var(--ink);
+    border: var(--rule);
+    margin-bottom: 40px;
+  }
+
+  .shot {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .lead {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .wide {
+    grid-column: span 2;
+  }
+
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Empty slot: a dashed "window" waiting for its photo, with the suggested shot. */
+  .slot {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 20px 36px;
+    background: var(--ground);
+    outline: 2px dashed #6f6d68;
+    outline-offset: -12px;
+    text-align: center;
+    color: #4a4844;
+  }
+
+  .slot-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px dashed #6f6d68;
+    padding: 2px 6px;
+  }
+
+  .slot-text {
+    max-width: 30ch;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .lead .slot-text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .list {
+    list-style: none;
+    border-top: var(--rule);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 0.8fr) minmax(0, 1.2fr) 200px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--ink);
+    font-size: 15px;
+  }
+
+  .years {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .artist {
+    text-transform: uppercase;
+  }
+
+  .artist a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .artist a:hover {
+    color: var(--signal-text);
+  }
+
+  .release {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .work {
+    text-align: right;
+    text-transform: uppercase;
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 200px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .studio {
+      padding: 56px var(--gutter);
+    }
+
+    .row {
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 4px 16px;
+    }
+
+    .what,
+    .work {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>
