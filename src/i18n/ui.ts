@@ -135,7 +135,8 @@ export const ui = {
       allBands: 'All bands ↑',
       tickets: 'Tickets →',
       noShows: 'New dates coming soon.',
-      codeBody: "Offstage, I build websites. I started in library technology at Northwestern University, moved into agency work, and now build sites for clients on Squarespace and Webflow. I've run Urge Overkill's site since 2015, so I know what a band needs from a website.",
+      codeBody:
+        "Offstage, I write code. I have a master's degree in computer science and have worked for digital agencies, consulting firms, the financial sector, film and entertainment, academic research, and big-data library archives. Most recently, I've been working as an agentic AI developer at a German-Austrian startup in biking and sustainability. I've also run Urge Overkill's website since 2015, so I know what a band needs online.",
       work: 'Work →',
       booking: 'Booking / Press',
     },
@@ -275,7 +276,8 @@ export const ui = {
       allBands: 'Alle Bands ↑',
       tickets: 'Tickets →',
       noShows: 'Neue Termine folgen.',
-      codeBody: 'Abseits der Bühne baue ich Websites. Angefangen habe ich in der Bibliothekstechnik an der Northwestern University, dann kam Agenturarbeit, und heute baue ich Websites für Kunden auf Squarespace und Webflow. Die Website von Urge Overkill betreue ich seit 2015 – ich weiß also, was eine Band von ihrer Website braucht.',
+      codeBody:
+        'Abseits der Bühne schreibe ich Code. Ich habe einen Master in Informatik und habe für Digitalagenturen, Beratungsfirmen, den Finanzsektor, die Film- und Unterhaltungsbranche, die akademische Forschung und Big-Data-Bibliotheksarchive gearbeitet. Zuletzt arbeite ich als Agentic-AI-Entwickler bei einem deutsch-österreichischen Start-up aus den Bereichen Fahrrad und Nachhaltigkeit. Außerdem betreue ich seit 2015 die Website von Urge Overkill – ich weiß also, was eine Band online braucht.',
       work: 'Arbeit →',
       booking: 'Booking / Presse',
     },
