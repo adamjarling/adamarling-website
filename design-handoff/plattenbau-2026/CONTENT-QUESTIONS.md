@@ -23,10 +23,9 @@ Answered 2026-11-29 (also recorded in the band archive, commit `d4f4121`):
 
 Still open:
 
-- [ ] **Midnight Calls debut album:** came out in 2025 as a one-print release; *DOS* is the
-      official full release (you, 2026-11-29). The site lists only *DOS* for now. To list the debut
-      too, send its title; the archive still has none. Also: should the singles that aren't on an
-      album be listed?
+- [x] **Midnight Calls debut album:** *The Midnight Calls* (self-titled, 2025, one pressing of 300)
+      is now listed above *DOS*, the official full release.
+- [ ] **Midnight Calls singles:** should the singles that aren't on an album be listed?
 - [ ] **Blurbs for the five new pages** were drafted from `[PINNED]` archive facts only. Please
       read them, EN and DE (`legacy.earlySound|abbarama|blackAngus|keithScott|furbaby` in
       `src/i18n/ui.ts`). Each page shows its blurb under "Über die Band" until you write a
@@ -47,7 +46,9 @@ Still open:
 - [ ] **Facade caption.** The design said "Read it bottom-left to top-right, like a building going
       up", but the grid starts top-left, so the build reads "Every window is a band, filed in the
       order it happened. **Lit windows** are still playing." OK? (`home.facadeNote*`)
-- [ ] **Story, Teil I.** The Cynics were added: "bass in The Cynics and Urge Overkill, guitar in
+- [x] **Story, Teil I** now uses your own text (2026-11-29), lightly tidied: "w/" → "with",
+      "Europe and USA" → "Europe and the USA", and a colon before "all the biggest hard rock acts".
+      German version drafted to match. Teil I's second paragraph still reads: The Cynics were added: "bass in The Cynics and Urge Overkill, guitar in
       Kory Clarke's Warrior Soul…". OK? (`home.part1b`)
 - [ ] **German translations** of all new body copy are drafts by Claude. Please proofread the
       `de.home` block in `src/i18n/ui.ts`: intro, facade caption, Teil I / Teil II, Kurzfassung,

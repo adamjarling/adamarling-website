@@ -143,8 +143,7 @@ const allBands: Band[] = [
     name: 'THE MIDNIGHT CALLS',
     window: 11, years: '2022–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'Chicago', active: true,
     releases: [
-      // Debut album: 2025, a one-print physical release (300 copies). DOS is the official full
-      // release. Add the debut above DOS only if Adam wants it listed and its title is known.
+      { year: '2025', title: 'The Midnight Calls', type: 'LP', label: 'One pressing, 300 copies' },
       { year: '2026', title: 'DOS', type: 'LP', label: 'Midnight Calls Records' },
     ],
     metaKey: 'midnight.genre',
