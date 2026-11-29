@@ -26,8 +26,11 @@ Still open:
 - [x] **Midnight Calls debut album:** *The Midnight Calls* (self-titled, 2025, one pressing of 300)
       is now listed above *DOS*, the official full release.
 - [ ] **Midnight Calls singles:** should the singles that aren't on an album be listed?
-- [ ] **Blurbs for the five new pages** were drafted from `[PINNED]` archive facts only. Please
-      read them, EN and DE (`legacy.earlySound|abbarama|blackAngus|keithScott|furbaby` in
+- [x] **Photograph.** now has a page (2026-11-29) with the EP *Beg and Prove*, produced by you.
+- [ ] **Photograph. EP year** (shown as "—" until known), its Bandcamp/Spotify links, and Nate's
+      instrument (the archive has it as open).
+- [ ] **Blurbs for the six new pages** (incl. Photograph.) were drafted from `[PINNED]` archive facts only. Please
+      read them, EN and DE (`legacy.earlySound|abbarama|blackAngus|keithScott|furbaby|photograph` in
       `src/i18n/ui.ts`). Each page shows its blurb under "Über die Band" until you write a
       personal `note`.
 - [ ] **Photos for the five new pages.** None exist in `public/images/` yet, so these pages have no

@@ -67,6 +67,11 @@ export const ui = {
         description:
           'Keith Scott is a Chicago blues guitarist and singer. Adam played bass as a session player on three of his albums: Better World Out There (2018), One Nation Under the Blues (2023) and Back to State Street (2025).',
       },
+      photograph: {
+        era: 'Chicago · Rock · 2014–2018',
+        description:
+          'A Chicago rock trio with Bryan Wilkinson on vocals, Adam on bass and his brother Nate Arling. The band played Chicago clubs including the Double Door, Cobra Lounge and Live Wire, and released the EP Beg and Prove, which Adam produced.',
+      },
       furbaby: {
         era: 'Chicago · Rock · Since 2020',
         description:
@@ -207,6 +212,11 @@ export const ui = {
         era: 'Chicago · Blues',
         description:
           'Keith Scott ist ein Chicagoer Bluesgitarrist und Sänger. Adam spielte als Sessionmusiker Bass auf drei seiner Alben: Better World Out There (2018), One Nation Under the Blues (2023) und Back to State Street (2025).',
+      },
+      photograph: {
+        era: 'Chicago · Rock · 2014–2018',
+        description:
+          'Ein Chicagoer Rock-Trio mit Bryan Wilkinson am Gesang, Adam am Bass und seinem Bruder Nate Arling. Die Band spielte in Chicagoer Clubs wie dem Double Door, der Cobra Lounge und dem Live Wire und veröffentlichte die EP Beg and Prove, die Adam produziert hat.',
       },
       furbaby: {
         era: 'Chicago · Rock · Seit 2020',

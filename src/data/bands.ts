@@ -330,8 +330,15 @@ const allBands: Band[] = [
     slug: 'photograph',
     name: 'PHOTOGRAPH.',
     window: 5, years: '2014–2018', role: { en: 'Bass' }, city: 'Chicago', active: false,
-    page: false,
-    metaKey: '', blurbKey: '', note: { en: '' }, links: [], photos: [],
+    releases: [
+      // Year not yet recorded in the band archive.
+      { year: '—', title: 'Beg and Prove', type: 'EP', label: 'Produced by me' },
+    ],
+    metaKey: 'legacy.photograph.era',
+    blurbKey: 'legacy.photograph.description',
+    note: { en: '' },
+    links: [{ label: 'Bandcamp' }, { label: 'Spotify' }],
+    photos: [],
   },
   {
     slug: 'abbarama',
