@@ -93,6 +93,7 @@ const allBands: Band[] = [
     slug: 'the-drags',
     name: 'THE DRAGS',
     window: 13, years: '2025–', role: { en: 'Bass' }, city: 'Wien', active: true,
+    heroPhoto: '/images/drags-band-portrait.jpg',
     metaKey: 'drags.genre',
     blurbKey: 'drags.description',
     note: {
@@ -104,6 +105,7 @@ const allBands: Band[] = [
       { label: 'Instagram', href: 'https://www.instagram.com/wearethedrags' },
     ],
     photos: [
+      { src: '/images/drags-band-portrait.jpg', alt: 'The Drags, band portrait: four members in an office with a big chrome fan and posters on the wall' },
       { src: '/images/drags-backstage-setlist.jpg', alt: 'The Drags backstage with the night’s setlist' },
       { src: '/images/drags-lill-onstage.png', alt: 'The Drags vocalist on stage' },
       { src: '/images/drags-mobile-hero-bg6.jpeg', alt: 'The Drags' },
