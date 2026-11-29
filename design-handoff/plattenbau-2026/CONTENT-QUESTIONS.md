@@ -90,7 +90,7 @@ Still open:
 
 ## Links and data
 
-- [ ] **Spotify.** The footer links artist `3YH7l3x1bpAzYRIk9RFV9K`. The site-wide JSON-LD in
+- [x] **Spotify** (answered 2026-11-29: keep The Last Vegas artist ID in the JSON-LD, Adam has no solo artist ID). The footer links artist `3YH7l3x1bpAzYRIk9RFV9K`. The site-wide JSON-LD in
       `src/layouts/Layout.astro` lists `7fXDfYeQzpPak5bAizQApC`, which is **The Last Vegas's**
       artist ID (same as on the Last Vegas page). Which is yours? The JSON-LD one is probably wrong.
 - [ ] **Ticket links.** No show has a `ticketUrl`, so "Tickets →" is hidden everywhere. Add URLs in
