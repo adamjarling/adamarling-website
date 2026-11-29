@@ -1,0 +1,51 @@
+---
+import { useTranslations } from '../../i18n/utils';
+
+const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
+const t = useTranslations(lang);
+---
+<section id="code" class="code">
+  <h2 class="display title">{t('home.codeTitle')}</h2>
+  <p>
+    {t('home.codeBody')}
+    <a href="https://www.linkedin.com/in/adamjarling/" target="_blank" rel="noopener noreferrer">{t('home.work')}</a>
+  </p>
+</section>
+
+<style>
+  .code {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+    padding: 56px var(--gutter);
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .title {
+    flex: 0 0 auto;
+    font-size: clamp(64px, 7vw, 90px);
+  }
+
+  p {
+    flex: 1 1 380px;
+    max-width: 640px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    color: var(--signal-on-ink);
+  }
+
+  a:focus-visible {
+    outline-color: var(--signal-on-ink);
+  }
+</style>

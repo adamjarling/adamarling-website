@@ -1,0 +1,93 @@
+---
+import { useTranslations } from '../../i18n/utils';
+
+const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
+const t = useTranslations(lang);
+---
+<section id="story" class="story">
+  <div class="half chicago">
+    <div class="label">{t('home.part1Label')}</div>
+    <h2 class="display city">{t('home.part1City')}</h2>
+    <p set:html={t('home.part1a')} />
+    <p set:html={t('home.part1b')} />
+  </div>
+
+  <div class="half wien">
+    <img src="/images/portrait-statue.jpg" alt={t('home.statueAlt')} class="bw" loading="lazy" />
+    <div class="wien-text">
+      <div class="label">{t('home.part2Label')}</div>
+      <h2 class="display city red">{t('home.part2City')}</h2>
+      <p set:html={t('home.part2a')} />
+      <p set:html={t('home.part2b')} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .story {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 64px;
+    border-top: var(--rule);
+    border-bottom: var(--rule);
+  }
+
+  .half {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+
+  .chicago {
+    padding: 48px var(--gutter);
+    background: var(--ink);
+    color: var(--ground);
+    border-right: var(--rule);
+  }
+
+  .wien {
+    padding-bottom: 48px;
+  }
+
+  .wien img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    object-position: 50% 70%;
+    border-bottom: var(--rule);
+  }
+
+  .wien-text {
+    padding: 40px var(--gutter) 0;
+  }
+
+  .city {
+    font-size: clamp(80px, 9vw, 120px);
+    margin: 16px 0 28px;
+  }
+
+  .red {
+    color: var(--signal);
+  }
+
+  p {
+    max-width: 460px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  p + p {
+    margin-top: 16px;
+  }
+
+  /* When the halves stack, the vertical divider becomes redundant. */
+  @media (max-width: 876px) {
+    .chicago {
+      border-right: none;
+      border-bottom: var(--rule);
+    }
+
+    .wien img {
+      height: 320px;
+    }
+  }
+</style>

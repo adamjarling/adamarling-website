@@ -1,26 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import TheDrags from '../components/TheDrags.astro';
-import Projects from '../components/Projects.astro';
-import Legacy from '../components/Legacy.astro';
-import Shows from '../components/Shows.astro';
-import Gallery from '../components/Gallery.astro';
-import About from '../components/About.astro';
+import Header from '../components/Header.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import Facade from '../components/home/Facade.astro';
+import Story from '../components/home/Story.astro';
+import Kurzfassung from '../components/home/Kurzfassung.astro';
+import Aushang from '../components/home/Aushang.astro';
+import Tagsueber from '../components/home/Tagsueber.astro';
 import Footer from '../components/Footer.astro';
 import { useTranslations } from '../i18n/utils';
 
 const t = useTranslations('en');
 ---
 <Layout title={t('head.title')} description={t('head.description')} lang="en">
-  <Nav />
-  <Hero />
-  <TheDrags />
-  <Projects />
-  <Legacy />
-  <Shows />
-  <Gallery />
-  <About />
+  <Header />
+  <main>
+    <HomeHero />
+    <Facade />
+    <Story />
+    <Kurzfassung />
+    <Aushang />
+    <Tagsueber />
+  </main>
   <Footer />
 </Layout>

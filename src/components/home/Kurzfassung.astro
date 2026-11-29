@@ -1,0 +1,84 @@
+---
+import { useTranslations } from '../../i18n/utils';
+
+const lang = (Astro.currentLocale ?? 'en') as 'en' | 'de';
+const t = useTranslations(lang);
+---
+<section class="short">
+  <div class="photo">
+    <img src="/images/portrait-dark.jpg" alt={t('home.darkAlt')} loading="lazy" />
+  </div>
+  <div class="panel">
+    <div class="label">{t('home.shortLabel')}</div>
+    <p class="line">{t('home.shortLine')}</p>
+    <a href="#fassade" class="label up">{t('home.allBands')}</a>
+  </div>
+</section>
+
+<style>
+  .short {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: var(--rule);
+  }
+
+  .photo {
+    flex: 1 1 520px;
+    min-height: 620px;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    border-right: var(--rule);
+  }
+
+  .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    filter: grayscale(1) contrast(1.4);
+  }
+
+  .panel {
+    flex: 1 1 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px var(--gutter);
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+
+  .line {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(48px, 5.4vw, 84px);
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .up {
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .up:hover {
+    color: var(--ink);
+  }
+
+  .up:focus-visible {
+    outline-color: var(--on-signal);
+  }
+
+  @media (max-width: 960px) {
+    .photo {
+      min-height: 480px;
+      border-right: none;
+      border-bottom: var(--rule);
+    }
+  }
+</style>
