@@ -444,7 +444,10 @@ const allBands: Band[] = [
     metaKey: 'legacy.furbaby.era',
     blurbKey: 'legacy.furbaby.description',
     note: { en: '' },
-    links: [],
+    links: [
+      { label: 'Spotify', href: 'https://open.spotify.com/artist/1LvYc4eNh0wdQwzbqsei2w' },
+      { label: 'YouTube', href: 'https://www.youtube.com/channel/UCSoulFKYB6zGzHhbV-rkPzg' },
+    ],
     heroPhoto: '/images/furbaby-space.jpg',
     photos: [
       { src: '/images/furbaby-leon-band.jpg', alt: 'Furbaby & the Tight Spaces playing live at El Gran Café, León, under red and green light', caption: 'El Gran Café, León, 2022' },
