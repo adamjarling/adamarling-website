@@ -156,12 +156,12 @@ const allBands: Band[] = [
     window: 11, years: '2022–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'Chicago', active: true,
     releases: [
       { year: '2025', title: 'The Midnight Calls', type: 'LP', label: 'One pressing, 300 copies' },
-      { year: '2026', title: 'DOS', type: 'LP', label: 'Midnight Calls Records' },
+      { year: '2026', title: 'DOS', type: 'LP', label: 'Midnight Calls Records', cover: '/images/covers/dos.jpg', href: 'https://open.spotify.com/album/3ssrrocvbQlXK2bYDn9Rs3' },
     ],
     metaKey: 'midnight.genre',
     blurbKey: 'midnight.description',
     note: {
-      en: "The blues rock project I was in before moving to Vienna. My Chicago buddies, phenomenal musicians, and Taran De Pablo's killer songwriting. This band is so good and pro. They actively still jam regularly in Chicago and I join in sporadically, and then we've been doing one Europe tour a year. Chicago rocks.",
+      en: "The blues rock project I was in before moving to Vienna. My Chicago buddies, phenomenal musicians, and Taran de Pablos' killer songwriting. This band is so good and pro. They actively still jam regularly in Chicago and I join in sporadically, and then we've been doing one Europe tour a year. I think DOS is one of the best rock albums of 2026, and everyone should listen to it. Chicago rocks.",
     },
     links: [
       { label: 'Website', href: 'https://themidnightcalls.com/' },
@@ -170,14 +170,18 @@ const allBands: Band[] = [
       { label: 'Bandcamp', href: 'https://themidnightcalls.bandcamp.com/' },
     ],
     photos: [
-      { src: '/images/midnight-calls-banner.jpg', alt: 'The Midnight Calls performing live', span: 'wide' },
+      { src: '/images/midnight-calls-coast.jpg', alt: 'The Midnight Calls on a beach during the 2026 Spain and Portugal tour', caption: 'On tour, 2026', position: 'center 55%' },
+      { src: '/images/midnight-calls-banner.jpg', alt: 'The Midnight Calls performing live', span: 'wide', position: 'center 8%' },
       { src: '/images/midnight-calls-live-vocals.jpg', alt: 'Adam Arling on vocals with The Midnight Calls' },
-      { src: '/images/midnight-calls-crowd-view.jpg', alt: 'The Midnight Calls playing to the crowd in Madrid' },
       { src: '/images/midnight-calls-crowd.jpg', alt: 'The Midnight Calls with fans at Café Central, Madrid' },
+      { src: '/images/midnight-calls-portugal-poster.jpg', alt: 'Poster for The Midnight Calls show on June 6 hanging on a fence in Portugal', caption: 'Portugal, 2026', span: 'tall', fill: true },
+      { src: '/images/midnight-calls-band-2026.jpg', alt: 'The Midnight Calls band portrait, 2026', span: 'tall' },
+      { src: '/images/midnight-calls-spain-2025-poster.jpg', alt: 'The Midnight Calls Spain Tour 2025 poster', caption: 'Spain Tour 2025', span: 'tall' },
+      { src: '/images/midnight-calls-fiambrera.jpg', alt: 'The Midnight Calls with friends outside La Fiambrera on the 2026 tour', caption: 'La Fiambrera, 2026', position: 'center 55%' },
       { src: '/images/midnight-calls-live-leanback.jpg', alt: 'The Midnight Calls guitarist on stage in Spain' },
-      { src: '/images/midnight-calls-band-2026.jpg', alt: 'The Midnight Calls band portrait, 2026', span: 'wide' },
-      { src: '/images/midnight-calls-crowd-selfie.jpg', alt: 'The Midnight Calls with the crowd after a show', span: 'wide' },
-      { src: '/images/midnight-calls-poster-art.jpg', alt: 'AI-generated poster art for The Midnight Calls', caption: 'AI-generated poster art' },
+      { src: '/images/midnight-calls-poster-art.jpg', alt: 'Poster art for The Midnight Calls' },
+      { src: '/images/midnight-calls-crowd-view.jpg', alt: 'The Midnight Calls playing to the crowd in Madrid' },
+      { src: '/images/midnight-calls-crowd-selfie.jpg', alt: 'The Midnight Calls with the crowd after a show', span: 'wide', position: 'center 80%' },
     ],
   },
   {
