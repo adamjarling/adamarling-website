@@ -141,7 +141,7 @@ const galleryPhotos = band.photos
     band.photos.length > 0 && (
       <section class="photos">
         {band.photos.map((photo, i) => (
-          <figure class:list={['photo', i === 0 && 'photo-lead', i > 0 && photo.span === 'wide' && 'span-2', i > 0 && photo.span === 'tall' && 'tall', i > 0 && photo.span === 'full' && 'full']}>
+          <figure class:list={['photo', i === 0 && 'photo-lead', i > 0 && photo.span === 'wide' && 'span-2', i > 0 && photo.span === 'tall' && 'tall', photo.fill && 'fill', i > 0 && photo.span === 'full' && 'full']}>
             {photo.src ? (
               <button
                 type="button"
@@ -509,6 +509,10 @@ const galleryPhotos = band.photos
 
   .full {
     grid-column: 1 / -1;
+  }
+
+  .photo.tall.fill img {
+    object-fit: cover;
   }
 
   /* Posters: never crop the lettering. */

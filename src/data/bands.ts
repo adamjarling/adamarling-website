@@ -49,6 +49,8 @@ export interface BandPhoto {
   /** `wide` spans two grid columns; `tall` spans two rows and shows the whole image, for posters;
    *  `full` spans the whole row, for panoramas. */
   span?: 'wide' | 'tall' | 'full';
+  /** For a `tall` photo (not a poster): crop it to fill the tile, with no bars. */
+  fill?: boolean;
   /** CSS object-position, for when the centred crop cuts something off. */
   position?: string;
 }
@@ -430,7 +432,7 @@ const allBands: Band[] = [
     name: 'FURBABY & THE TIGHT SPACES',
     window: 10, years: '2020–', role: { en: 'Founder, vocals and guitar', de: 'Gründer, Gesang und Gitarre' }, city: 'Chicago', active: true,
     releases: [
-      { year: '2021', title: 'Furbaby & the Tight Spaces', type: 'LP', label: 'Cargo Records UK' },
+      { year: '2021', title: 'Furbaby & the Tight Spaces', type: 'LP', label: 'Cargo Records UK', cover: '/images/covers/furbaby.jpg' },
     ],
     lineup: [
       { name: 'Adam Arling', role: 'vocals, guitar' },
@@ -443,7 +445,28 @@ const allBands: Band[] = [
     blurbKey: 'legacy.furbaby.description',
     note: { en: '' },
     links: [],
-    photos: [],
+    heroPhoto: '/images/furbaby-space.jpg',
+    photos: [
+      { src: '/images/furbaby-leon-band.jpg', alt: 'Furbaby & the Tight Spaces playing live at El Gran Café, León, under red and green light', caption: 'El Gran Café, León, 2022' },
+      { src: '/images/furbaby-leon-singer.jpg', alt: 'Singing at the microphone in front of the lit stage sign in León', caption: 'León', span: 'wide', position: 'center 30%' },
+      { src: '/images/furbaby-leon-kick.jpg', alt: 'Drum kit with the Furbaby & the Tight Spaces logo on the kick drum', position: 'center 68%' },
+      { src: '/images/furbaby-leon-guitar.jpg', alt: 'Close view of a guitar being played on stage in León', position: 'center 55%' },
+      { src: '/images/furbaby-leon-closeup.jpg', alt: 'Singing into the microphone with a guitar in León', span: 'tall', fill: true },
+      { src: '/images/furbaby-leon-bass.jpg', alt: 'Bass player on stage in León', span: 'tall', fill: true },
+      { src: '/images/furbaby-leon-drums.jpg', alt: 'Drummer behind the cymbals in León', span: 'wide', position: 'center 45%' },
+      { src: '/images/furbaby-leon-stage.jpg', alt: 'On stage in León with guitar, drums behind, under blue and purple light', span: 'wide', position: 'center 35%' },
+      { src: '/images/furbaby-promo-wall.jpg', alt: 'The band sitting in a row on a painted wall in Rogers Park, Chicago', caption: 'First show, Chicago, 2021', span: 'wide', position: 'center 30%' },
+      { src: '/images/furbaby-promo-box-lake.jpg', alt: 'A figure with a cardboard box over their head standing by Lake Michigan', span: 'tall', fill: true, position: '25% center' },
+      { src: '/images/furbaby-promo-triangles.jpg', alt: 'Masked guitarist against a red and blue triangle mural', span: 'tall', fill: true },
+      { src: '/images/furbaby-promo-box-beach.jpg', alt: 'A figure lying on a beach with a cardboard box over their head', span: 'wide', position: 'center 55%' },
+      { src: '/images/furbaby-spain-poster.jpg', alt: 'Furbaby & the Tight Spaces Spanish tour 2022 poster with dates', caption: 'Spain, 2022', span: 'tall' },
+      { src: '/images/furbaby-promo-lava.jpg', alt: 'Masked figure in a polka-dot shirt and yellow glasses against a green light', span: 'tall', fill: true },
+      { src: '/images/furbaby-valladolid.jpg', alt: 'Crowd reaching toward the stage in Valladolid. Photo: Juan Carlos Slap', caption: 'Valladolid · Photo: Juan Carlos Slap', span: 'wide' },
+      { src: '/images/furbaby-tour-shirt.jpg', alt: 'Hand-painted tour shirt listing the Spanish cities', caption: 'Tour shirt' },
+      { src: '/images/furbaby-spain-hands.jpg', alt: 'Tattooed hands playing a semi-hollow guitar. Photo: Lestrato Conciertos', position: 'right bottom' },
+      { src: '/images/furbaby-space.jpg', alt: 'The band on stage at SPACE in Evanston. Photo: Casey Murtaugh', caption: 'SPACE, Evanston · Photo: Casey Murtaugh', span: 'wide', position: 'center 70%' },
+      { src: '/images/furbaby-leon-crowd.jpg', alt: 'The León audience in silhouette in front of the stage', span: 'wide', position: 'center 55%' },
+    ],
   },
   {
     slug: 'abbey-road',
