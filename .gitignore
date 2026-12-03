@@ -21,3 +21,6 @@ node_modules
 # local-only source material (kept on disk, not in git)
 /photos/
 *.zip
+
+# drop folder for incoming files
+_inbox/

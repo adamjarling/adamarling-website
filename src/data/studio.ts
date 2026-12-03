@@ -4,6 +4,7 @@
  *
  *  - slug ..... links the artist to its band page (only if that band has a page).
  *  - title .... release, or a scope like "Guitars" when no single release applies.
+ *  - cover .... square sleeve art in `public/images/covers/`, shown in colour; blank tile without one.
  *  - work ..... what Adam did, `{ en, de? }`.
  * Rows render in array order: keep it chronological.
  */
@@ -13,6 +14,7 @@ export interface StudioCredit {
   years: string;
   artist: string;
   slug?: string;
+  cover?: string;
   title: LocalText;
   /** Render the title in italics (a release name rather than a description). */
   release?: boolean;
@@ -25,6 +27,7 @@ export const studio: StudioCredit[] = [
     artist: 'The Last Vegas',
     slug: 'the-last-vegas',
     title: { en: 'Other Side EP' },
+    cover: '/images/covers/other-side-ep.jpg',
     release: true,
     work: { en: 'Engineering', de: 'Tontechnik' },
   },
@@ -32,6 +35,7 @@ export const studio: StudioCredit[] = [
     years: '2011',
     artist: 'Hessler',
     title: { en: 'Bad Blood' },
+    cover: '/images/covers/bad-blood.jpg',
     release: true,
     work: { en: 'Mixing, production', de: 'Mix, Produktion' },
   },
@@ -40,6 +44,7 @@ export const studio: StudioCredit[] = [
     artist: 'The Last Vegas',
     slug: 'the-last-vegas',
     title: { en: 'Bad Decisions' },
+    cover: '/images/covers/bad-decisions.jpg',
     release: true,
     work: { en: 'Engineering', de: 'Tontechnik' },
   },
@@ -48,6 +53,7 @@ export const studio: StudioCredit[] = [
     artist: 'Photograph.',
     slug: 'photograph',
     title: { en: 'Beg and Prove' },
+    cover: '/images/covers/beg-and-prove.jpg',
     release: true,
     work: { en: 'Production', de: 'Produktion' },
   },
@@ -56,6 +62,7 @@ export const studio: StudioCredit[] = [
     artist: 'The Last Vegas',
     slug: 'the-last-vegas',
     title: { en: 'Sweet Salvation' },
+    cover: '/images/covers/sweet-salvation.jpg',
     release: true,
     work: { en: 'Engineering', de: 'Tontechnik' },
   },
@@ -64,6 +71,7 @@ export const studio: StudioCredit[] = [
     artist: 'The Last Vegas',
     slug: 'the-last-vegas',
     title: { en: 'Eat Me' },
+    cover: '/images/covers/eat-me.jpg',
     release: true,
     work: { en: 'Engineering', de: 'Tontechnik' },
   },
@@ -72,6 +80,7 @@ export const studio: StudioCredit[] = [
     artist: 'Warrior Soul',
     slug: 'warrior-soul',
     title: { en: 'Back on the Lash' },
+    cover: '/images/covers/back-on-the-lash.jpg',
     release: true,
     work: { en: 'Recording, engineering', de: 'Aufnahme, Tontechnik' },
   },
@@ -80,6 +89,7 @@ export const studio: StudioCredit[] = [
     artist: 'Warrior Soul',
     slug: 'warrior-soul',
     title: { en: "Rock 'n' Roll Disease" },
+    cover: '/images/covers/rock-n-roll-disease.jpg',
     release: true,
     work: { en: 'Recording, engineering', de: 'Aufnahme, Tontechnik' },
   },
@@ -88,6 +98,7 @@ export const studio: StudioCredit[] = [
     artist: 'Furbaby & the Tight Spaces',
     slug: 'furbaby-and-the-tight-spaces',
     title: { en: 'Furbaby & the Tight Spaces' },
+    cover: '/images/covers/furbaby.jpg',
     release: true,
     work: { en: 'Mixing, production', de: 'Mix, Produktion' },
   },
@@ -96,8 +107,9 @@ export const studio: StudioCredit[] = [
     artist: 'The Midnight Calls',
     slug: 'the-midnight-calls',
     title: { en: 'DOS' },
+    cover: '/images/covers/dos.jpg',
     release: true,
-    // Adam's credit here is the guitars, not the whole album.
+    // Adam recorded his own guitar parts; the rest of the album was tracked by others.
     work: { en: 'Guitar recording, engineering', de: 'Gitarrenaufnahme, Tontechnik' },
   },
 ];

@@ -42,6 +42,11 @@ const t = useTranslations(lang);
         const title = local(c.title, lang);
         return (
           <li class="row">
+            {c.cover ? (
+              <img class="cover" src={imgUrl(c.cover, 200)} srcset={imgSrcset(c.cover, [100, 200, 300])} sizes="84px" width="84" height="84" alt="" loading="lazy" />
+            ) : (
+              <span class="cover blank" aria-hidden="true" />
+            )}
             <span class="years">{c.years}</span>
             <span class="artist">
               {linkable ? <a href={bandHref(c.slug!, lang)}>{c.artist}</a> : c.artist}
@@ -174,12 +179,24 @@ const t = useTranslations(lang);
 
   .row {
     display: grid;
-    grid-template-columns: 160px minmax(0, 0.8fr) minmax(0, 1.2fr) 200px;
+    grid-template-columns: 84px 130px minmax(0, 0.8fr) minmax(0, 1.2fr) 200px;
     gap: 16px;
-    align-items: baseline;
-    padding: 18px 0;
+    align-items: center;
+    padding: 10px 0;
     border-bottom: 1px solid var(--ink);
     font-size: 15px;
+  }
+
+  /* Sleeve art stays in full colour: deliberately no `.bw`. */
+  .cover {
+    display: block;
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+  }
+
+  .cover.blank {
+    background: var(--ink);
   }
 
   .years {
@@ -240,12 +257,23 @@ const t = useTranslations(lang);
     .studio {
       padding: 56px var(--gutter);
     }
+  }
 
+  /* Narrow: cover on the left, the four text fields stacked beside it. */
+  @media (max-width: 900px) {
     .row {
-      grid-template-columns: 110px minmax(0, 1fr);
+      grid-template-columns: 84px minmax(0, 1fr);
       gap: 4px 16px;
+      align-content: center;
     }
 
+    .cover {
+      grid-row: span 4;
+      align-self: start;
+    }
+
+    .years,
+    .artist,
     .what,
     .work {
       grid-column: 2;
