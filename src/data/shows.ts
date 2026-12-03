@@ -32,8 +32,10 @@ const allShows: Show[] = [
   { date: '2026-12-19', act: 'DeLoreans', slug: 'deloreans', venue: 'Rock & Leiwand X-Mas Markt', city: 'Wien' },
   { date: '2026-12-20', act: 'DeLoreans', slug: 'deloreans', venue: 'Rock & Leiwand X-Mas Markt', city: 'Wien' },
   { date: '2026-12-31', act: "Joe Leupold's New Year's Eve Bash", venue: 'Quattro Music Club', city: 'Wien' },
+  { date: '2027-01-28', act: 'Kay Howl', venue: 'Louisiana Blues Pub', city: 'Wien' },
   { date: '2027-01-30', act: 'DeLoreans', slug: 'deloreans', venue: 'Rock X', city: 'Wien' },
   { date: '2027-03-09', act: 'The Drags', slug: 'the-drags', venue: 'Club Lucia', city: 'Wien', note: 'opening for Daisy Chain' },
+  { date: '2027-03-25', act: 'The Drags', slug: 'the-drags', venue: 'G5 Club', city: 'Wien' },
 ];
 
 /** Today as 'YYYY-MM-DD' in Vienna time, evaluated at build time. */
