@@ -49,15 +49,6 @@ export const studio: StudioCredit[] = [
     work: { en: 'Engineering', de: 'Tontechnik' },
   },
   {
-    years: '2014–2018',
-    artist: 'Photograph.',
-    slug: 'photograph',
-    title: { en: 'Beg and Prove' },
-    cover: '/images/covers/beg-and-prove.jpg',
-    release: true,
-    work: { en: 'Production', de: 'Produktion' },
-  },
-  {
     years: '2014',
     artist: 'The Last Vegas',
     slug: 'the-last-vegas',
@@ -65,6 +56,15 @@ export const studio: StudioCredit[] = [
     cover: '/images/covers/sweet-salvation.jpg',
     release: true,
     work: { en: 'Engineering', de: 'Tontechnik' },
+  },
+  {
+    years: '2015',
+    artist: 'Photograph.',
+    slug: 'photograph',
+    title: { en: 'Beg & Prove' },
+    cover: '/images/covers/beg-and-prove.jpg',
+    release: true,
+    work: { en: 'Production', de: 'Produktion' },
   },
   {
     years: '2016',
@@ -174,7 +174,7 @@ export const studioPhotos: StudioPhoto[] = [
   {
     src: '/images/studio-photograph-red-room.jpg',
     alt: { en: 'Adam Arling in a flannel shirt bent over a bass in the red room of the Logan Square studio, Photograph. sessions', de: 'Adam Arling im Flanellhemd über den Bass gebeugt im roten Raum des Studios in Logan Square, Photograph.-Sessions' },
-    caption: { en: 'Photograph., Beg and Prove', de: 'Photograph., Beg and Prove' },
+    caption: { en: 'Photograph., Beg & Prove', de: 'Photograph., Beg & Prove' },
   },
   {
     // Frame from session video, 18 June 2013.

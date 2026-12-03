@@ -15,7 +15,8 @@ const facadeHref = lang === 'de' ? '/de/#fassade' : '/#fassade';
 const { prev, next } = getNeighbours(band.slug);
 
 const heroSrc = band.heroPhoto ?? band.photos.find((p) => p.src)?.src;
-const heroAlt = band.photos.find((p) => p.src === heroSrc)?.alt ?? band.name;
+const heroPhoto = band.photos.find((p) => p.src === heroSrc);
+const heroAlt = heroPhoto?.alt ?? band.name;
 
 // Role: "Guitar, founding member" → big "Guitar" + small "Founding member".
 const role = local(band.role, lang);
@@ -48,10 +49,11 @@ const wordsLabel = (note ? t('home.bp.inWords') : t('home.bp.aboutBand')).split(
 const milestones = band.milestones ?? [];
 const lineup = band.lineup ?? [];
 const hasRecords = releases.length > 0;
+const hasArt = releases.some((r) => r.cover);
 const hasStations = milestones.length > 0 || lineup.length > 0;
 
 // Close the last row of the 4-column photo grid with a plain "wall" cell instead of a black gap.
-const photoUnits = band.photos.reduce((n, p, i) => n + (i === 0 ? 4 : p.span === 'wide' ? 2 : 1), 0);
+const photoUnits = band.photos.reduce((n, p, i) => n + (i === 0 ? 4 : p.span ? 2 : 1), 0);
 const fillerSpan = (4 - (photoUnits % 4)) % 4;
 
 const galleryPhotos = band.photos
@@ -62,7 +64,7 @@ const galleryPhotos = band.photos
   {
     heroSrc && (
       <section class="hero">
-        <img src={imgUrl(heroSrc, 1800)} srcset={imgSrcset(heroSrc, [800, 1200, 1800, 2400])} sizes="100vw" alt={heroAlt} class="bw-hero" loading="eager" fetchpriority="high" />
+        <img src={imgUrl(heroSrc, 1800)} srcset={imgSrcset(heroSrc, [800, 1200, 1800, 2400])} sizes="100vw" alt={heroAlt} class="bw-hero" loading="eager" fetchpriority="high" style={heroPhoto?.position && `object-position: ${heroPhoto.position}`} />
         <div class="hero-chip">
           {windowLabel(band.window)}
           <br />
@@ -139,7 +141,7 @@ const galleryPhotos = band.photos
     band.photos.length > 0 && (
       <section class="photos">
         {band.photos.map((photo, i) => (
-          <figure class:list={['photo', i === 0 && 'photo-lead', i > 0 && photo.span === 'wide' && 'span-2']}>
+          <figure class:list={['photo', i === 0 && 'photo-lead', i > 0 && photo.span === 'wide' && 'span-2', i > 0 && photo.span === 'tall' && 'tall']}>
             {photo.src ? (
               <button
                 type="button"
@@ -147,7 +149,7 @@ const galleryPhotos = band.photos
                 data-index={band.photos.filter((p) => p.src).findIndex((p) => p.src === photo.src)}
                 aria-label={photo.alt}
               >
-                <img src={imgUrl(photo.src, 800)} srcset={imgSrcset(photo.src, [400, 800, 1200])} sizes={i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} alt={photo.alt} class="bw" loading="lazy" />
+                <img src={imgUrl(photo.src, 800)} srcset={imgSrcset(photo.src, [400, 800, 1200])} sizes={i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} alt={photo.alt} class="bw" loading="lazy" style={photo.position && `object-position: ${photo.position}`} />
               </button>
             ) : (
               <div class="photo-placeholder">[ {photo.alt} ]</div>
@@ -176,11 +178,29 @@ const galleryPhotos = band.photos
         {hasRecords && (
           <div class="col col-disc">
             <h2 class="display col-title">{t('home.bp.discography')}</h2>
-            <ol class="disc">
+            <ol class:list={['disc', hasArt && 'has-art']}>
               {releases.map((r) => (
                 <li class="disc-row">
+                  {hasArt && (r.cover ? (
+                    r.href ? (
+                      /* The title link below is the one for keyboard and screen readers. */
+                      <a class="disc-art" href={r.href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                        <img src={imgUrl(r.cover, 400)} srcset={imgSrcset(r.cover, [200, 400])} sizes="160px" width="160" height="160" alt="" loading="lazy" />
+                      </a>
+                    ) : (
+                      <img class="disc-art" src={imgUrl(r.cover, 400)} srcset={imgSrcset(r.cover, [200, 400])} sizes="160px" width="160" height="160" alt={r.title} loading="lazy" />
+                    )
+                  ) : (
+                    <span class="disc-art" aria-hidden="true" />
+                  ))}
                   <span class="disc-year">{r.year}</span>
-                  <span class="disc-title">{r.title}</span>
+                  <span class="disc-title">
+                    {r.href ? (
+                      <a href={r.href} target="_blank" rel="noopener noreferrer">{r.title} <span class="disc-ext" aria-hidden="true">↗</span></a>
+                    ) : (
+                      r.title
+                    )}
+                  </span>
                   <span class="disc-type">{r.type}</span>
                   <span class="disc-label">{r.label}</span>
                 </li>
@@ -483,6 +503,15 @@ const galleryPhotos = band.photos
     grid-column: span 2;
   }
 
+  .tall {
+    grid-row: span 2;
+  }
+
+  /* Posters: never crop the lettering. */
+  .photo.tall img {
+    object-fit: contain;
+  }
+
   .photo-trigger {
     display: block;
     width: 100%;
@@ -655,6 +684,48 @@ const galleryPhotos = band.photos
     font-size: 14px;
   }
 
+  /* Sleeve art stays in full colour: deliberately no `.bw`. */
+  .has-art .disc-row {
+    grid-template-columns: 160px 52px minmax(0, 1fr) 36px;
+    align-items: center;
+  }
+
+  .has-art .disc-year,
+  .has-art .disc-title,
+  .has-art .disc-type {
+    align-self: end;
+  }
+
+  .has-art .disc-label {
+    grid-column: 3 / -1;
+    align-self: start;
+  }
+
+  .has-art .disc-art {
+    display: block;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    grid-row: span 2;
+  }
+
+  a.disc-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The arrow falls back to another font; keep it small. */
+  .disc-ext {
+    font-family: var(--font-mono, monospace);
+    font-size: 14px;
+    vertical-align: top;
+  }
+
+  .disc-title a:hover {
+    color: var(--signal-text);
+  }
+
   .disc-year {
     font-weight: 700;
   }
@@ -820,6 +891,22 @@ const galleryPhotos = band.photos
 
     .disc-label {
       grid-column: 2 / -1;
+    }
+
+    .has-art .disc-row {
+      grid-template-columns: 96px 40px minmax(0, 1fr);
+      gap: 4px 12px;
+    }
+
+    .has-art .disc-art {
+      width: 96px;
+      height: 96px;
+      grid-row: span 3;
+    }
+
+    .has-art .disc-type,
+    .has-art .disc-label {
+      grid-column: 3;
     }
 
     .pager-cell:first-child {

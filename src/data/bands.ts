@@ -14,7 +14,8 @@
  *    status ..... `{ en, de? }`, same fallback rule as `note`. On the band page the role is
  *                split at the first comma: "Guitar, founding member" → big "Guitar" + small rest.
  *  - photos ..... drop files in `public/images/`, reference as `/images/<file>`. No `src` =
- *                dashed placeholder. First photo is the big 2×2 tile; `span: 'wide'` = 2 columns.
+ *                dashed placeholder. First photo is the big 2×2 tile; `span: 'wide'` = 2 columns,
+ *                `'tall'` = 2 rows.
  *  - links ...... no `href` = greyed-out "to add" chip, so unfinished links are never broken.
  *  - metaKey /
  *    blurbKey ... dotted paths into src/i18n/ui.ts (shared with the German translations).
@@ -45,8 +46,10 @@ export interface BandPhoto {
   src?: string;
   alt: string;
   caption?: string;
-  /** `wide` spans two grid columns. */
-  span?: 'wide';
+  /** `wide` spans two grid columns; `tall` spans two rows and shows the whole image, for posters. */
+  span?: 'wide' | 'tall';
+  /** CSS object-position, for when the centred crop cuts something off. */
+  position?: string;
 }
 
 export interface BandRelease {
@@ -54,6 +57,10 @@ export interface BandRelease {
   title: string;
   type: 'LP' | 'EP';
   label?: string;
+  /** Square sleeve art, shown in colour in the discography. */
+  cover?: string;
+  /** Where to listen; links the title and the cover. */
+  href?: string;
 }
 
 export interface Band {
@@ -331,14 +338,29 @@ const allBands: Band[] = [
     name: 'PHOTOGRAPH.',
     window: 5, years: '2014–2018', role: { en: 'Bass' }, city: 'Chicago', active: false,
     releases: [
-      // Year not yet recorded in the band archive.
-      { year: '—', title: 'Beg and Prove', type: 'EP', label: 'Produced by me' },
+      { year: '2015', title: 'Beg & Prove', type: 'EP', label: 'Produced by me', cover: '/images/covers/beg-and-prove.jpg', href: 'https://open.spotify.com/album/2TobBv16aNubsvZIkouIyi' },
     ],
     metaKey: 'legacy.photograph.era',
     blurbKey: 'legacy.photograph.description',
     note: { en: '' },
-    links: [{ label: 'Bandcamp' }, { label: 'Spotify' }],
-    photos: [],
+    links: [{ label: 'Spotify', href: 'https://open.spotify.com/album/2TobBv16aNubsvZIkouIyi' }],
+    heroPhoto: '/images/photograph-stage.jpg',
+    photos: [
+      { src: '/images/photograph-double-door-live.jpg', alt: 'Photograph. playing live under purple stage lights at the Double Door', caption: 'Double Door' },
+      { src: '/images/photograph-stage.jpg', alt: 'Photograph. on stage in blue light, drummer between two band members', span: 'wide', position: 'center top' },
+      { src: '/images/photograph-marquee.jpg', alt: 'The Double Door marquee in Chicago listing Photograph', caption: 'Double Door marquee', span: 'wide', position: 'center 62%' },
+      { src: '/images/photograph-flyer-cobra-lounge.jpg', alt: 'Poster for Miles Nielsen and Photograph at Cobra Lounge, November 20', caption: 'Cobra Lounge, 2015', span: 'tall' },
+      { src: '/images/photograph-flyer-live-wire.jpg', alt: 'Poster for Photograph at Live Wire Lounge, January 15, 2016', caption: 'Live Wire, 2016', span: 'tall' },
+      { src: '/images/photograph-stage-violet.jpg', alt: 'Photograph. playing live in a haze of violet light', span: 'wide' },
+      { src: '/images/photograph-adam.jpg', alt: 'Adam Arling in a leather jacket holding a bottle, black and white', position: 'center 20%' },
+      { src: '/images/photograph-statue.jpg', alt: 'Two members of Photograph. standing beside a statue', position: 'center 30%' },
+      { src: '/images/photograph-cover-photo.jpg', alt: 'Shoes at the edge of dark water with lily pads, the photo behind the Beg & Prove cover', caption: 'The cover photo', span: 'wide', position: 'center 70%' },
+      { src: '/images/studio-photograph-red-room.jpg', alt: 'Adam Arling bent over a bass in the red room of the Logan Square studio', caption: 'Logan Square studio' },
+      { src: '/images/photograph-cd.jpg', alt: 'Hands holding up the Beg & Prove CD', caption: 'Beg & Prove' },
+      { src: '/images/photograph-digipak.jpg', alt: 'The Beg & Prove digipak held open, showing the liner notes and disc', caption: 'The digipak', span: 'wide' },
+      { src: '/images/photograph-guitar-on-floor.jpg', alt: 'A worn guitar lying on the floor among cables and gear' },
+      { src: '/images/photograph-singer.jpg', alt: 'A singer at the microphone, lit against black', position: 'center' },
+    ],
   },
   {
     slug: 'abbarama',
