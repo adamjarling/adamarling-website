@@ -15,7 +15,7 @@
  *                split at the first comma: "Guitar, founding member" → big "Guitar" + small rest.
  *  - photos ..... drop files in `public/images/`, reference as `/images/<file>`. No `src` =
  *                dashed placeholder. First photo is the big 2×2 tile; `span: 'wide'` = 2 columns,
- *                `'tall'` = 2 rows.
+ *                `'tall'` = 2 rows, `'full'` = the whole row.
  *  - links ...... no `href` = greyed-out "to add" chip, so unfinished links are never broken.
  *  - metaKey /
  *    blurbKey ... dotted paths into src/i18n/ui.ts (shared with the German translations).
@@ -46,8 +46,9 @@ export interface BandPhoto {
   src?: string;
   alt: string;
   caption?: string;
-  /** `wide` spans two grid columns; `tall` spans two rows and shows the whole image, for posters. */
-  span?: 'wide' | 'tall';
+  /** `wide` spans two grid columns; `tall` spans two rows and shows the whole image, for posters;
+   *  `full` spans the whole row, for panoramas. */
+  span?: 'wide' | 'tall' | 'full';
   /** CSS object-position, for when the centred crop cuts something off. */
   position?: string;
 }
@@ -212,9 +213,8 @@ const allBands: Band[] = [
   {
     slug: 'the-last-vegas',
     name: 'THE LAST VEGAS',
-    window: 1, years: '2003–2017 · 2024', role: { en: 'Guitar, founding member', de: 'Gitarre, Gründungsmitglied' }, city: 'Chicago', active: false,
-    status: { en: 'Pause', de: 'Pause' },
-    statusNote: { en: 'Since 2018. Never dissolved.', de: 'Seit 2018. Nie aufgelöst.' },
+    window: 1, years: '2003–', role: { en: 'Guitar, founding member', de: 'Gitarre, Gründungsmitglied' }, city: 'Chicago', active: true,
+    statusNote: { en: 'Never dissolved.', de: 'Nie aufgelöst.' },
     heroPhoto: '/images/last-vegas-live-banner.jpg',
     releases: [
       { year: '2004', title: "Lick 'Em and Leave 'Em", type: 'LP', label: 'Get Hip Recordings' },
@@ -331,7 +331,27 @@ const allBands: Band[] = [
     blurbKey: 'legacy.earlySound.description',
     note: { en: '' },
     links: [],
-    photos: [],
+    heroPhoto: '/images/early-sound-band-street.jpg',
+    photos: [
+      { src: '/images/early-sound-live.jpg', alt: 'The Early Sound live: singer at the microphone and guitarist in amber stage light' },
+      { src: '/images/early-sound-double-door-stage.jpg', alt: 'The Early Sound on stage at the Double Door under blue and purple lights, with saxophone and keyboards', caption: 'Double Door, 2014', span: 'wide', position: 'center 60%' },
+      { src: '/images/early-sound-band-street.jpg', alt: 'The Early Sound standing in a Chicago street at night', span: 'wide', position: 'center 30%' },
+      { src: '/images/early-sound-metro-marquee.jpg', alt: 'The Metro marquee in Chicago listing J. Roddy Walston and the Business and Early Sound', caption: 'Metro, 2014', span: 'tall' },
+      { src: '/images/early-sound-double-door-poster.jpg', alt: 'Early Sound poster for the Double Door, Wednesday, October 15, 2014', caption: 'Double Door, 2014', span: 'tall' },
+      { src: '/images/early-sound-metro-soundcheck.jpg', alt: 'Soundcheck on the Metro stage, seen from across the room', caption: 'Metro soundcheck', span: 'wide', position: 'center 45%' },
+      { src: '/images/early-sound-green-room.jpg', alt: 'The band on a couch in a poster-covered dressing room' },
+      { src: '/images/early-sound-metro-backstage.jpg', alt: 'Band members with instruments in a backstage hallway at the Metro', caption: 'Backstage' },
+      { src: '/images/early-sound-metro-keys.jpg', alt: 'On stage at the Metro, seen from behind the keyboards', caption: 'Metro', span: 'wide', position: 'center 55%' },
+      { src: '/images/early-sound-sign.jpg', alt: 'A hand-written cardboard sign reading Early Sound' },
+      { src: '/images/early-sound-metro-stage.jpg', alt: 'The Early Sound playing the Metro, seen from the side of the stage', position: 'center 70%' },
+      { src: '/images/early-sound-ghetto-panorama.jpg', alt: 'Panorama of the live room and control area at Ghetto Recorders, Detroit', caption: 'Ghetto Recorders, Detroit, with Jim Diamond', span: 'full' },
+      { src: '/images/early-sound-ghetto-tracking.jpg', alt: 'Tracking live at Ghetto Recorders', caption: 'Tracking', span: 'wide', position: 'center 45%' },
+      { src: '/images/early-sound-ghetto-tape.jpg', alt: 'Tape machine with reels in front of the console at Ghetto Recorders', caption: 'Tape' },
+      { src: '/images/early-sound-ghetto-keys.jpg', alt: 'Electric pianos and drums set up in the Ghetto Recorders live room' },
+      { src: '/images/early-sound-ghetto-control-room.jpg', alt: 'At the console in the Ghetto Recorders control room', caption: 'Control room', span: 'wide', position: 'center 55%' },
+      { src: '/images/early-sound-ghetto-slide.jpg', alt: 'A hand with a guitar slide on the fretboard' },
+      { src: '/images/early-sound-ghetto-couch.jpg', alt: 'Band members on the studio couch, one flashing a peace sign', position: 'center 35%' },
+    ],
   },
   {
     slug: 'photograph',
@@ -408,7 +428,7 @@ const allBands: Band[] = [
   {
     slug: 'furbaby-and-the-tight-spaces',
     name: 'FURBABY & THE TIGHT SPACES',
-    window: 10, years: '2020–', role: { en: 'Founder, vocals and guitar', de: 'Gründer, Gesang und Gitarre' }, city: 'Chicago', active: false,
+    window: 10, years: '2020–', role: { en: 'Founder, vocals and guitar', de: 'Gründer, Gesang und Gitarre' }, city: 'Chicago', active: true,
     releases: [
       { year: '2021', title: 'Furbaby & the Tight Spaces', type: 'LP', label: 'Cargo Records UK' },
     ],

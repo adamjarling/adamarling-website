@@ -53,7 +53,7 @@ const hasArt = releases.some((r) => r.cover);
 const hasStations = milestones.length > 0 || lineup.length > 0;
 
 // Close the last row of the 4-column photo grid with a plain "wall" cell instead of a black gap.
-const photoUnits = band.photos.reduce((n, p, i) => n + (i === 0 ? 4 : p.span ? 2 : 1), 0);
+const photoUnits = band.photos.reduce((n, p, i) => n + (i === 0 || p.span === 'full' ? 4 : p.span ? 2 : 1), 0);
 const fillerSpan = (4 - (photoUnits % 4)) % 4;
 
 const galleryPhotos = band.photos
@@ -141,7 +141,7 @@ const galleryPhotos = band.photos
     band.photos.length > 0 && (
       <section class="photos">
         {band.photos.map((photo, i) => (
-          <figure class:list={['photo', i === 0 && 'photo-lead', i > 0 && photo.span === 'wide' && 'span-2', i > 0 && photo.span === 'tall' && 'tall']}>
+          <figure class:list={['photo', i === 0 && 'photo-lead', i > 0 && photo.span === 'wide' && 'span-2', i > 0 && photo.span === 'tall' && 'tall', i > 0 && photo.span === 'full' && 'full']}>
             {photo.src ? (
               <button
                 type="button"
@@ -149,7 +149,7 @@ const galleryPhotos = band.photos
                 data-index={band.photos.filter((p) => p.src).findIndex((p) => p.src === photo.src)}
                 aria-label={photo.alt}
               >
-                <img src={imgUrl(photo.src, 800)} srcset={imgSrcset(photo.src, [400, 800, 1200])} sizes={i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} alt={photo.alt} class="bw" loading="lazy" style={photo.position && `object-position: ${photo.position}`} />
+                <img src={imgUrl(photo.src, 800)} srcset={imgSrcset(photo.src, photo.span === 'full' ? [800, 1200, 2000, 2600] : [400, 800, 1200])} sizes={photo.span === 'full' ? '100vw' : i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} alt={photo.alt} class="bw" loading="lazy" style={photo.position && `object-position: ${photo.position}`} />
               </button>
             ) : (
               <div class="photo-placeholder">[ {photo.alt} ]</div>
@@ -505,6 +505,10 @@ const galleryPhotos = band.photos
 
   .tall {
     grid-row: span 2;
+  }
+
+  .full {
+    grid-column: 1 / -1;
   }
 
   /* Posters: never crop the lettering. */

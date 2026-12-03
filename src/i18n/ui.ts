@@ -29,7 +29,7 @@ export const ui = {
     },
     legacy: {
       lastVegas: {
-        era: 'Chicago · 2003–2025 · Hard Rock',
+        era: 'Chicago · Hard Rock · Since 2003',
         description:
           'Chicago powerhouse blending classic rock swagger with modern anthemic hooks. Toured the world supporting AC/DC, Mötley Crüe, and Guns N\' Roses, with seven studio albums — Seal the Deal, Whatever Gets You Off, and Bad Decisions among them — cementing their place among the genre\'s most electrifying live acts.',
       },
@@ -51,7 +51,7 @@ export const ui = {
       earlySound: {
         era: 'Chicago · Rock · ~2013–2016',
         description:
-          'A Chicago supergroup featuring Scott Lucas of Local H and Adam Krier of Lucky Boys Confusion, with Nico on vocals and Adam on bass. The band played Chicago clubs including the Double Door and made seven recordings that have never been released.',
+          'A Chicago supergroup featuring Scott Lucas of Local H and Adam Krier of Lucky Boys Confusion, with Nico on vocals and Adam on bass. The band played Chicago rooms including the Double Door and Metro, travelled to Detroit in late 2014 to make seven recordings with Jim Diamond at Ghetto Recorders. They have never been released; Adam plans to mix them in 2027.',
       },
       abbarama: {
         era: 'US · ABBA Show Band · 2017–2020',
@@ -178,7 +178,7 @@ export const ui = {
     },
     legacy: {
       lastVegas: {
-        era: 'Chicago · 2003–2025 · Hard Rock',
+        era: 'Chicago · Hard Rock · Seit 2003',
         description:
           'Rock-Kraftpaket aus Chicago, das klassischen Rock-Swagger mit modernen, anthemischen Hooks verbindet. Tourte weltweit als Support für AC/DC, Mötley Crüe und Guns N\' Roses, mit sieben Studioalben — darunter Seal the Deal, Whatever Gets You Off und Bad Decisions —, die ihren Platz unter den mitreißendsten Live-Acts des Genres festigten.',
       },
@@ -200,7 +200,7 @@ export const ui = {
       earlySound: {
         era: 'Chicago · Rock · ~2013–2016',
         description:
-          'Eine Chicagoer Supergroup mit Scott Lucas von Local H und Adam Krier von Lucky Boys Confusion, Nico am Gesang und Adam am Bass. Die Band spielte in Chicagoer Clubs wie dem Double Door und nahm sieben Songs auf, die bis heute unveröffentlicht sind.',
+          'Eine Chicagoer Supergroup mit Scott Lucas von Local H und Adam Krier von Lucky Boys Confusion, Nico am Gesang und Adam am Bass. Die Band spielte in Chicago unter anderem im Double Door und im Metro, fuhr Ende 2014 nach Detroit, um bei Ghetto Recorders mit Jim Diamond sieben Songs aufzunehmen. Sie sind bis heute unveröffentlicht; Adam will sie 2027 abmischen.',
       },
       abbarama: {
         era: 'USA · ABBA-Showband · 2017–2020',
