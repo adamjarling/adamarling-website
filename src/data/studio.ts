@@ -21,10 +21,11 @@ export interface StudioCredit {
 
 export const studio: StudioCredit[] = [
   {
-    years: '2010–',
+    years: '2011',
     artist: 'The Last Vegas',
     slug: 'the-last-vegas',
-    title: { en: 'Most recordings from 2010 on, incl. Bad Decisions', de: 'Die meisten Aufnahmen ab 2010, u. a. Bad Decisions' },
+    title: { en: 'Other Side EP' },
+    release: true,
     work: { en: 'Engineering', de: 'Tontechnik' },
   },
   {
@@ -35,12 +36,36 @@ export const studio: StudioCredit[] = [
     work: { en: 'Mixing, production', de: 'Mix, Produktion' },
   },
   {
+    years: '2012',
+    artist: 'The Last Vegas',
+    slug: 'the-last-vegas',
+    title: { en: 'Bad Decisions' },
+    release: true,
+    work: { en: 'Engineering', de: 'Tontechnik' },
+  },
+  {
     years: '2014–2018',
     artist: 'Photograph.',
     slug: 'photograph',
     title: { en: 'Beg and Prove' },
     release: true,
     work: { en: 'Production', de: 'Produktion' },
+  },
+  {
+    years: '2014',
+    artist: 'The Last Vegas',
+    slug: 'the-last-vegas',
+    title: { en: 'Sweet Salvation' },
+    release: true,
+    work: { en: 'Engineering', de: 'Tontechnik' },
+  },
+  {
+    years: '2016',
+    artist: 'The Last Vegas',
+    slug: 'the-last-vegas',
+    title: { en: 'Eat Me' },
+    release: true,
+    work: { en: 'Engineering', de: 'Tontechnik' },
   },
   {
     years: '2017',
@@ -67,56 +92,84 @@ export const studio: StudioCredit[] = [
     work: { en: 'Mixing, production', de: 'Mix, Produktion' },
   },
   {
-    years: '2022–',
+    years: '2026',
     artist: 'The Midnight Calls',
     slug: 'the-midnight-calls',
-    title: { en: 'Guitars', de: 'Gitarren' },
-    work: { en: 'Recording, engineering', de: 'Aufnahme, Tontechnik' },
+    title: { en: 'DOS' },
+    release: true,
+    // Adam's credit here is the guitars, not the whole album.
+    work: { en: 'Guitar recording, engineering', de: 'Gitarrenaufnahme, Tontechnik' },
   },
 ];
 
 /**
  * Photo wall for the studio section. Same rules as band photos: drop a file in
  * `public/images/`, set `src`, and the dashed placeholder becomes the photo (B/W via CSS).
- * Layout (4 columns): the first photo is a big 2×2 tile, `span: 'wide'` = 2 columns.
+ * Layout (4 columns): the first photo is a tall portrait tile (1 column × 2 rows), `span: 'wide'` = 2 columns,
+ * `'big'` = 2×2, `'banner'` = full width × 2 rows (closes the wall).
+ * Changing spans can leave holes: check the wall still fills at desktop, tablet and phone widths.
  * The `alt` of an empty slot is the shot suggestion shown in the placeholder.
  */
 export interface StudioPhoto {
   src?: string;
   alt: LocalText;
   caption?: LocalText;
-  span?: 'wide';
+  span?: 'wide' | 'big' | 'banner';
+  /** CSS object-position, for when the centred crop cuts something off. */
+  position?: string;
+  /** Put the caption at the top, to keep a bottom-edge watermark readable. */
+  captionTop?: boolean;
 }
 
 export const studioPhotos: StudioPhoto[] = [
   {
-    alt: { en: 'You behind the desk: console, monitors, the room you work in', de: 'Du am Pult: Konsole, Monitore, der Raum, in dem du arbeitest' },
+    src: '/images/studio-adam-groovemaster-2010.jpg',
+    alt: { en: 'Adam Arling with a black Les Paul, leaning back in a studio chair in front of the desk and racks, Groovemaster, 2010', de: 'Adam Arling mit schwarzer Les Paul, zurückgelehnt im Studiosessel vor Pult und Racks, Groovemaster, 2010' },
     caption: { en: 'At the desk', de: 'Am Pult' },
   },
   {
-    alt: { en: 'The Last Vegas tracking, 2010–2012 (Bad Decisions sessions)', de: 'The Last Vegas bei Aufnahmen, 2010–2012 (Bad-Decisions-Sessions)' },
+    src: '/images/studio-last-vegas-tracking-2010.jpg',
+    position: 'center 40%',
+    alt: { en: 'The Last Vegas tracking live in the Groovemaster live room, backlit, 2010', de: 'The Last Vegas bei Live-Aufnahmen im Aufnahmeraum von Groovemaster, im Gegenlicht, 2010' },
     caption: { en: 'The Last Vegas, Bad Decisions', de: 'The Last Vegas, Bad Decisions' },
+    span: 'wide',
   },
   {
-    alt: { en: 'Kory Clarke at the mic, Back on the Lash sessions, 2017', de: 'Kory Clarke am Mikro, Back-on-the-Lash-Sessions, 2017' },
-    caption: { en: 'Warrior Soul, 2017', de: 'Warrior Soul, 2017' },
+    src: '/images/studio-warrior-soul-kory-2023.jpg',
+    // Anchored right so the photographer's watermark is never cropped off.
+    position: 'right bottom',
+    captionTop: true,
+    alt: { en: 'Kory Clarke singing live with Warrior Soul, Crumlin, 2023. Photo: Hutchie224', de: 'Kory Clarke live am Mikro mit Warrior Soul, Crumlin, 2023. Foto: Hutchie224' },
+    caption: { en: 'Warrior Soul, Back on the Lash sessions', de: 'Warrior Soul, Back-on-the-Lash-Sessions' },
   },
   {
-    alt: { en: 'Mic’d-up guitar amp: Midnight Calls guitar tracking', de: 'Mikrofonierter Gitarrenverstärker: Gitarrenaufnahmen für The Midnight Calls' },
+    src: '/images/studio-bass-at-screen.jpg',
+    alt: { en: 'Playing bass in front of the session screen, outboard racks behind', de: 'Bass vor dem Session-Bildschirm, dahinter die Racks mit Outboard' },
+    caption: { en: 'Warrior Soul, 2019', de: 'Warrior Soul, 2019' },
+    span: 'big',
+  },
+  {
+    src: '/images/studio-chess-records-2008.jpg',
+    alt: { en: 'The Last Vegas singing and clapping around the mics at Chess Records (now Blues Heaven), Chicago, 2008', de: 'The Last Vegas singen und klatschen an den Mikros bei Chess Records (heute Blues Heaven), Chicago, 2008' },
+    caption: { en: 'Chess Records, 2008', de: 'Chess Records, 2008' },
+  },
+  {
+    src: '/images/studio-guitar-cab-2008.jpg',
+    position: 'center 35%',
+    alt: { en: 'Marshall speaker cabinet miked up for guitar tracking, 2008', de: 'Mikrofonierte Marshall-Gitarrenbox bei Gitarrenaufnahmen, 2008' },
     caption: { en: 'Guitar tracking', de: 'Gitarrenaufnahmen' },
   },
   {
-    alt: { en: 'Session screenshot or track sheet from a mix', de: 'Session-Screenshot oder Spurenliste eines Mixes' },
-    caption: { en: 'The session', de: 'Die Session' },
-  },
-  {
-    alt: { en: 'Photograph. in the studio: Beg and Prove sessions', de: 'Photograph. im Studio: Beg-and-Prove-Sessions' },
+    src: '/images/studio-photograph-red-room.jpg',
+    alt: { en: 'Adam Arling in a flannel shirt bent over a bass in the red room of the Logan Square studio, Photograph. sessions', de: 'Adam Arling im Flanellhemd über den Bass gebeugt im roten Raum des Studios in Logan Square, Photograph.-Sessions' },
     caption: { en: 'Photograph., Beg and Prove', de: 'Photograph., Beg and Prove' },
-    span: 'wide',
   },
   {
-    alt: { en: 'Warrior Soul, Rock ’n’ Roll Disease sessions, 2019: the band in the live room', de: 'Warrior Soul, Rock-’n’-Roll-Disease-Sessions, 2019: die Band im Aufnahmeraum' },
-    caption: { en: 'Warrior Soul, 2019', de: 'Warrior Soul, 2019' },
-    span: 'wide',
+    // Frame from session video, 18 June 2013.
+    src: '/images/studio-groovemaster-live-room-2013.jpg',
+    span: 'banner',
+    position: '60% 70%',
+    alt: { en: 'The live room at Groovemaster Studios, Chicago: drums and amp stacks at the far end, a wall of lights on the right', de: 'Der Aufnahmeraum der Groovemaster Studios in Chicago: hinten Schlagzeug und Verstärkertürme, rechts eine Lichterwand' },
+    caption: { en: 'The Last Vegas, Sweet Salvation', de: 'The Last Vegas, Sweet Salvation' },
   },
 ];
