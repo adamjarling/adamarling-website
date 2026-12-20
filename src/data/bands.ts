@@ -405,7 +405,7 @@ const allBands: Band[] = [
     photos: [
       { src: '/images/abbarama-stage-spotlights.jpg', alt: 'Abbarama on stage under a fan of white spotlights, two singers and a guitarist in star-print trousers. Photo: Emil G Borys Jr', position: '62% center' },
       { src: '/images/abbarama-guitar-portrait.jpg', alt: 'Guitarist in a red velvet jacket and star-print trousers at the microphone, full length on a dark stage. Photo: Emil G Borys Jr', span: 'tall', fill: true },
-      { src: '/images/abbarama-guitar-blue.jpg', alt: 'Guitarist in a silver jacket under purple light, neck of the guitar rising out of frame', span: 'tall', fill: true, position: 'center 35%' },
+      { src: '/images/abbarama-singer-lights.jpg', alt: 'Singer in a sequined jumpsuit seen from behind, with strings of coloured lights above the stage', span: 'tall', fill: true, position: 'center 60%' },
       { src: '/images/abbarama-bourbon-trio.jpg', alt: 'Two singers and a guitarist in a red velvet jacket on the small stage of the Bourbon Room', caption: 'The Bourbon Room, Hollywood, March 2020', span: 'wide', position: 'center 40%' },
       { src: '/images/abbarama-teal-trio.jpg', alt: 'Two singers and a guitarist sharing the stage against a swirling teal backdrop. Photo: Emil G Borys Jr', span: 'wide', position: 'center 45%' },
       { src: '/images/abbarama-guitar-monitor.jpg', alt: 'Guitarist with one foot on a stage monitor, lit orange and blue. Photo: Emil G Borys Jr', span: 'wide', position: 'center 45%' },
