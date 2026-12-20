@@ -84,6 +84,8 @@ export interface Band {
   statusNote?: LocalText;
   /** Defaults to the first photo with a src. */
   heroPhoto?: string;
+  /** Desktop object-position for the hero banner; tablet/phone keep their own crop. */
+  heroPosition?: string;
   releases?: BandRelease[];
   milestones?: { year: string; text: LocalText }[];
   lineup?: { name: string; role: string }[];
@@ -105,6 +107,7 @@ const allBands: Band[] = [
     name: 'THE DRAGS',
     window: 13, years: '2025–', role: { en: 'Bass' }, city: 'Wien', active: true,
     heroPhoto: '/images/drags-band-portrait.jpg',
+    heroPosition: '50% 44%',
     metaKey: 'drags.genre',
     blurbKey: 'drags.description',
     note: {
@@ -126,6 +129,8 @@ const allBands: Band[] = [
       { src: '/images/drags-carina-promo-graphic.jpg', alt: 'Instagram promo graphic for The Drags at Café Carina, Vienna', caption: 'Show promo graphic' },
       { src: '/images/drags-mobile-hero-bg4.png', alt: 'The Drags' },
       { src: '/images/drags-helmut-square.png', alt: 'The Drags' },
+      { src: '/images/drags-carina-trio.jpg', alt: 'The Drags on stage at Café Carina, Vienna: singer in the middle, guitar on the left and bass on the right. Photo: Peter Kogoj', caption: 'Café Carina, Vienna, April 2026 · Photo: Peter Kogoj', span: 'wide', position: 'center 40%' },
+      { src: '/images/drags-radio-orange.jpg', alt: 'Adam standing with a beer in hand, talking, in the lounge at Radio Orange 94.0 FM in Vienna', caption: 'Radio Orange 94.0 FM, Vienna, November 2026', position: '30% 18%' },
     ],
   },
   {
@@ -140,7 +145,7 @@ const allBands: Band[] = [
     links: [
       { label: 'Website', href: 'https://deloreans.at' },
       { label: 'Facebook', href: 'https://www.facebook.com/deloreansrock' },
-      { label: 'Instagram' },
+      { label: 'Instagram', href: 'https://www.instagram.com/deloreansvienna/' },
     ],
     photos: [
       { src: '/images/deloreans-graffiti.jpg', alt: 'DeLoreans', span: 'portrait' },
