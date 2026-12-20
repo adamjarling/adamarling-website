@@ -53,7 +53,7 @@ const hasArt = releases.some((r) => r.cover);
 const hasStations = milestones.length > 0 || lineup.length > 0;
 
 // Close the last row of the 4-column photo grid with a plain "wall" cell instead of a black gap.
-const photoUnits = band.photos.reduce((n, p, i) => n + (i === 0 || p.span === 'full' ? 4 : p.span ? 2 : 1), 0);
+const photoUnits = band.photos.reduce((n, p, i) => n + (p.span === 'portrait' ? 6 : i === 0 || p.span === 'full' || p.span === 'big' ? 4 : p.span ? 2 : 1), 0);
 const fillerSpan = (4 - (photoUnits % 4)) % 4;
 
 const galleryPhotos = band.photos
@@ -63,7 +63,7 @@ const galleryPhotos = band.photos
 <article class="band">
   {
     heroSrc && (
-      <section class="hero">
+      <section class:list={['hero', heroPhoto?.span === 'portrait' && 'full-length']}>
         <img src={imgUrl(heroSrc, 1800)} srcset={imgSrcset(heroSrc, [800, 1200, 1800, 2400])} sizes="100vw" alt={heroAlt} class="bw-hero" loading="eager" fetchpriority="high" style={heroPhoto?.position && `object-position: ${heroPhoto.position}`} />
         <div class="hero-chip">
           {windowLabel(band.window)}
@@ -141,7 +141,7 @@ const galleryPhotos = band.photos
     band.photos.length > 0 && (
       <section class="photos">
         {band.photos.map((photo, i) => (
-          <figure class:list={['photo', i === 0 && 'photo-lead', i > 0 && photo.span === 'wide' && 'span-2', i > 0 && photo.span === 'tall' && 'tall', photo.fill && 'fill', i > 0 && photo.span === 'full' && 'full']}>
+          <figure class:list={['photo', i === 0 && photo.span !== 'portrait' && 'photo-lead', (photo.span === 'portrait' || (i > 0 && photo.span === 'big')) && photo.span, i > 0 && photo.span === 'wide' && 'span-2', i > 0 && photo.span === 'tall' && 'tall', photo.fill && 'fill', i > 0 && photo.span === 'full' && 'full']}>
             {photo.src ? (
               <button
                 type="button"
@@ -149,7 +149,7 @@ const galleryPhotos = band.photos
                 data-index={band.photos.filter((p) => p.src).findIndex((p) => p.src === photo.src)}
                 aria-label={photo.alt}
               >
-                <img src={imgUrl(photo.src, 800)} srcset={imgSrcset(photo.src, photo.span === 'full' ? [800, 1200, 2000, 2600] : [400, 800, 1200])} sizes={photo.span === 'full' ? '100vw' : i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} alt={photo.alt} class="bw" loading="lazy" style={photo.position && `object-position: ${photo.position}`} />
+                <img src={imgUrl(photo.src, 800)} srcset={imgSrcset(photo.src, photo.span === 'full' ? [800, 1200, 2000, 2600] : [400, 800, 1200])} sizes={photo.span === 'full' ? '100vw' : i === 0 || photo.span === 'big' || photo.span === 'portrait' ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} alt={photo.alt} class="bw" loading="lazy" style={photo.position && `object-position: ${photo.position}`} />
               </button>
             ) : (
               <div class="photo-placeholder">[ {photo.alt} ]</div>
@@ -505,6 +505,21 @@ const galleryPhotos = band.photos
 
   .tall {
     grid-row: span 2;
+  }
+
+  /* Full-length shots get boxes tall enough to keep the feet in. */
+  .big,
+  .portrait {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .portrait {
+    grid-row: span 3;
+  }
+
+  .photo.portrait img {
+    object-position: bottom;
   }
 
   .full {
@@ -888,6 +903,19 @@ const galleryPhotos = band.photos
       display: none;
     }
 
+    /* Two columns: a one-row wide tile would be a thin strip that cuts people off. */
+    .span-2 {
+      grid-row: span 2;
+    }
+
+    .big {
+      grid-row: span 3;
+    }
+
+    .portrait {
+      grid-row: span 4;
+    }
+
     .col-disc + .col-stations {
       border-left: none;
       border-top: var(--rule);
@@ -930,9 +958,19 @@ const galleryPhotos = band.photos
     }
 
     .photo-lead,
-    .span-2 {
+    .span-2,
+    .big {
       grid-column: auto;
       grid-row: auto;
+    }
+
+    .portrait {
+      grid-column: auto;
+      grid-row: span 2;
+    }
+
+    .hero.full-length img {
+      object-position: bottom;
     }
 
     .words {

@@ -43,17 +43,22 @@ const t = useTranslations(lang);
     background: var(--ink);
     color: var(--ground);
     border-right: var(--rule);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .wien {
     padding-bottom: 48px;
   }
 
+  /* Square, anchored to the bottom: the whole statue down to the shoes. */
   .wien img {
     width: 100%;
-    height: 420px;
+    height: auto;
+    aspect-ratio: 1;
     object-fit: cover;
-    object-position: 50% 70%;
+    object-position: 50% 100%;
     border-bottom: var(--rule);
   }
 
@@ -85,10 +90,6 @@ const t = useTranslations(lang);
     .chicago {
       border-right: none;
       border-bottom: var(--rule);
-    }
-
-    .wien img {
-      height: 320px;
     }
   }
 </style>

@@ -136,6 +136,8 @@ export interface StudioPhoto {
 export const studioPhotos: StudioPhoto[] = [
   {
     src: '/images/studio-adam-groovemaster-2010.jpg',
+    // Anchored right so the outstretched shoe isn't clipped.
+    position: 'right center',
     alt: { en: 'Adam Arling with a black Les Paul, leaning back in a studio chair in front of the desk and racks, Groovemaster, 2010', de: 'Adam Arling mit schwarzer Les Paul, zurückgelehnt im Studiosessel vor Pult und Racks, Groovemaster, 2010' },
     caption: { en: 'At the desk', de: 'Am Pult' },
   },

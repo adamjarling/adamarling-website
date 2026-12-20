@@ -15,7 +15,8 @@
  *                split at the first comma: "Guitar, founding member" → big "Guitar" + small rest.
  *  - photos ..... drop files in `public/images/`, reference as `/images/<file>`. No `src` =
  *                dashed placeholder. First photo is the big 2×2 tile; `span: 'wide'` = 2 columns,
- *                `'tall'` = 2 rows, `'full'` = the whole row.
+ *                `'tall'` = 2 rows, `'full'` = the whole row. For full-length shots that must keep
+ *                the feet: `'big'` = 2×2, `'portrait'` = 2 columns × 3 rows (upright photos).
  *  - links ...... no `href` = greyed-out "to add" chip, so unfinished links are never broken.
  *  - metaKey /
  *    blurbKey ... dotted paths into src/i18n/ui.ts (shared with the German translations).
@@ -48,7 +49,7 @@ export interface BandPhoto {
   caption?: string;
   /** `wide` spans two grid columns; `tall` spans two rows and shows the whole image, for posters;
    *  `full` spans the whole row, for panoramas. */
-  span?: 'wide' | 'tall' | 'full';
+  span?: 'wide' | 'tall' | 'full' | 'big' | 'portrait';
   /** For a `tall` photo (not a poster): crop it to fill the tile, with no bars. */
   fill?: boolean;
   /** CSS object-position, for when the centred crop cuts something off. */
@@ -115,7 +116,7 @@ const allBands: Band[] = [
       { label: 'Instagram', href: 'https://www.instagram.com/wearethedrags' },
     ],
     photos: [
-      { src: '/images/drags-band-portrait.jpg', alt: 'The Drags, band portrait: four members in an office with a big chrome fan and posters on the wall' },
+      { src: '/images/drags-band-portrait.jpg', alt: 'The Drags, band portrait: four members in an office with a big chrome fan and posters on the wall', span: 'portrait' },
       { src: '/images/drags-backstage-setlist.jpg', alt: 'The Drags backstage with the night’s setlist' },
       { src: '/images/drags-lill-onstage.png', alt: 'The Drags vocalist on stage' },
       { src: '/images/drags-mobile-hero-bg6.jpeg', alt: 'The Drags' },
@@ -142,7 +143,7 @@ const allBands: Band[] = [
       { label: 'Instagram' },
     ],
     photos: [
-      { src: '/images/deloreans-graffiti.jpg', alt: 'DeLoreans', span: 'wide' },
+      { src: '/images/deloreans-graffiti.jpg', alt: 'DeLoreans', span: 'portrait' },
       { src: '/images/deloreans-live-stage.jpg', alt: 'DeLoreans performing live', span: 'wide' },
       { src: '/images/deloreans-lake-portrait.jpg', alt: 'DeLoreans members by the lake at sunset' },
       { src: '/images/deloreans-acoustic-solo.jpg', alt: 'DeLoreans acoustic performance' },
@@ -171,13 +172,13 @@ const allBands: Band[] = [
     ],
     photos: [
       { src: '/images/midnight-calls-coast.jpg', alt: 'The Midnight Calls on a beach during the 2026 Spain and Portugal tour', caption: 'On tour, 2026', position: 'center 55%' },
-      { src: '/images/midnight-calls-banner.jpg', alt: 'The Midnight Calls performing live', span: 'wide', position: 'center 8%' },
+      { src: '/images/midnight-calls-banner.jpg', alt: 'The Midnight Calls performing live', span: 'big' },
       { src: '/images/midnight-calls-live-vocals.jpg', alt: 'Adam Arling on vocals with The Midnight Calls' },
       { src: '/images/midnight-calls-crowd.jpg', alt: 'The Midnight Calls with fans at Café Central, Madrid' },
       { src: '/images/midnight-calls-portugal-poster.jpg', alt: 'Poster for The Midnight Calls show on June 6 hanging on a fence in Portugal', caption: 'Portugal, 2026', span: 'tall', fill: true },
       { src: '/images/midnight-calls-band-2026.jpg', alt: 'The Midnight Calls band portrait, 2026', span: 'tall' },
       { src: '/images/midnight-calls-spain-2025-poster.jpg', alt: 'The Midnight Calls Spain Tour 2025 poster', caption: 'Spain Tour 2025', span: 'tall' },
-      { src: '/images/midnight-calls-fiambrera.jpg', alt: 'The Midnight Calls with friends outside La Fiambrera on the 2026 tour', caption: 'La Fiambrera, 2026', position: 'center 55%' },
+      { src: '/images/midnight-calls-fiambrera.jpg', alt: 'The Midnight Calls with friends outside La Fiambrera on the 2026 tour', caption: 'La Fiambrera, 2026', position: 'center 100%' },
       { src: '/images/midnight-calls-live-leanback.jpg', alt: 'The Midnight Calls guitarist on stage in Spain' },
       { src: '/images/midnight-calls-poster-art.jpg', alt: 'Poster art for The Midnight Calls' },
       { src: '/images/midnight-calls-crowd-view.jpg', alt: 'The Midnight Calls playing to the crowd in Madrid' },
@@ -189,9 +190,9 @@ const allBands: Band[] = [
     name: 'WARRIOR SOUL',
     window: 6, years: '2017–', role: { en: 'Guitar', de: 'Gitarre' }, city: 'New York', active: true,
     releases: [
-      { year: '2017', title: 'Back on the Lash', type: 'LP', label: 'Cargo Records' },
-      { year: '2019', title: "Rock 'n' Roll Disease", type: 'LP', label: 'Cargo / Livewire' },
-      { year: '2022', title: 'Out on Bail', type: 'LP', label: "Opening track “We're Alive”, my song" },
+      { year: '2017', title: 'Back on the Lash', type: 'LP', label: 'Cargo Records', href: 'https://open.spotify.com/album/0MKMsFYrCND1OfKX0MkyS3' },
+      { year: '2019', title: "Rock 'n' Roll Disease", type: 'LP', label: 'Cargo / Livewire', href: 'https://open.spotify.com/album/6wRaW89ofd7F9gElFQqvC1' },
+      { year: '2022', title: 'Out on Bail', type: 'LP', label: "Opening track “We're Alive”, my song", href: 'https://open.spotify.com/album/7rC4HYexqQihDlfoIj1jpf' },
     ],
     metaKey: 'warriorSoul.genre',
     blurbKey: 'warriorSoul.description',
@@ -209,11 +210,11 @@ const allBands: Band[] = [
       { src: '/images/warrior-soul-blue.jpg', alt: 'Adam Arling live with Warrior Soul' },
       { src: '/images/warrior-soul-headbang.jpg', alt: 'Adam Arling on stage with Warrior Soul' },
       { src: '/images/warrior-soul-live.jpg', alt: 'Warrior Soul live' },
-      { src: '/images/warrior-soul-festival.jpg', alt: 'Warrior Soul with the festival crowd', span: 'wide' },
+      { src: '/images/warrior-soul-festival.jpg', alt: 'Warrior Soul with the festival crowd', span: 'wide', position: 'center bottom' },
+      { src: '/images/warrior-soul-spain-2025.jpg', alt: 'Warrior Soul backstage in Spain, 2025', span: 'tall', fill: true },
       { src: '/images/warrior-soul-marshall.jpg', alt: 'Adam Arling on guitar with Warrior Soul in front of a Marshall stack' },
-      { src: '/images/warrior-soul-red.jpg', alt: 'Warrior Soul live under red stage lights' },
       { src: '/images/warrior-soul-live-collision.jpg', alt: 'Warrior Soul vocalist and guitarist on stage together', span: 'wide' },
-      { src: '/images/warrior-soul-spain-2025.jpg', alt: 'Warrior Soul backstage in Spain, 2025' },
+      { src: '/images/warrior-soul-red.jpg', alt: 'Warrior Soul live under red stage lights' },
     ],
   },
   {
@@ -223,15 +224,15 @@ const allBands: Band[] = [
     statusNote: { en: 'Never dissolved.', de: 'Nie aufgelöst.' },
     heroPhoto: '/images/last-vegas-live-banner.jpg',
     releases: [
-      { year: '2004', title: "Lick 'Em and Leave 'Em", type: 'LP', label: 'Get Hip Recordings' },
-      { year: '2006', title: 'Seal the Deal', type: 'LP', label: 'Get Hip Recordings' },
+      { year: '2004', title: "Lick 'Em and Leave 'Em", type: 'LP', label: 'Get Hip Recordings', href: 'https://open.spotify.com/album/03OWh8xwb0atcY4GXkRjxa' },
+      { year: '2006', title: 'Seal the Deal', type: 'LP', label: 'Get Hip Recordings', href: 'https://open.spotify.com/album/31MQ0IOQsIvypH6i7y5CCS' },
       { year: '2007', title: 'High Class Trash', type: 'EP', label: 'Self-released' },
       { year: '2008', title: 'The Last Vegas', type: 'LP', label: 'Self-released' },
-      { year: '2009', title: 'Whatever Gets You Off', type: 'LP', label: 'Eleven Seven Music · prod. Nikki Sixx' },
+      { year: '2009', title: 'Whatever Gets You Off', type: 'LP', label: 'Eleven Seven Music · prod. Nikki Sixx', href: 'https://open.spotify.com/album/6GTlhDIRRMsDOoAp7szHeE' },
       { year: '2011', title: 'Other Side', type: 'EP', label: 'Prod. Johnny K' },
-      { year: '2012', title: 'Bad Decisions', type: 'LP', label: 'FrostByte / AFM · prod. Johnny K' },
+      { year: '2012', title: 'Bad Decisions', type: 'LP', label: 'FrostByte / AFM · prod. Johnny K', href: 'https://open.spotify.com/album/1MXzQPfOGbsgypVFQwjZTz' },
       { year: '2014', title: 'Sweet Salvation', type: 'LP', label: 'The ILS Group · prod. Roy Z' },
-      { year: '2016', title: 'Eat Me', type: 'LP', label: 'AFM Records' },
+      { year: '2016', title: 'Eat Me', type: 'LP', label: 'AFM Records', href: 'https://open.spotify.com/album/2bJQCfd3rn6bdW6pxr0Jbe' },
     ],
     milestones: [
       { year: '2003', text: { en: 'Signed to Get Hip Recordings. The band becomes a Chicago band.' } },
@@ -267,7 +268,7 @@ const allBands: Band[] = [
       { src: '/images/last-vegas-backstage-toast.jpg', alt: 'The Last Vegas backstage with drinks raised' },
       { src: '/images/last-vegas-live-bw.jpg', alt: 'The Last Vegas on stage', span: 'wide' },
       { src: '/images/last-vegas-live-early.jpg', alt: 'The Last Vegas performing live', span: 'wide' },
-      { src: '/images/last-vegas.jpg', alt: 'The Last Vegas', span: 'wide' },
+      { src: '/images/last-vegas.jpg', alt: 'The Last Vegas', span: 'big' },
       { src: '/images/last-vegas-live-banner.jpg', alt: 'The Last Vegas performing live', span: 'wide' },
     ],
   },
@@ -323,9 +324,9 @@ const allBands: Band[] = [
     note: { en: '' },
     links: [],
     photos: [
-      { src: '/images/rtz-band-sunglasses.jpg', alt: 'Robin Taylor Zander and band, in sunglasses, posing together backstage' },
+      { src: '/images/rtz-band-sunglasses.jpg', alt: 'Robin Taylor Zander and band, in sunglasses, posing together backstage', span: 'portrait' },
       { src: '/images/rtz-live-crowd-behind.jpg', alt: 'Robin Taylor Zander’s band on a big outdoor stage, seen from behind in front of a packed lawn', span: 'wide' },
-      { src: '/images/rtz-live-wide-stage.jpg', alt: 'Robin Taylor Zander’s band on a large outdoor stage at dusk, seen from stage level', span: 'wide' },
+      { src: '/images/rtz-live-wide-stage.jpg', alt: 'Robin Taylor Zander’s band on a large outdoor stage at dusk, seen from stage level', span: 'wide', position: 'center 70%' },
       { src: '/images/rtz-live-smoky-lawn.jpg', alt: 'Robin Taylor Zander’s band on stage at dusk, looking out over a huge crowd', span: 'wide' },
     ],
   },
@@ -341,7 +342,7 @@ const allBands: Band[] = [
     photos: [
       { src: '/images/early-sound-live.jpg', alt: 'The Early Sound live: singer at the microphone and guitarist in amber stage light' },
       { src: '/images/early-sound-double-door-stage.jpg', alt: 'The Early Sound on stage at the Double Door under blue and purple lights, with saxophone and keyboards', caption: 'Double Door, 2014', span: 'wide', position: 'center 60%' },
-      { src: '/images/early-sound-band-street.jpg', alt: 'The Early Sound standing in a Chicago street at night', span: 'wide', position: 'center 30%' },
+      { src: '/images/early-sound-band-street.jpg', alt: 'The Early Sound standing in a Chicago street at night', span: 'big', position: 'center 60%' },
       { src: '/images/early-sound-metro-marquee.jpg', alt: 'The Metro marquee in Chicago listing J. Roddy Walston and the Business and Early Sound', caption: 'Metro, 2014', span: 'tall' },
       { src: '/images/early-sound-double-door-poster.jpg', alt: 'Early Sound poster for the Double Door, Wednesday, October 15, 2014', caption: 'Double Door, 2014', span: 'tall' },
       { src: '/images/early-sound-metro-soundcheck.jpg', alt: 'Soundcheck on the Metro stage, seen from across the room', caption: 'Metro soundcheck', span: 'wide', position: 'center 45%' },
@@ -379,13 +380,13 @@ const allBands: Band[] = [
       { src: '/images/photograph-flyer-live-wire.jpg', alt: 'Poster for Photograph at Live Wire Lounge, January 15, 2016', caption: 'Live Wire, 2016', span: 'tall' },
       { src: '/images/photograph-stage-violet.jpg', alt: 'Photograph. playing live in a haze of violet light', span: 'wide' },
       { src: '/images/photograph-adam.jpg', alt: 'Adam Arling in a leather jacket holding a bottle, black and white', position: 'center 20%' },
-      { src: '/images/photograph-statue.jpg', alt: 'Two members of Photograph. standing beside a statue', position: 'center 30%' },
+      { src: '/images/photograph-statue.jpg', alt: 'Two members of Photograph. standing beside a statue', span: 'tall', fill: true },
       { src: '/images/photograph-cover-photo.jpg', alt: 'Shoes at the edge of dark water with lily pads, the photo behind the Beg & Prove cover', caption: 'The cover photo', span: 'wide', position: 'center 70%' },
       { src: '/images/studio-photograph-red-room.jpg', alt: 'Adam Arling bent over a bass in the red room of the Logan Square studio', caption: 'Logan Square studio' },
       { src: '/images/photograph-cd.jpg', alt: 'Hands holding up the Beg & Prove CD', caption: 'Beg & Prove' },
       { src: '/images/photograph-digipak.jpg', alt: 'The Beg & Prove digipak held open, showing the liner notes and disc', caption: 'The digipak', span: 'wide' },
       { src: '/images/photograph-guitar-on-floor.jpg', alt: 'A worn guitar lying on the floor among cables and gear' },
-      { src: '/images/photograph-singer.jpg', alt: 'A singer at the microphone, lit against black', position: 'center' },
+      { src: '/images/photograph-singer.jpg', alt: 'A singer at the microphone, lit against black', span: 'wide' },
     ],
   },
   {
@@ -421,9 +422,9 @@ const allBands: Band[] = [
     name: 'KEITH SCOTT',
     window: 9, years: '~2011–2025', role: { en: 'Bass, session', de: 'Bass, Session' }, city: 'Chicago', active: false,
     releases: [
-      { year: '2018', title: 'Better World Out There', type: 'LP' },
-      { year: '2023', title: 'One Nation Under the Blues', type: 'LP' },
-      { year: '2025', title: 'Back to State Street', type: 'LP' },
+      { year: '2018', title: 'Better World Out There', type: 'LP', href: 'https://open.spotify.com/album/7pgh3IVPkOXWlrOcbr4IoY' },
+      { year: '2023', title: 'One Nation Under the Blues', type: 'LP', href: 'https://open.spotify.com/album/6QVFKYDH5C32RoAd4AQ8E2' },
+      { year: '2025', title: 'Back to State Street', type: 'LP', href: 'https://open.spotify.com/album/5thBaF0Bmmr93GADooXjgj' },
     ],
     metaKey: 'legacy.keithScott.era',
     blurbKey: 'legacy.keithScott.description',
@@ -462,7 +463,7 @@ const allBands: Band[] = [
       { src: '/images/furbaby-leon-bass.jpg', alt: 'Bass player on stage in León', span: 'tall', fill: true },
       { src: '/images/furbaby-leon-drums.jpg', alt: 'Drummer behind the cymbals in León', span: 'wide', position: 'center 45%' },
       { src: '/images/furbaby-leon-stage.jpg', alt: 'On stage in León with guitar, drums behind, under blue and purple light', span: 'wide', position: 'center 35%' },
-      { src: '/images/furbaby-promo-wall.jpg', alt: 'The band sitting in a row on a painted wall in Rogers Park, Chicago', caption: 'First show, Chicago, 2021', span: 'wide', position: 'center 30%' },
+      { src: '/images/furbaby-promo-wall.jpg', alt: 'The band sitting in a row on a painted wall in Rogers Park, Chicago', caption: 'First show, Chicago, 2021', span: 'big' },
       { src: '/images/furbaby-promo-box-lake.jpg', alt: 'A figure with a cardboard box over their head standing by Lake Michigan', span: 'tall', fill: true, position: '25% center' },
       { src: '/images/furbaby-promo-triangles.jpg', alt: 'Masked guitarist against a red and blue triangle mural', span: 'tall', fill: true },
       { src: '/images/furbaby-promo-box-beach.jpg', alt: 'A figure lying on a beach with a cardboard box over their head', span: 'wide', position: 'center 55%' },
