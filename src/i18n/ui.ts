@@ -145,7 +145,7 @@ export const ui = {
       tickets: 'Tickets →',
       noShows: 'New dates coming soon.',
       codeBody:
-        "Offstage, I write code, have a M.S. in computer science and have worked in digital agencies, consulting, the film and music industry, and academic cultural heritage archives. Currently I'm a senior agentic AI engineer at a cool German-Austrian eco-friendly startup in the biking industry. I also run a ton of websites and build new AI-driven web apps to help bands help themselves.",
+        "Offstage, I write code, have a M.S. in computer science and have spent a career in digital agencies, consulting, academic cultural heritage archives, and the entertainment and financial industries. Currently I wrangle AI agentic workflows as a senior engineer at a cool German-Austrian eco-friendly startup in the biking industry. I also run a ton of websites and build new AI-driven web apps to help bands help themselves.",
       work: 'Work →',
       booking: 'Booking / Press',
     },
@@ -294,7 +294,7 @@ export const ui = {
       tickets: 'Tickets →',
       noShows: 'Neue Termine folgen.',
       codeBody:
-        'Abseits der Bühne schreibe ich Code. Ich habe einen M.S. in Informatik und habe in Digitalagenturen, in der Beratung, in der Film- und Musikbranche und in akademischen Kulturerbe-Archiven gearbeitet. Derzeit bin ich Senior Agentic AI Engineer bei einem coolen, umweltfreundlichen deutsch-österreichischen Start-up in der Fahrradbranche. Außerdem betreue ich jede Menge Websites und baue neue KI-gestützte Web-Apps, mit denen Bands sich selbst helfen können.',
+        'Abseits der Bühne schreibe ich Code. Ich habe einen M.S. in Informatik und habe meine Karriere in Digitalagenturen, in der Beratung, in akademischen Kulturerbe-Archiven sowie in der Unterhaltungs- und Finanzbranche verbracht. Derzeit bändige ich agentische KI-Workflows als Senior Engineer bei einem coolen, umweltfreundlichen deutsch-österreichischen Start-up in der Fahrradbranche. Außerdem betreue ich jede Menge Websites und baue neue KI-gestützte Web-Apps, mit denen Bands sich selbst helfen können.',
       work: 'Arbeit →',
       booking: 'Booking / Presse',
     },
