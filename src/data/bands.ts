@@ -59,7 +59,7 @@ export interface BandPhoto {
 export interface BandRelease {
   year: string;
   title: string;
-  type: 'LP' | 'EP';
+  type: 'LP' | 'EP' | 'Single';
   label?: string;
   /** Square sleeve art, shown in colour in the discography. */
   cover?: string;
@@ -227,11 +227,12 @@ const allBands: Band[] = [
       { year: '2004', title: "Lick 'Em and Leave 'Em", type: 'LP', label: 'Get Hip Recordings', href: 'https://open.spotify.com/album/03OWh8xwb0atcY4GXkRjxa' },
       { year: '2006', title: 'Seal the Deal', type: 'LP', label: 'Get Hip Recordings', href: 'https://open.spotify.com/album/31MQ0IOQsIvypH6i7y5CCS' },
       { year: '2007', title: 'High Class Trash', type: 'EP', label: 'Self-released' },
-      { year: '2008', title: 'The Last Vegas', type: 'LP', label: 'Self-released' },
+      { year: '2008', title: 'The Last Vegas', type: 'LP', label: 'Self-released', href: 'https://open.spotify.com/album/1UIs4KmQEcLHdcKNvQwejM' },
       { year: '2009', title: 'Whatever Gets You Off', type: 'LP', label: 'Eleven Seven Music · prod. Nikki Sixx', href: 'https://open.spotify.com/album/6GTlhDIRRMsDOoAp7szHeE' },
       { year: '2011', title: 'Other Side', type: 'EP', label: 'Prod. Johnny K' },
       { year: '2012', title: 'Bad Decisions', type: 'LP', label: 'FrostByte / AFM · prod. Johnny K', href: 'https://open.spotify.com/album/1MXzQPfOGbsgypVFQwjZTz' },
       { year: '2014', title: 'Sweet Salvation', type: 'LP', label: 'The ILS Group · prod. Roy Z' },
+      { year: '2016', title: 'Bloodthirsty', type: 'Single', href: 'https://open.spotify.com/album/0rJps56F83Y05Z18ROQH94' },
       { year: '2016', title: 'Eat Me', type: 'LP', label: 'AFM Records', href: 'https://open.spotify.com/album/2bJQCfd3rn6bdW6pxr0Jbe' },
     ],
     milestones: [
