@@ -66,7 +66,7 @@ export const ui = {
       keithScott: {
         era: 'Chicago · Blues',
         description:
-          'Keith Scott is a Chicago blues guitarist and singer. Adam played bass as a session player on three of his albums: Better World Out There (2018), One Nation Under the Blues (2023) and Back to State Street (2025).',
+          'Keith Scott is a Chicago blues guitarist and singer who came up in the city’s clubs in the 1980s, playing behind Johnny Littlejohn, Eddie Taylor and Little Milton, then touring the US, Canada and Europe with West Side guitarist Jimmy Dawkins. Adam played bass on three of his albums, Better World Out There (2018), One Nation Under the Blues (2023) and Back to State Street (2025), and designed the artwork for all of them.',
       },
       photograph: {
         era: 'Chicago · Rock · 2014–2018',
@@ -215,7 +215,7 @@ export const ui = {
       keithScott: {
         era: 'Chicago · Blues',
         description:
-          'Keith Scott ist ein Chicagoer Bluesgitarrist und Sänger. Adam spielte als Sessionmusiker Bass auf drei seiner Alben: Better World Out There (2018), One Nation Under the Blues (2023) und Back to State Street (2025).',
+          'Keith Scott ist ein Chicagoer Bluesgitarrist und Sänger. Er wuchs in den 1980ern in den Clubs der Stadt heran, begleitete Johnny Littlejohn, Eddie Taylor und Little Milton und tourte mit dem West-Side-Gitarristen Jimmy Dawkins durch die USA, Kanada und Europa. Adam spielte Bass auf drei seiner Alben, Better World Out There (2018), One Nation Under the Blues (2023) und Back to State Street (2025), und gestaltete die Cover und das Artwork für alle drei.',
       },
       photograph: {
         era: 'Chicago · Rock · 2014–2018',
