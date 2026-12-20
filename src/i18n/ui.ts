@@ -56,7 +56,7 @@ export const ui = {
       abbarama: {
         era: 'US · ABBA Show Band · 2017–2020',
         description:
-          'An ABBA show band playing across the US. Adam played guitar from 2017 until the band’s last show, in Los Angeles a week before the COVID lockdown in 2020.',
+          'An ABBA show band playing across the US, with players from Stockholm and Los Angeles. Adam played guitar from 2017 until the band’s last show, in Los Angeles a week before the COVID lockdown in 2020.',
       },
       blackAngus: {
         era: 'Chicago · Bon Scott-era AC/DC Tribute',
@@ -205,7 +205,7 @@ export const ui = {
       abbarama: {
         era: 'USA · ABBA-Showband · 2017–2020',
         description:
-          'Eine ABBA-Showband, die quer durch die USA spielte. Adam spielte ab 2017 Gitarre, bis zur letzten Show der Band in Los Angeles, eine Woche vor dem COVID-Lockdown 2020.',
+          'Eine ABBA-Showband, die quer durch die USA spielte, mit Musikern aus Stockholm und Los Angeles. Adam spielte ab 2017 Gitarre, bis zur letzten Show der Band in Los Angeles, eine Woche vor dem COVID-Lockdown 2020.',
       },
       blackAngus: {
         era: 'Chicago · AC/DC-Tribute der Bon-Scott-Ära',
